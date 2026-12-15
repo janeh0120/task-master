@@ -1,0 +1,5 @@
+{
+  "name": "taskmaster-prototype",
+  "private": true,
+  "description": "TaskMaster design prototype, static site for Vercel."
+}
