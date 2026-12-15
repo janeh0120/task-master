@@ -30,12 +30,12 @@ class Component extends DCLogic {
     ];
   }
   avatar(name) {
-    const A = { You: ['#EBD8F7', '#F1C7A5', '#2B1D14', 'long'], Alex: ['#D6DFF5', '#8D5A3B', '#1C1C1C', 'short'], Maya: ['#EBD8F7', '#E8B48F', '#5A3420', 'bun'],
-      Noah: ['#EBD8F7', '#F3D2B8', '#B9782F', 'short'], Arjun: ['#D6DFF5', '#A56B45', '#1C1C1C', 'short'], Chen: ['#D6DFF5', '#EFCFA8', '#1C1C1C', 'bun'],
-      Ola: ['#D6DFF5', '#6B4129', '#1C1C1C', 'curly'], Lena: ['#FFCFBC', '#F6D5BD', '#C9933A', 'long'], Tom: ['#FFCFBC', '#E9B892', '#6B3E22', 'short'],
-      Sam: ['#B2F0DA', '#C68A62', '#2B1D14', 'curly'], Priya: ['#F7FEC4', '#B9784F', '#1C1C1C', 'long'], Kai: ['#F7FEC4', '#F0C9A6', '#3A2A1E', 'short'] };
+    const A = { You: ['#EBD8F7', '#F1C7A5', '#2B1D14', 'long'], Alex: ['#D6DFF5', '#8D5A3B', '#4A4036', 'short'], Maya: ['#EBD8F7', '#E8B48F', '#5A3420', 'bun'],
+      Noah: ['#EBD8F7', '#F3D2B8', '#B9782F', 'short'], Arjun: ['#D6DFF5', '#A56B45', '#4A4036', 'short'], Chen: ['#D6DFF5', '#EFCFA8', '#4A4036', 'bun'],
+      Ola: ['#D6DFF5', '#6B4129', '#4A4036', 'curly'], Lena: ['#FFCFBC', '#F6D5BD', '#C9933A', 'long'], Tom: ['#FFCFBC', '#E9B892', '#6B3E22', 'short'],
+      Sam: ['#B2F0DA', '#C68A62', '#2B1D14', 'curly'], Priya: ['#F7FEC4', '#B9784F', '#4A4036', 'long'], Kai: ['#F7FEC4', '#F0C9A6', '#3A2A1E', 'short'] };
     if (name === 'TaskMaster') {
-      const sv = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#1C1C1C'/><text x='32' y='43' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='#F4F1EA'>T</text></svg>";
+      const sv = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#4A4036'/><text x='32' y='43' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='#F4F1EA'>T</text></svg>";
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(sv);
     }
     const [bg, skin, hair, style] = A[name] || ['#EFEAE0', '#E8B48F', '#3A2A1E', 'short'];
@@ -43,14 +43,14 @@ class Component extends DCLogic {
     const back = style === 'long' ? "<path d='M17 30c0-12 6.5-19 15-19s15 7 15 19v22H17z' fill='" + hair + "'/>" : '';
     const extra = style === 'bun' ? "<circle cx='32' cy='12' r='5.5' fill='" + hair + "'/>" : style === 'curly' ? [[21, 22], [25, 16.5], [32, 14], [39, 16.5], [43, 22]].map(([x, y]) => "<circle cx='" + x + "' cy='" + y + "' r='5.5' fill='" + hair + "'/>").join('') : '';
     const sv = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='" + bg + "'/>" + back +
-      "<path d='M11 64c2-11 10-17 21-17s19 6 21 17z' fill='#3F3C36'/><rect x='28' y='37' width='8' height='11' rx='3' fill='" + skin + "'/><circle cx='32' cy='28' r='12' fill='" + skin + "'/>" + extra + top +
-      "<circle cx='27.5' cy='29.5' r='1.3' fill='#1C1C1C'/><circle cx='36.5' cy='29.5' r='1.3' fill='#1C1C1C'/><path d='M28.5 34c2 1.6 5 1.6 7 0' stroke='#1C1C1C' stroke-width='1.2' fill='none' stroke-linecap='round'/></svg>";
+      "<path d='M11 64c2-11 10-17 21-17s19 6 21 17z' fill='#4A4036'/><rect x='28' y='37' width='8' height='11' rx='3' fill='" + skin + "'/><circle cx='32' cy='28' r='12' fill='" + skin + "'/>" + extra + top +
+      "<circle cx='27.5' cy='29.5' r='1.3' fill='#4A4036'/><circle cx='36.5' cy='29.5' r='1.3' fill='#4A4036'/><path d='M28.5 34c2 1.6 5 1.6 7 0' stroke='#4A4036' stroke-width='1.2' fill='none' stroke-linecap='round'/></svg>";
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(sv);
   }
   logo(k) {
     const L = {
       sheets: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 1.5h9.5L20 7v14a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 21V3a1.5 1.5 0 0 1 1-1.5z' fill='#0F9D58'/><path d='M14.5 1.5V7H20z' fill='#87CEAC'/><rect x='7.5' y='10.5' width='9' height='8' rx='.5' fill='#fff'/><path d='M7.5 13.2h9M7.5 15.8h9M11 10.5v8' stroke='#0F9D58' stroke-width='1'/></svg>",
-      github: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='#1C1C1C' d='M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3'/></svg>",
+      github: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='#4A4036' d='M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3'/></svg>",
       figma: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 57'><path d='M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5z' fill='#F24E1E'/><path d='M19 0h9.5a9.5 9.5 0 0 1 0 19H19z' fill='#FF7262'/><path d='M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5z' fill='#A259FF'/><circle cx='28.5' cy='28.5' r='9.5' fill='#1ABCFE'/><path d='M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z' fill='#0ACF83'/></svg>",
       chat: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='#5865F2'/><path d='M17.3 7.2a12.6 12.6 0 0 0-3.2-1l-.4.8a11.7 11.7 0 0 0-3.4 0l-.4-.8a12.6 12.6 0 0 0-3.2 1C4.7 10.2 4.2 13.1 4.4 16a12.8 12.8 0 0 0 3.9 2l.8-1.3c-.5-.2-.9-.4-1.3-.7l.3-.2a9 9 0 0 0 7.8 0l.3.2c-.4.3-.8.5-1.3.7l.8 1.3a12.8 12.8 0 0 0 3.9-2c.3-3.4-.5-6.2-2.3-8.8zM9.6 14.3c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6zm4.8 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6z' fill='#fff'/></svg>"
     };
@@ -131,18 +131,45 @@ class Component extends DCLogic {
     clearTimeout(this._tt);
     this._tt = setTimeout(() => this.setState({ toast: '' }), 3600);
   }
+  postChat(text, files, fromStart) {
+    if (this.state.thinking) return;
+    clearTimeout(this._think);
+    const st = this.state;
+    const turn = fromStart ? 0 : st.chatTurn;
+    const log = fromStart ? [] : st.chatLog.slice();
+    const mine = { mine: true, text: text, files: files || [] };
+    const next = { chatLog: log.concat([mine]), composer: '', files: [], thinking: true };
+    if (fromStart) Object.assign(next, { step: 'setup', origin: 'ai', chatTurn: 0 });
+    this.setState(next);
+    this._think = setTimeout(() => {
+      this._think = null;
+      const replies = this.replies();
+      const samples = this.samples();
+      const add = [];
+      if (turn < 4) {
+        add.push({ mine: false, text: replies[turn], arrive: '0s' });
+        if (turn + 1 === 4) {
+          add.push({ tools: true, arrive: '.18s' });
+          add.push({ offer: true, arrive: '.34s', text: "That's enough to build your workspace: 13 tasks, 12 people and 3 dependencies. It stays a draft, only visible to you, until you share it with the team." });
+        }
+      } else add.push({ mine: false, text: "Noted. I'll include that. Open the workspace when you're ready; you can keep adding context there.", arrive: '0s' });
+      const patch = { chatLog: log.concat([mine]).concat(add), files: [], thinking: false, composer: turn < 4 && turn + 1 < samples.length ? samples[turn + 1] : '' };
+      if (turn < 4) patch.chatTurn = turn + 1;
+      this.setState(patch);
+    }, 900);
+  }
   updTask(id, patch) {
     this.setState({ tasks: this.state.tasks.map(x => x.id === id ? Object.assign({}, x, patch) : x) });
   }
   renderVals() {
     const s = this.state;
-    const COL = { 'Co-presidents': '#1C1C1C', Design: '#C792F5', Tech: '#8BA8F0', Sponsorship: '#FF7A4D', Logistics: '#22D9A3', Social: '#E8FF63' };
+    const COL = { 'Co-presidents': '#4A4036', Design: '#C792F5', Tech: '#8BA8F0', Sponsorship: '#FF7A4D', Logistics: '#22D9A3', Social: '#E8FF63' };
     // Co-presidents' tab is ink; their fills use stone so ink stays reserved for alerts
     const FILL = Object.assign({}, COL, { 'Co-presidents': '#B9B1A2' });
     const mix = (hex, a) => { const n = parseInt(hex.slice(1), 16), base = [255, 253, 248]; return '#' + [16, 8, 0].map((sh, i) => Math.round(((n >> sh) & 255) * a + base[i] * (1 - a)).toString(16).padStart(2, '0')).join('').toUpperCase(); };
     const TINT = {}; Object.keys(FILL).forEach(k => { TINT[k] = mix(FILL[k], 0.35); });
-    const FG = (team) => team === 'Co-presidents' ? '#FFFDF8' : '#1C1C1C';
-    const HL = 'background: #E8FF63; color: #1C1C1C; padding: 0 4px; border-radius: 3px';
+    const FG = (team) => team === 'Co-presidents' ? '#FFFDF8' : '#4A4036';
+    const HL = 'background: #E8FF63; color: #4A4036; padding: 0 4px; border-radius: 4px';
     const TEAMS = ['Co-presidents', 'Design', 'Tech', 'Sponsorship', 'Logistics', 'Social'];
     const PEOPLE = s.people.map(x => [x.name, x.team, x.role, x.hrs]);
     const go = (step, extra) => () => this.setState(Object.assign({ step, sel: null }, extra || {}));
@@ -164,9 +191,9 @@ class Component extends DCLogic {
       const open = T.filter(x => x.owner === name && x.status !== 'Done');
       const done = T.filter(x => x.owner === name && x.status === 'Done').length;
       const label = load >= 100 ? 'Stretched' : load >= 50 ? 'Balanced' : 'Has time';
-      return { name, team, role: role, roleOnly: role, cap, load, av: this.avatar(name), tint: FILL[team], initC: '#1C1C1C',
+      return { name, team, role: role, roleOnly: role, cap, load, av: this.avatar(name), tint: FILL[team], initC: '#4A4036',
         open: open.length, done, current: open.map(x => x.title).join(', ') || '—',
-        w: Math.min(load, 100) + '%', barC: load >= 100 ? '#1C1C1C' : FILL[team], labSt: load >= 100 ? HL : 'color: #3F3C36',
+        w: Math.min(load, 100) + '%', barC: load >= 100 ? '#4A4036' : FILL[team], labSt: load >= 100 ? HL : 'color: #4A4036',
         loadTxt: label + ' · ' + load + '%' };
     });
 
@@ -183,7 +210,7 @@ class Component extends DCLogic {
       return Object.assign({}, x, { up, upDone, blocked, behind, projected, late, color: COL[x.team],
         auto: x.source !== 'Manual', upTeam: up ? up.team : '', helperTxt: x.helper ? ' + ' + x.helper : '',
         dateTxt: x.status === 'Done' ? 'Done' : (late ? x.target + ' → ' + projected : 'Due ' + x.target),
-        ring: s.sel === x.id ? 'box-shadow: 0 0 0 2px #1C1C1C' : (s.upd[x.id] ? 'box-shadow: 0 0 0 2px #E8FF63' : ''), open: open(x.id),
+        ring: s.sel === x.id ? 'box-shadow: 0 0 0 2px #4A4036' : (s.upd[x.id] ? 'box-shadow: 0 0 0 2px #E8FF63' : ''), open: open(x.id),
         tabBg: COL[x.team], tabFg: FG(x.team), bg: x.status === 'Done' ? FILL[x.team] : TINT[x.team], fill: FILL[x.team],
         fillW: x.status === 'In progress' ? x.pct + '%' : '0%', aria: x.title + ', ' + x.team + ', ' + x.status });
     };
@@ -208,7 +235,7 @@ class Component extends DCLogic {
       vmOpen: !!s.viewMenu, vmExpanded: s.viewMenu ? 'true' : 'false', vmToggle: () => this.setState({ viewMenu: !this.state.viewMenu }),
       vmGroupLbl: gByTeam ? 'Teams:' : 'Tracks:', vmShowLbl: gFocus || 'All',
       vmGroups: [['track', 'Track'], ['team', 'Team']].map(([k, l]) => { const on = (k === 'team') === gByTeam;
-        return { label: l, on: on ? 'true' : 'false', st: on ? 'background: #1C1C1C; color: #F4F1EA' : 'background: transparent; color: #4A4740',
+        return { label: l, on: on ? 'true' : 'false', st: on ? 'background: #4A4036; color: #F4F1EA' : 'background: transparent; color: #6B5E54',
           pick: () => this.setState({ tlGroup: k, tlZoom: 'Week', sel: null }) }; }),
       vmItems: [null].concat(gByTeam ? TEAMS : TRACKS).map(g => { const on = g === gFocus;
         return { label: g || (gByTeam ? 'All teams' : 'All tracks'), on: on ? 'true' : 'false', check: on ? '✓' : '', bg: on ? '#F4F1EA' : 'transparent', sq: g ? sqOf(g) : [],
@@ -226,7 +253,7 @@ class Component extends DCLogic {
     const wkLabel = (d) => d < 12 ? 'Oct ' + (19 + d) : d <= 42 ? 'Nov ' + (d - 12) : d <= 73 ? 'Dec ' + (d - 42) : 'Jan ' + (d - 73);
     const tlWeeks = Array.from({ length: 13 }, (_, i) => {
       const d = i * 7; const now = todayDay >= d && todayDay < d + 7;
-      return { label: i === 12 ? wkLabel(d) + ' · Event' : (now ? 'Today' : wkLabel(d)), st: now ? HL + '; font-weight: 600' : 'color: #6B675E' };
+      return { label: i === 12 ? wkLabel(d) + ' · Event' : (now ? 'Today' : wkLabel(d)), st: now ? HL + '; font-weight: 600' : 'color: #6B5E54' };
     });
     const X = (d) => (d / DAYS * 1000).toFixed(1);
     const UNIT_TOP = 'M0 14 L0 4 ' + [0, 1, 2, 3].map(i => { const x = 3 + 23.5 * i + 5.25; return 'L' + x.toFixed(1) + ' 4 L' + x.toFixed(1) + ' 0 L' + (x + 13).toFixed(1) + ' 0 L' + (x + 13).toFixed(1) + ' 4'; }).join(' ') + ' L100 4 L100 14 Z';
@@ -258,12 +285,12 @@ class Component extends DCLogic {
           : x.status === 'In progress' ? 'background: linear-gradient(90deg, ' + FILL[name] + ' ' + x.pct + '%, ' + TINT[name] + ' ' + x.pct + '%)'
           : 'background: ' + TINT[name];
         return { title: x.title, label: x.title + ', ' + x.owner + ', ' + x.status + ', due ' + x.target + (x.late ? ', projected ' + x.projected : ''),
-          bar: 'left: ' + pct(start) + '; width: ' + pct(end - start) + '; ' + look + (s.sel === x.id ? '; box-shadow: 0 0 0 2px #1C1C1C' : ''),
+          bar: 'left: ' + pct(start) + '; width: ' + pct(end - start) + '; ' + look + (s.sel === x.id ? '; box-shadow: 0 0 0 2px #4A4036' : ''),
           slip: endEff > end ? 'left: ' + pct(end) + '; width: ' + pct(endEff - end) : 'display: none', open: x.open };
       });
       return { name, color: COL[name],
         note: cap + ' h/week · ' + (overWeeks ? 'over in ' + overWeeks + (overWeeks === 1 ? ' week' : ' weeks') : 'within capacity'),
-        noteSt: overWeeks ? HL : 'color: #6B675E', weeks, rows, isOpen: open, expanded: open ? 'true' : 'false', chev: open ? 'rotate(90deg)' : 'none',
+        noteSt: overWeeks ? HL : 'color: #6B5E54', weeks, rows, isOpen: open, expanded: open ? 'true' : 'false', chev: open ? 'rotate(90deg)' : 'none',
         toggle: () => this.setState({ tlOpen: Object.assign({}, this.state.tlOpen || {}, { [name]: !open }) }) };
     });
 
@@ -275,7 +302,7 @@ class Component extends DCLogic {
     const isWk = tlZoom === 'Week' || isTeam, isMo = tlZoom === 'Month';
     const KZ = isWk ? 1 : 0.6;
     const SZ = isTeam ? 12 : isWk ? 8 : isMo ? 3.4 : 1.5;
-    const CW = isTeam ? 620 : 180, CG = 14, RUL = 64, TOP = isWk ? 58 : isMo ? 34 : 30;
+    const CW = isTeam ? 620 : 180, CG = 14, RUL = 64, TOP = isWk ? 96 : isMo ? 34 : 30;
     const trackName = s.tlTrack || 'Sponsorship';
     const byTeam = s.tlGroup === 'team';
     const teamSel = s.tlTeam || 'Design';
@@ -348,14 +375,6 @@ class Component extends DCLogic {
       let days = 0; for (let d = Math.floor(S); d < E; d++) if (hit.some(it => it.s <= d + 0.5 && it.e > d + 0.5)) days++;
       return { hit, days: Math.max(days, hit.length ? 1 : 0), until: hit.length ? Math.ceil(Math.max(...hit.map(it => it.e))) : 0 };
     };
-    // where a chain really ends: its plan end, or later if tracked pace says so
-    const chainEnd = (id) => { const p = POS[id], dd = DD[id]; if (!p) return null;
-      const pj = !preview && dd && dd.late ? dayOf(dd.projected) : null; return { plan: p.end, likely: pj && pj > p.end ? pj : p.end }; };
-    const gapsFor = (key) => PLAN.filter(p => p.feeds === key).map(p => { const ids = p.items.filter(it => it.t && byId[it.t] && POS[it.t]).map(it => it.t); const id = ids[ids.length - 1];
-      return id && byId[id].status !== 'Done' ? FIX[key] - chainEnd(id).likely : null; }).filter(g => g !== null);
-    const minOf = (key) => { const g = gapsFor(key); return g.length ? Math.min(...g) : null; };
-    const minGap = minOf('apps');
-    const bufTxt = (g) => g === null ? '' : g >= 0 ? ' · ' + g + (g === 1 ? ' day' : ' days') + ' of buffer' : ' · ' + (-g) + (g === -1 ? ' day' : ' days') + ' short';
     const colRanges = [];
     let teamW = 0;
     (byTeam ? [] : PLAN).forEach((st, ci) => {
@@ -391,16 +410,17 @@ class Component extends DCLogic {
         const planGap = fixDay - lb.end, gap = planGap - slip;
         const dimS = preview && !hit ? 'opacity: 0.35;' : '';
         let top = bot + 3;
+        const bufLbl = (hPx) => hPx >= 22 && tlZoom !== 'Quarter';
         if (slip) { const hS = Math.min(slip * SZ, Math.max(ya - top, slip * SZ));
-          stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(hS - 2)}px; background: ${mix(FILL[lb.x.team], 0.14)}; border: 1.5px dashed #1C1C1C; ${dimS}`,
-            showLbl: tlZoom !== 'Quarter', lbl: 'likely ' + dd.projected + (gap >= 0 ? ' · ' + gap + (gap === 1 ? ' day' : ' days') + ' left' : ''), lblSt: 'background: #FFFDF8; color: #1C1C1C; box-shadow: inset 0 0 0 1px #1C1C1C' });
+          stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(hS - 2)}px; background: ${mix(FILL[lb.x.team], 0.14)}; border: 1.5px dashed #4A4036; ${dimS}`,
+            showLbl: bufLbl(hS - 2), lbl: 'likely ' + dd.projected + (gap >= 0 ? ' · ' + gap + (gap === 1 ? ' day' : ' days') + ' left' : ''), lblSt: 'background: #FFFDF8; color: #4A4036; box-shadow: inset 0 0 0 1px #4A4036' });
           top += hS; }
-        if (gap > 0 && ya - top > 2) stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(ya - top - 2)}px; background: repeating-linear-gradient(45deg, #E8FF63 0 5px, #FFFDF8 5px 10px); box-shadow: inset 0 0 0 1.5px #1C1C1C; ${dimS}`,
-          showLbl: !slip && tlZoom !== 'Quarter', lbl: gap + (gap === 1 ? ' day' : ' days') + ' of buffer', lblSt: 'background: #1C1C1C; color: #F4F1EA' });
-        else if (gap < 0 && !slip && bot - ya > 2) stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bot - ya)}px; border-radius: 0 0 5px 5px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #1C1C1C`,
-          showLbl: tlZoom !== 'Quarter', lbl: -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #1C1C1C; box-shadow: inset 0 0 0 1.5px #1C1C1C' });
-        else if (gap < 0 && slip) stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(-gap * SZ)}px; border-radius: 0 0 5px 5px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #1C1C1C`,
-          showLbl: tlZoom !== 'Quarter', lbl: 'likely ' + -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #1C1C1C; box-shadow: inset 0 0 0 1.5px #1C1C1C' });
+        if (gap > 0 && ya - top > 2) { const bh = ya - top - 2; stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(bh)}px; background: repeating-linear-gradient(45deg, #E8FF63 0 5px, #FFFDF8 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036; ${dimS}`,
+          showLbl: bufLbl(bh) && !slip, lbl: gap + (gap === 1 ? ' day' : ' days') + ' of buffer', lblSt: 'background: #4A4036; color: #F4F1EA' }); }
+        else if (gap < 0 && !slip && bot - ya > 2) { const bh = bot - ya; stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bh)}px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036`,
+          showLbl: bufLbl(bh), lbl: -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #4A4036; box-shadow: inset 0 0 0 1.5px #4A4036' }); }
+        else if (gap < 0 && slip) { const bh = -gap * SZ; stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bh)}px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036`,
+          showLbl: bufLbl(bh), lbl: 'likely ' + -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #4A4036; box-shadow: inset 0 0 0 1.5px #4A4036' }); }
       }
       // leads split a block into pieces from the team view
       if (isTeam) blocks.forEach(b => { if (b.it.wait || b.x.status === 'Done') return;
@@ -409,7 +429,7 @@ class Component extends DCLogic {
       const dim = preview && !hit ? 'opacity: 0.35;' : '';
       if (tlZoom === 'Quarter') stHeads.push({ name: st.name.split(' ')[0], st: 'left: ' + x0 + 'px;' + dim });
       // hat
-      const hatH = isWk ? 50 : isMo ? 24 : 5;
+      const hatH = isWk ? 86 : isMo ? 24 : 5;
       const hatTop = yd(start0) - hatH;
       const hatRef = st.hat ? byId[st.hat] : null;
       stHats.push({ st: `left: ${x0}px; top: ${f1(hatTop)}px; width: ${CW}px; height: ${hatH}px; ${dim}`, w: CW, h: hatH + 8,
@@ -417,7 +437,7 @@ class Component extends DCLogic {
         teams: [...new Set(blocks.filter(b => !b.it.wait).map(b => b.x.team))].map(t => ({ c: FILL[t], t })),
         canZoom: !isTeam && tlZoom !== 'Quarter', zoomLbl: 'Zoom into ' + st.name + ': see who does what',
         zoom: () => this.setState({ tlZoom: 'Team', tlTrack: st.name, sel: null }),
-        textSt: (isWk ? 'top: 8px' : 'top: 4px') , name: st.name, fs: isWk ? '13px' : '11px', showSub: isWk,
+        textSt: (isWk ? 'top: 8px' : 'top: 4px') , name: st.name, fs: isWk ? '13px' : '12px', showSub: isWk,
         hasDot: !!hatRef && !isWk, dotC: hatRef ? FILL[hatRef.team] : '#FFFDF8',
         pre: hatRef ? 'starts after' : 'starts ' + (st.from ? wkLabel(st.from) : 'Oct 19'),
         hasSlot: !!hatRef, slotName: hatRef ? hatRef.title : '', slotC: hatRef ? FILL[hatRef.team] : '#FFFDF8' });
@@ -450,12 +470,12 @@ class Component extends DCLogic {
           box: `left: ${x0}px; top: ${f1(yd(b.start))}px; width: ${CW}px; height: ${f1(h)}px; ${dim}`,
           w: CW, svgH: f1(h + 8), d: bp(CW, h, KZ, tlZoom === 'Quarter'),
           fill: isWait ? '#F4F1EA' : (done ? FILL[x.team] : TINT[x.team]),
-          stroke: isWait ? '#6B675E' : (selOn ? '#1C1C1C' : 'rgba(28,28,28,0.25)'), sw: selOn ? '2' : (isWait ? '1.5' : '1'), dash: isWait ? '4 3' : 'none',
+          stroke: isWait ? '#6B5E54' : (selOn ? '#4A4036' : 'rgba(74,64,54,0.25)'), sw: selOn ? '2' : (isWait ? '1.5' : '1'), dash: isWait ? '4 3' : 'none',
           growSt: growOn ? `top: ${f1(hb)}px; height: ${f1(hg - 1)}px; background: ${mix(FILL[x.team], 0.14)}; border-top: 1.5px dashed ${FILL[x.team]}` : 'display: none',
-          hasGrowLbl: growOn && tlZoom !== 'Quarter', growLblSt: `top: ${f1(hb + hg / 2 - 9)}px`,
+          hasGrowLbl: growOn && tlZoom !== 'Quarter' && hg >= 18, growLblSt: `top: ${f1(hb + hg / 2 - 9)}px`,
           textSt: tlZoom === 'Quarter' ? 'display: none' : (isWk ? 'left: 10px; right: 10px; top: 10px' : 'left: 8px; right: 8px; top: 4px'),
           fs: isWk ? '13px' : '12px', title: isWait ? (isWk ? 'Wait until' : 'Wait') : x.title,
-          titleInk: isWait ? '#4A4740' : '#1C1C1C',
+          titleInk: isWait ? '#6B5E54' : '#4A4036',
           hasDot: !isWk && !!ref, dotC: ref ? FILL[ref.team] : '#FFFDF8',
           hasChip: !!movedOn && tlZoom !== 'Quarter',
           showMeta: isWk && !isWait,
@@ -487,16 +507,16 @@ class Component extends DCLogic {
         return { pieces: [], showSplitNote: false, splitNote: '',
           box: `left: ${f1(left)}px; top: ${f1(top)}px; width: ${f1(w)}px; height: ${f1(h)}px; ${dimSt}`,
           w: f1(w), svgH: f1(h + 2), d: bp(Math.round(w), h, 0, true),
-          fill: done ? FILL[team] : TINT[team], stroke: selOn ? '#1C1C1C' : 'rgba(28,28,28,0.25)', sw: selOn ? '2' : '1', dash: 'none',
+          fill: done ? FILL[team] : TINT[team], stroke: selOn ? '#4A4036' : 'rgba(74,64,54,0.25)', sw: selOn ? '2' : '1', dash: 'none',
           growSt: hg ? `top: ${f1(hb)}px; height: ${f1(hg - 1)}px; background: ${mix(FILL[team], 0.14)}; border-top: 1.5px dashed ${FILL[team]}` : 'display: none',
           hasGrowLbl: !!hg, growLblSt: `top: ${f1(hb + hg / 2 - 9)}px`,
-          textSt: 'left: 10px; right: 8px; top: 9px', fs: '13px', title, titleInk: '#1C1C1C',
+          textSt: 'left: 10px; right: 8px; top: 9px', fs: '13px', title, titleInk: '#4A4036',
           hasDot: false, dotC: '#FFFDF8', hasChip: !!moved, showMeta: h >= 44, meta,
           hasSlot: false, slotPre: '', slotName: '', slotC: '#FFFDF8', open: dd ? dd.open : (() => {}), aria };
       };
       const flatHead = (left, w, name, team, pre, zoom) => ({
-        st: `left: ${f1(left)}px; top: ${f1(yd(0) - 50)}px; width: ${f1(w)}px; height: 50px;`, w: f1(w), h: 52,
-        d: bp(Math.round(w), 50, 0, true), showText: true, teams: [{ c: FILL[team], t: team }],
+        st: `left: ${f1(left)}px; top: ${f1(yd(0) - 86)}px; width: ${f1(w)}px; height: 86px;`, w: f1(w), h: 88,
+        d: bp(Math.round(w), 86, 0, true), showText: true, teams: [{ c: FILL[team], t: team }],
         canZoom: !!zoom, zoomLbl: zoom ? 'Zoom into ' + name + ': see who does what' : '', zoom: zoom || (() => {}),
         textSt: 'top: 8px', name, fs: '13px', showSub: true, hasDot: false, dotC: '#FFFDF8',
         pre, hasSlot: false, slotName: '', slotC: '#FFFDF8' });
@@ -563,7 +583,7 @@ class Component extends DCLogic {
     const stW = isTeam ? RUL + CW + 300 : byTeam ? teamW : RUL + PLAN.length * CW + (PLAN.length - 1) * CG;
     const sideX = RUL + CW + 24;
     const placed = [{ day: appsDay, left: 64 }];
-    const stFixed = [[readyDay, 'Ready by · ' + wkLabel(readyDay) + bufTxt(minOf('ready'))], [eventDay, 'Event · ' + wkLabel(eventDay)]].map(([day, lbl]) => {
+    const stFixed = [[readyDay, 'Ready by · ' + wkLabel(readyDay)], [eventDay, 'Event · ' + wkLabel(eventDay)]].map(([day, lbl]) => {
       let left = 64; while (placed.some(p => p.left === left && Math.abs(p.day - day) * SZ < 24)) left += 300;
       placed.push({ day, left });
       return { lbl, lineSt: `top: ${f1(yd(day) - 1)}px`, lblSt: `top: ${f1(yd(day) + 6)}px; left: ${isTeam ? sideX : left}px` };
@@ -600,8 +620,8 @@ class Component extends DCLogic {
       tlIsPlan: true, tlIsLoad: false,
       tlLevel: isTeam ? trackName + ': who does what' : 'Project', tlLevelShort: isTeam ? 'Team' : 'Track',
       tlHint: isTeam ? 'Pinch out or ⌘/Ctrl + scroll to go back to the whole project.' : 'Pinch in or ⌘/Ctrl + scroll over a track to see who does what.',
-      tlOutSt: byTeam ? 'background: transparent; color: #4A4740' : 'background: #1C1C1C; color: #F4F1EA',
-      tlInSt: byTeam ? 'background: #1C1C1C; color: #F4F1EA' : 'background: transparent; color: #4A4740',
+      tlOutSt: byTeam ? 'background: transparent; color: #6B5E54' : 'background: #4A4036; color: #F4F1EA',
+      tlInSt: byTeam ? 'background: #4A4036; color: #F4F1EA' : 'background: transparent; color: #6B5E54',
       tlOutPressed: byTeam ? 'false' : 'true', tlInPressed: byTeam ? 'true' : 'false',
       tlInLbl: 'Zoom into ' + trackName + ': see who does what',
       tlZoomIn: () => this.setState({ tlGroup: 'team', tlZoom: 'Week', sel: null }),
@@ -622,12 +642,12 @@ class Component extends DCLogic {
         } else if (e.deltaY > 0 && isTeam) this.setState({ tlZoom: 'Week' });
       },
       tlViews: [['plan', 'Plan'], ['load', 'Team load']].map(([k, l]) => ({ label: l, pressed: (s.tlView || 'plan') === k ? 'true' : 'false',
-        st: (s.tlView || 'plan') === k ? 'background: #1C1C1C; color: #F4F1EA' : 'background: transparent; color: #4A4740', pick: () => this.setState({ tlView: k }) })),
+        st: (s.tlView || 'plan') === k ? 'background: #4A4036; color: #F4F1EA' : 'background: transparent; color: #6B5E54', pick: () => this.setState({ tlView: k }) })),
       tlZooms: ['Team', 'Week', 'Month', 'Quarter'].map(z => ({ label: z, pressed: tlZoom === z ? 'true' : 'false',
-        st: tlZoom === z ? 'background: #1C1C1C; color: #F4F1EA' : 'background: transparent; color: #4A4740', pick: () => this.setState({ tlZoom: z }) })),
+        st: tlZoom === z ? 'background: #4A4036; color: #F4F1EA' : 'background: transparent; color: #6B5E54', pick: () => this.setState({ tlZoom: z }) })),
       tlTeamOn: isTeam, tlBackAll: () => this.setState({ tlZoom: 'Week' }),
       tlTracks: PLAN.map(p => ({ label: p.name, pressed: p.name === trackName ? 'true' : 'false',
-        st: p.name === trackName ? 'background: #1C1C1C; color: #F4F1EA' : 'background: #EFEAE0; color: #1C1C1C', pick: () => this.setState({ tlTrack: p.name }) })),
+        st: p.name === trackName ? 'background: #4A4036; color: #F4F1EA' : 'background: #EFEAE0; color: #4A4036', pick: () => this.setState({ tlTrack: p.name }) })),
       tlSideSt: `left: ${sideX}px; top: ${TOP}px`, tlSideTitle: byTeam ? teamSel : trackName,
       tlBackLbl: byTeam ? '← All teams' : '← All tracks', tlSideHand: !byTeam,
       tlPlanAria: byTeam ? (isTeam ? teamSel + ': who does what' : 'Plan by team') : (isTeam ? trackName + ': who does what' : 'Plan by track of work'),
@@ -635,8 +655,8 @@ class Component extends DCLogic {
         ? (teamSel === 'Co-presidents' ? 'You and Alex split' : (s.leads[teamSel] || 'The lead') + ' (' + teamSel + ' lead) splits') + ' the team’s blocks between people. An empty stretch means nothing is scheduled for that person yet.'
         : 'Co-presidents set these blocks and their due dates. ' + (trackLeads.length ? trackLeads.join(' and ') : 'The co-presidents') + (trackLeads.length > 1 ? ' split' : ' splits') + ' each block across their team.',
       tlSideLeads: (trackLeads.length ? trackLeads.join(' and ') : 'The co-presidents') + (trackLeads.length > 1 ? ' split' : ' splits') + ' each block across their team.',
-      stRuler, stHeads, stHats, stItems, stBufs, stAdds, stWpx: (stW + (byTeam && !isTeam && clashEnd ? 380 : 0)) + 'px', stHpx: f1(yd(92) + 36) + 'px', stLineW: (stW - RUL + 8) + 'px',
-      appsLineSt: `top: ${f1(yd(appsDay) - 1)}px`, appsLblSt: `top: ${f1(yd(appsDay) + 6)}px` + (isTeam ? `; left: ${sideX}px` : ''), appsLbl: 'Applications open · ' + wkLabel(appsDay) + (appsDay !== 78 ? ' · moved' : '') + bufTxt(minGap), stFixed,
+      stRuler, stHeads, stHats, stItems, stBufs, stAdds, stWpx: (stW + (byTeam && !isTeam && clashEnd ? 380 : 0)) + 'px', stHpx: f1(yd(92) + 56) + 'px', stLineW: (stW - RUL + 8) + 'px',
+      appsLineSt: `top: ${f1(yd(appsDay) - 1)}px`, appsLblSt: `top: ${f1(yd(appsDay) + 6)}px` + (isTeam ? `; left: ${sideX}px` : ''), appsLbl: 'Applications open · ' + wkLabel(appsDay) + (appsDay !== 78 ? ' · moved' : ''), stFixed,
       todayOn, todayLineSt: `top: ${f1(yd(todayDay))}px`, todayLblSt: `top: ${f1(yd(todayDay) - 9)}px`,
       clashShow: !!clashEnd, clashSt: `left: ${isTeam ? sideX : byTeam ? stW + 12 : RUL + 3 * (CW + CG)}px; top: ${f1(yd(clashEnd || 0) - 10)}px`,
       clashTxt: '← Build website now ends ' + wkLabel(clashEnd || 0) + ', ' + ((clashEnd || 0) - appsDay) + ' days after applications open',
@@ -652,9 +672,9 @@ class Component extends DCLogic {
         { c: FILL.Design, t: 'Design · Website mockups moves to ' + mockNew },
         { c: FILL.Tech, t: 'Tech · Build website moves to ' + buildNew },
         { c: FILL['Co-presidents'], t: 'Co-presidents · Applications open, ' + wkLabel(appsDay) },
-        { c: '#6B675E', t: 'Sponsorship, Logistics and Social: not affected' }],
+        { c: '#6B5E54', t: 'Sponsorship, Logistics and Social: not affected' }],
       tlOpts: optLabels.map((l, i) => ({ label: l, checked: opt === i ? 'true' : 'false',
-        bg: opt === i ? 'background: #34322E' : 'background: transparent',
+        bg: opt === i ? 'background: #3A312A' : 'background: transparent',
         dot: opt === i ? 'width: 16px; height: 16px; border-radius: 8px; background: #E8FF63; flex: none' : 'width: 16px; height: 16px; border-radius: 8px; border: 2px solid #9B958A; box-sizing: border-box; flex: none',
         pick: () => this.setState({ tlOpt: i }) })),
       tlApprove: () => {
@@ -689,18 +709,18 @@ class Component extends DCLogic {
     D.forEach(x => {
       if (x.behind && (x.ev.lead || s.helped[x.id])) attention.push({ kind: s.helped[x.id] ? 'Help asked' : 'Behind pace', title: x.title,
         sub: s.helped[x.id] ? x.owner + ' asked for help, with the evidence attached' : x.owner + ' was told ' + x.ev.when + ' · still behind · no reply yet',
-        chipStyle: 'background: #1C1C1C; color: #E8FF63', open: x.open });
+        chipStyle: 'background: #4A4036; color: #E8FF63', open: x.open });
       if (x.blocked && x.late) attention.push({ kind: 'Moved', title: x.title, sub: 'Moved ' + x.slip + ': waiting on ' + x.up.title + ' (' + x.up.team + ')',
-        chipStyle: 'background: #1C1C1C; color: #FFFDF8', open: x.open });
+        chipStyle: 'background: #4A4036; color: #FFFDF8', open: x.open });
     });
 
     // selected task
     let sel = null;
     if (s.sel) {
       const x = D.find(y => y.id === s.sel);
-      const segBase = 'flex: 1; height: 34px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 500; ';
+      const segBase = 'flex: 1; height: 36px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 500; ';
       const statusBtns = ['To do', 'In progress', 'Done'].map(label => ({ label, on: x.status === label ? 'true' : 'false',
-        style: segBase + (x.status === label ? 'background: #F4F1EA; color: #1C1C1C; font-weight: 600' : 'background: transparent; color: #F4F1EA'),
+        style: segBase + (x.status === label ? 'background: #F4F1EA; color: #4A4036; font-weight: 600' : 'background: transparent; color: #F4F1EA'),
         set: () => { this.updTask(x.id, { [s.week9 ? 'status' : 'draft']: label, pct: label === 'Done' ? 100 : (label === 'To do' ? 0 : Math.max(x.pct, 10)) }); this.say(x.title + ' moved to ' + label + '.'); } }));
       const blocking = D.filter(y => y.waitsOn === x.id).map(y => ({ title: y.title, team: y.team, color: y.color, fg: FG(y.team), open: y.open }));
       const helpers = people.filter(p => p.load < 50 && p.team !== 'Co-presidents' && p.name !== x.owner && p.name !== x.helper)
@@ -730,7 +750,7 @@ class Component extends DCLogic {
       const lateDays = x.late ? (dayOf(x.projected) - dayOf(x.target)) : 0;
       const ALL = ((s.week9 ? (this.seedComments()[x.id] || []) : []).concat((s.comments || {})[x.id] || []));
       const ownerP = people.find(p => p.name === x.owner) || {};
-      const parts = (t) => t.split(/(@\w+)/).filter(Boolean).map(t2 => ({ t: t2, st: t2[0] === '@' ? 'font-weight: 600; background: #EFEAE0; border-radius: 3px; padding: 0 2px' : '' }));
+      const parts = (t) => t.split(/(@\w+)/).filter(Boolean).map(t2 => ({ t: t2, st: t2[0] === '@' ? 'font-weight: 600; background: #EFEAE0; border-radius: 4px; padding: 0 2px' : '' }));
       const postComment = () => {
         const st = this.state; const text = (st.cDraft || '').trim(); if (!text) return;
         const add = [{ who: 'You', when: 'just now', text }];
@@ -775,10 +795,7 @@ class Component extends DCLogic {
         progAria: cnt ? Math.round(x.pct / 100 * cnt[0]) + ' of ' + cnt[0] + ' ' + cnt[1] : nDone + ' of ' + pcs.length + ' pieces done',
         hasBar: !!cnt || pcs.length > 0, hasPieces: pcs.length > 0,
         pieces: pcs.map(([who, title], i) => ({ who, title, av: this.avatar(who), on: pd[i] ? 'true' : 'false', mark: pd[i] ? '✓' : '', toggle: togglePiece(i),
-          boxSt: pd[i] ? 'background: #1C1C1C; color: #F4F1EA' : 'border: 1.5px solid #1C1C1C', txtSt: pd[i] ? 'color: #6B675E; text-decoration: line-through' : '' })),
-        pctNote: cnt ? 'Counted from ' + INFO[3] + ', so nobody has to update it.'
-          : pcs.length ? 'Tick a piece off when it’s finished.' + (linked ? ' Connect ' + INFO[3] + ' and TaskMaster will count it instead.' : '')
-          : 'Not split into pieces yet. ' + (s.leads[x.team] && x.team !== 'Co-presidents' ? s.leads[x.team] + ' can split it from the team view' : 'Split it from the team view') + (linked ? ', or connect ' + INFO[3] + ' and TaskMaster will count it.' : '.'),
+          boxSt: pd[i] ? 'background: #4A4036; color: #F4F1EA' : 'border: 1.5px solid #4A4036', txtSt: pd[i] ? 'color: #6B5E54; text-decoration: line-through' : '' })),
         trackMark: linked ? INFO[2] : '—', trackLogo: linked ? this.logo(INFO[1]) : '', trackLogoShow: linked ? 'block' : 'none', noLogo: !linked, trackName: linked ? INFO[3] + (connected ? ' · connected' : ' · not connected') : 'No tool linked',
         trackDetail: linked ? INFO[4] : 'The owner updates progress by hand. Link a sheet, repo or file and TaskMaster will track it.',
         trackNeedsAct: !connected, trackActLabel: linked ? 'Connect' : 'Link a tool',
@@ -808,7 +825,7 @@ class Component extends DCLogic {
         askHelp: () => { this.setState({ helped: Object.assign({}, s.helped, { [x.id]: true }) }); this.say('The co-presidents were notified, with the evidence attached.'); },
         hasDep: !!up, depBlocked: x.blocked && x.late, depReady: !!up && x.upDone,
         movedNote: up ? 'Moved ' + x.slip + ' later because ' + up.title + ' (' + up.team + ') is behind. The nudge went to ' + up.owner + ', not to ' + x.owner + '.' : '',
-        upTitle: up ? up.title : '', upTeam: up ? up.team : '', upOwner: up ? up.owner : '', upColor: up ? COL[up.team] : '#FFFDF8', upFg: up ? FG(up.team) : '#1C1C1C',
+        upTitle: up ? up.title : '', upTeam: up ? up.team : '', upOwner: up ? up.owner : '', upColor: up ? COL[up.team] : '#FFFDF8', upFg: up ? FG(up.team) : '#4A4036',
         upStatus: up ? up.status : '', upProj: up ? decorate(up).projected : '', openUp: up ? open(up.id) : null,
         hasBlocking: blocking.length > 0, blocking, hasDeps: !!up || blocking.length > 0, stack: depStack, hasHelpers: false, helpers: []
       });
@@ -825,7 +842,7 @@ class Component extends DCLogic {
     const tools = TOOLS.map(([k, mark, name, reads]) => {
       const on = s.conn[k];
       return { mark, name, reads, logo: this.logo(k), logoShow: 'block', pressed: on ? 'true' : 'false', btnLabel: on ? 'Connected' : 'Allow',
-        btnStyle: on ? 'background: #E8FF63; color: #1C1C1C; font-weight: 600' : '',
+        btnStyle: on ? 'background: #E8FF63; color: #4A4036; font-weight: 600' : '',
         toggle: () => this.setState({ conn: Object.assign({}, this.state.conn, { [k]: !on }) }) };
     });
     const nConn = Object.values(s.conn).filter(Boolean).length;
@@ -844,13 +861,13 @@ class Component extends DCLogic {
       const cur = i === curIdx;
       const sub = ok ? done : (cur ? (i === 5 ? 'Ready: open it from the chat' : 'TaskMaster is asking about this') : todo);
       return { label, sub, mark: ok ? '✓' : String(i + 1),
-        dot: ok ? 'background: #1C1C1C; color: #FFFDF8' : (cur ? 'background: #E8FF63; color: #1C1C1C' : 'background: #EBE6DC; color: #6B675E'),
-        line: i === 5 ? 'transparent' : (ok ? '#1C1C1C' : '#E0DACE'), weight: cur || ok ? 600 : 500,
-        color: ok || cur ? '#1C1C1C' : '#6B675E', subC: '#6B675E' };
+        dot: ok ? 'background: #4A4036; color: #FFFDF8' : (cur ? 'background: #E8FF63; color: #4A4036' : 'background: #EBE6DC; color: #6B5E54'),
+        line: i === 5 ? 'transparent' : (ok ? '#4A4036' : '#E0DACE'), weight: cur || ok ? 600 : 500,
+        color: ok || cur ? '#4A4036' : '#6B5E54', subC: '#6B5E54' };
     });
 
     // chat
-    const SAMPLES = this.samples(), REPLIES = this.replies(), EDITS = this.planEdits();
+    const EDITS = this.planEdits();
     const FILES = { timeline: ['Hackathon 2026 timeline.xlsx', 'Spreadsheet'], sheet: ['Sponsor outreach', 'Google Sheet'] };
     const fileObjs = (ids) => ids.map(id => ({ name: FILES[id][0], kind: FILES[id][1], removeLabel: 'Remove ' + FILES[id][0],
       remove: () => this.setState({ files: this.state.files.filter(f => f !== id) }) }));
@@ -862,21 +879,19 @@ class Component extends DCLogic {
       if (lead.length) out.push({ isP: true, isList: false, text: lead.join(' '), items: [] });
       if (items.length) out.push({ isP: false, isList: true, text: '', items });
       return out; }, []);
-    const thread = s.chatLog.map(m => ({ blocks: fmt(m.text), mine: !!m.mine, theirs: !m.mine && !m.tools && !m.offer, isTools: !!m.tools, isOffer: !!m.offer, open: openWs, text: m.text || '',
-      files: fileObjs(m.files || []), hasFiles: !!(m.files && m.files.length), tools: m.tools ? tools : [] }));
-    const describeStep = (st, text, files) => {
-      const t = st.chatTurn;
-      const add = [{ mine: true, text, files: files || [] }, { mine: false, text: REPLIES[t] }].concat(t + 1 === 4 ? [{ tools: true }, { offer: true, text: "That's enough to build your workspace: 13 tasks, 12 people and 3 dependencies. It stays a draft, only visible to you, until you share it with the team." }] : []);
-      return { chatLog: st.chatLog.concat(add), chatTurn: t + 1, composer: t + 1 < SAMPLES.length ? SAMPLES[t + 1] : '', banner: '' };
-    };
+    const motion = (delay, i) => delay == null ? '' : 'animation: arrive .5s ease-out both; animation-delay: ' + (parseFloat(delay) + (i || 0) * 0.07) + 's';
+    const thread = s.chatLog.map(m => ({
+      blocks: fmt(m.text).map((b, i) => Object.assign({}, b, { in: m.arrive != null && !m.tools && !m.offer ? motion(m.arrive, i) : '' })),
+      mine: !!m.mine, theirs: !m.mine && !m.tools && !m.offer, isTools: !!m.tools, isOffer: !!m.offer, open: openWs, text: m.text || '',
+      files: fileObjs(m.files || []), hasFiles: !!(m.files && m.files.length), tools: m.tools ? tools : [],
+      in: m.arrive != null && (m.tools || m.offer) ? motion(m.arrive, 0) : '' }));
     const send = () => {
-      const st = this.state; const text = (st.composer || '').trim(); if (!text) return;
-      if (describing) { this.setState(describeStep(st, text)); return; }
-      this.setState({ chatLog: st.chatLog.concat([{ mine: true, text }, { mine: false, text: "Noted. I'll include that. Open the workspace when you're ready; you can keep adding context there." }]), composer: '' });
+      const st = this.state; const text = (st.composer || '').trim(); if (!text && !st.files.length) return;
+      this.postChat(text, st.files, false);
     };
     const sendFirst = () => {
-      const st = this.state; const text = (st.composer || '').trim(); if (!text) return;
-      this.setState(Object.assign({ step: 'setup', origin: 'ai', chatLog: [], chatTurn: 0 }, describeStep(Object.assign({}, st, { chatLog: [], chatTurn: 0 }), text, st.files)));
+      const st = this.state; const text = (st.composer || '').trim(); if (!text && !st.files.length) return;
+      this.postChat(text, st.files, true);
     };
 
     // relay panel (board)
@@ -909,8 +924,8 @@ class Component extends DCLogic {
     ].map(([id, title, sub]) => ({ title, sub, pick: () => this.setState({ importPick: id }),
       style: 'text-align: left; padding: 18px; display: flex; flex-direction: column; gap: 4px; ' + (s.importPick === id ? 'background: #E8FF63' : '') }));
 
-    const tabOn = 'height: 32px; padding: 0 16px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; background: #F4F1EA; color: #1C1C1C';
-    const tabOff = 'height: 32px; padding: 0 16px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 500; background: transparent; color: #F4F1EA';
+    const tabOn = 'height: 36px; padding: 0 16px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 600; background: #F4F1EA; color: #4A4036';
+    const tabOff = 'height: 36px; padding: 0 16px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 500; background: transparent; color: #F4F1EA';
 
     return {
       isStart: s.step === 'start', isImport: s.step === 'import', isSetup: s.step === 'setup', isBoard: s.step === 'board',
@@ -920,7 +935,7 @@ class Component extends DCLogic {
       startManual: go('board', { origin: 'manual', askOpen: true, askLog: [], week9: false, shared: false }),
       startImport: go('import', { origin: 'import' }), toStart: go('start'), importOpts,
       doImport: go('board', { origin: 'import', askOpen: true, askLog: [], week9: true, shared: false }),
-      wizard, thread, send,
+      wizard, thread, thinking: !!s.thinking, send,
       composerHint: describing ? 'Prototype: a sample answer is filled in' : 'Anything else TaskMaster should know?',
       isDraft: !s.shared, showW9: s.shared && s.week9, showW1: s.shared && !s.week9,
       weekTxt: !s.shared ? 'Only you can see this draft' : (s.week9 ? 'Week 9 of 16' : 'Week 1 of 16'),
@@ -935,14 +950,14 @@ class Component extends DCLogic {
       tabBoardStyle: s.tab === 'board' ? tabOn : tabOff, tabPeopleStyle: s.tab === 'people' ? tabOn : tabOff,
       tabTimelineStyle: s.tab === 'timeline' ? tabOn : tabOff,
       vTlPressed: s.tab === 'timeline' ? 'true' : 'false', vBdPressed: s.tab !== 'timeline' ? 'true' : 'false',
-      vTlSt: s.tab === 'timeline' ? 'background: #1C1C1C' : 'background: transparent', vBdSt: s.tab !== 'timeline' ? 'background: #1C1C1C' : 'background: transparent',
-      vTlInk: s.tab === 'timeline' ? '#F4F1EA' : '#4A4740', vBdInk: s.tab !== 'timeline' ? '#F4F1EA' : '#4A4740', isTimelineTab: s.tab === 'timeline', toTimelineTab: () => this.setState({ tab: 'timeline' }),
+      vTlSt: s.tab === 'timeline' ? 'background: #4A4036' : 'background: transparent', vBdSt: s.tab !== 'timeline' ? 'background: #4A4036' : 'background: transparent',
+      vTlInk: s.tab === 'timeline' ? '#F4F1EA' : '#6B5E54', vBdInk: s.tab !== 'timeline' ? '#F4F1EA' : '#6B5E54', isTimelineTab: s.tab === 'timeline', toTimelineTab: () => this.setState({ tab: 'timeline' }),
       tlWeeks, tlTeams, todayPct: pct(todayDay), ...stVals,
       depBrick: 'M0 4 Q0 0 4 0 L14 0 L20 7 L36 7 L42 0 L356 0 Q360 0 360 4 L360 52 Q360 56 356 56 L42 56 L36 63 L20 63 L14 56 L4 56 Q0 56 0 52 Z',
       attention, hasAttention: attention.length > 0, teamProg, columns, people,
       hasSel: !!sel, sel: sel || {}, closeSel: () => this.setState({ sel: null, cDraft: '' }),
       showAsk: s.step === 'board' && s.askOpen && !sel, toggleAsk: () => this.setState({ askOpen: !s.askOpen, sel: null }),
-      askPressed: s.askOpen ? 'true' : 'false', askBtnStyle: s.askOpen ? 'background: #1C1C1C; color: #F4F1EA; border-color: #1C1C1C' : '', askLabel: s.askOpen ? 'Hide the TaskMaster panel' : 'Ask TaskMaster: opens a side panel', askPanelFill: s.askOpen ? '#F4F1EA' : 'none', askInk: s.askOpen ? '#F4F1EA' : '#1C1C1C',
+      askPressed: s.askOpen ? 'true' : 'false', askBtnStyle: s.askOpen ? 'background: #4A4036; color: #F4F1EA; border-color: #4A4036' : '', askLabel: s.askOpen ? 'Hide the TaskMaster panel' : 'Ask TaskMaster: opens a side panel', askPanelFill: s.askOpen ? '#F4F1EA' : 'none', askInk: s.askOpen ? '#F4F1EA' : '#4A4036',
       boardPad: s.askOpen && !sel ? 'padding-right: 400px' : '',
       headerPad: s.step === 'board' && s.askOpen && !sel ? 'padding-right: 424px' : '',
       moreOpen: !!s.moreOpen, moreExpanded: s.moreOpen ? 'true' : 'false', toggleMore: () => this.setState({ moreOpen: !s.moreOpen }),
@@ -950,7 +965,7 @@ class Component extends DCLogic {
         .concat([{ label: 'Project details and team leads', act: () => this.setState({ moreOpen: false, detailsOpen: true, sel: null, pd: Object.assign({}, this.state.proj) }) },
           { label: 'Connected tools', act: () => { this.setState({ moreOpen: false }); this.say('Prototype: connected tools would open here.'); } },
           { label: 'Export as PDF', act: () => { this.setState({ moreOpen: false }); this.say('Prototype: export would start here.'); } }]),
-      shareLabel: s.shared ? 'Share' : 'Share with team', shareStyle: 'background: transparent', shareInk: '#1C1C1C',
+      shareLabel: s.shared ? 'Share' : 'Share with team', shareStyle: 'background: transparent', shareInk: '#4A4036',
       shareAct: s.shared ? () => this.say('Prototype: invite more people or copy a link.') : () => this.setState({ shareOpen: true, sel: null, moreOpen: false }),
       openProfile: () => this.say('Prototype: your profile, notifications and settings would open here.'),
       askThread, askSuggest, hasAskSuggest: askSuggest.length > 0, askSend,
@@ -976,7 +991,7 @@ class Component extends DCLogic {
         return { team: tm, bg: COL[tm], fg: FG(tm), lead, av: this.avatar(lead), id: 'lead-' + i, aria: tm + ' lead', count: mem.length + (mem.length === 1 ? ' person' : ' people'),
           opts: mem.map(p => ({ name: p.name })),
           onLead: (e) => { this.setState({ leads: Object.assign({}, this.state.leads, { [tm]: e.target.value }) }); this.say(e.target.value + ' is now the ' + tm + ' lead.'); } }; }),
-      cDraft: s.cDraft || '', hasCDraft: !!(s.cDraft || '').trim(), cRows: (s.cDraft || '').trim() ? '3' : '1', clearCDraft: () => this.setState({ cDraft: '' }), meAv: this.avatar('You'), onCDraft: (e) => this.setState({ cDraft: e.target.value }),
+      cDraft: s.cDraft || '', hasCDraft: !!(s.cDraft || '').trim(), cRows: (s.cDraft || '').trim() ? '3' : '2', clearCDraft: () => this.setState({ cDraft: '' }), meAv: this.avatar('You'), onCDraft: (e) => this.setState({ cDraft: e.target.value }),
       ...vmVals, hasToast: !!s.toast, toast: s.toast, toastBottom: stVals.tlAskShow && s.tab === 'timeline' ? '84px' : '24px'
     };
   }

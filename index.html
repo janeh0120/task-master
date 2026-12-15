@@ -8,37 +8,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1C1C1C;background:#F4F1EA}
+:root{
+  --text:#4A4036;--text-soft:#6B5E54;--paper:#FFFDF8;--page:#F4F1EA;--sand:#EFEAE0;
+  --stone:#EBE6DC;--stone-hover:#E0DACE;--line:#D9D3C7;--lime:#E8FF63;--lime-hover:#DCF545;
+  --on-ink:#FFFDF8;--ink-hover:#5C5148
+}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:22px;color:var(--text);background:var(--page)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-0.01em;font-optical-sizing:none;font-variation-settings:'opsz' 18}
 .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
-.btn{height:40px;padding:0 18px;border-radius:999px;border:0;background:#EBE6DC;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{background:#E0DACE}
-.btnp{background:#1C1C1C;color:#FFFDF8}
-.btnp:hover{background:#3A3833}
-.btnl{background:#E8FF63;color:#1C1C1C;font-weight:600}
-.btnl:hover{background:#DCF545}
-.btn2{background:#FFFDF8;border:1px solid #D9D3C7}
-.btn2:hover{background:#F4F1EA}
-.hb{height:38px;background:transparent;border:1px solid #D9D3C7}
-.hb:hover{background:#EFEAE0}
-.card{background:#FFFDF8;border:0;border-radius:8px}
+.btn{height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--stone);color:var(--text);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--stone-hover)}
+.btn.onink{background:transparent;color:var(--page)}
+.btn.onink:hover{background:rgba(255,253,248,0.14);color:var(--page)}
+.btnp{background:var(--text);color:var(--on-ink)}
+.btnp:hover{background:var(--ink-hover)}
+.btnl{background:var(--lime);color:var(--text);font-weight:600}
+.btnl:hover{background:var(--lime-hover)}
+.btn2{background:var(--paper);border:1px solid var(--line);color:var(--text)}
+.btn2:hover{background:var(--page)}
+.icon{width:36px;height:36px;padding:0;justify-content:center;background:transparent;border-radius:999px}
+.btn.icon:hover{background:var(--sand)}
+.card{background:var(--paper);border:0;border-radius:8px}
 .hz:hover{background:rgba(244,241,234,0.10) !important}
-.hz:focus-visible{outline:2px solid #E8FF63;outline-offset:2px}
-.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;background:#EBE6DC;color:#1C1C1C;white-space:nowrap}
-.tag{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-.lbl{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#6B675E}
-.bar{height:6px;border-radius:999px;background:#EBE6DC;overflow:hidden}
+.hz:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;background:var(--stone);color:var(--text);white-space:nowrap}
+.mark{display:inline-flex;align-items:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:600;line-height:16px;background:var(--text);color:var(--page);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.tag{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.lbl{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft)}
+.bar{height:6px;border-radius:999px;background:var(--stone);overflow:hidden}
 .prog{-webkit-appearance:none;appearance:none;position:absolute;left:0;top:0;width:100%;height:22px;margin:0;background:transparent;cursor:ew-resize}
 .prog::-webkit-slider-runnable-track{height:22px;background:transparent}
-.prog::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:8px;height:30px;margin-top:-4px;border-radius:4px;background:#1C1C1C;border:2px solid #FFFDF8}
+.prog::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:8px;height:30px;margin-top:-4px;border-radius:4px;background:var(--text);border:2px solid var(--paper)}
 .prog::-moz-range-track{height:22px;background:transparent}
-.prog::-moz-range-thumb{width:8px;height:30px;border-radius:4px;background:#1C1C1C;border:2px solid #FFFDF8}
-.hl{background:#E8FF63;color:#1C1C1C;padding:0 4px;border-radius:3px}
+.prog::-moz-range-thumb{width:8px;height:30px;border-radius:4px;background:var(--text);border:2px solid var(--paper)}
+.hl{background:var(--lime);color:var(--text);padding:0 4px;border-radius:4px}
 @keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 .slidein{animation:slidein .35s ease-out}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #1C1C1C;outline-offset:2px}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.28}40%{opacity:1}}
+.think{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:12px;background:#EFEAE0;width:max-content}
+.think span{width:6px;height:6px;border-radius:999px;background:#6B5E54;animation:blink 1.05s infinite}
+.think span:nth-child(2){animation-delay:.16s}
+.think span:nth-child(3){animation-delay:.32s}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -48,13 +62,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <header style="height: 64px; background: #F4F1EA; display: flex; align-items: center; gap: 24px; padding: 0 24px; flex-wrap: wrap; box-sizing: border-box; {{ headerPad }}">
   <div style="display: flex; align-items: center; gap: 10px">
-    <span class="serif" style="font-size: 22px">TaskMaster</span>
+    <span class="serif" style="font-size: 18px">TaskMaster</span>
   </div>
   <sc-if value="{{ isSetup }}" hint-placeholder-val="{{ false }}">
-    <span style="font-size: 14px; color: #6B675E">New project · setting up</span>
+    <span style="font-size: 14px; color: #6B5E54">New project · setting up</span>
   </sc-if>
   <span style="flex: 1"></span>
-  <button onClick="{{ openProfile }}" aria-label="Your profile" title="Your profile" style="width: 36px; height: 36px; border-radius: 999px; border: 0; background: #EBE6DC; color: #1C1C1C; font-weight: 600; font-size: 14px">Y</button>
+  <button onClick="{{ openProfile }}" aria-label="Your profile" title="Your profile" style="width: 36px; height: 36px; border-radius: 999px; border: 0; background: #EBE6DC; color: #4A4036; font-weight: 600; font-size: 14px">Y</button>
 </header>
 
 <main style="flex: 1; padding: 32px 24px 64px">
@@ -63,31 +77,31 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <sc-if value="{{ isStart }}" hint-placeholder-val="{{ true }}">
   <div style="max-width: 720px; margin: 10vh auto 0; display: flex; flex-direction: column; gap: 20px">
     <div style="text-align: center">
-      <h1 class="serif" style="margin: 0 0 10px; font-size: 44px; line-height: 50px">What are you working toward?</h1>
-      <p style="margin: 0; font-size: 16px; line-height: 24px; color: #6B675E">Describe your project and add any files you have. TaskMaster turns it into a plan.</p>
+      <h1 class="serif" style="margin: 0 0 10px; font-size: 24px; line-height: 30px">What are you working toward?</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 22px; color: #6B5E54">Describe your project and add any files you have. TaskMaster turns it into a plan.</p>
     </div>
-    <div class="card" style="padding: 18px; border-radius: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div class="card" style="padding: 18px; border-radius: 8px; display: flex; flex-direction: column; gap: 12px">
       <label for="startcomposer" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Describe your project</label>
-      <textarea id="startcomposer" value="{{ composer }}" onChange="{{ onComposer }}" rows="5" placeholder="Describe your project" style="border: 0; background: transparent; padding: 4px; font-size: 16px; line-height: 24px; resize: none"></textarea>
+      <textarea id="startcomposer" value="{{ composer }}" onChange="{{ onComposer }}" rows="5" placeholder="Describe your project" style="border: 0; background: transparent; padding: 4px; font-size: 14px; line-height: 22px; resize: none"></textarea>
       <sc-if value="{{ hasFiles }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
           <sc-for list="{{ files }}" as="f" hint-placeholder-count="2">
-            <span class="chip" style="height: 32px; padding: 0 6px 0 10px; background: #EFEAE0"><span style="font-weight: 600">{{ f.name }}</span><span style="color: #6B675E">{{ f.kind }}</span><button onClick="{{ f.remove }}" aria-label="{{ f.removeLabel }}" style="border: 0; background: transparent; width: 24px; height: 24px; border-radius: 6px; color: #6B675E">✕</button></span>
+            <span class="chip"><span style="font-weight: 600">{{ f.name }}</span><span style="color: #6B5E54">{{ f.kind }}</span><button onClick="{{ f.remove }}" aria-label="{{ f.removeLabel }}" style="border: 0; background: transparent; width: 16px; height: 16px; padding: 0; border-radius: 4px; color: #6B5E54">✕</button></span>
           </sc-for>
         </div>
       </sc-if>
       <div style="display: flex; align-items: center; gap: 8px">
-        <button class="btn btn2" onClick="{{ addFiles }}" style="height: 36px; padding: 0 14px">
+        <button class="btn btn2" onClick="{{ addFiles }}" style="padding: 0 14px">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5.8 9.2a1.4 1.4 0 0 0 2 2l5-5a2.8 2.8 0 0 0-4-4l-5 5a4.2 4.2 0 0 0 6 6l4.2-4.2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg>Add files
         </button>
         <span style="flex: 1"></span>
-        <button class="btn btnp" onClick="{{ sendFirst }}" style="height: 36px">Start building</button>
+        <button class="btn btnp" onClick="{{ sendFirst }}">Start building</button>
       </div>
     </div>
-    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6B675E">
+    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6B5E54">
       <span>Or</span>
-      <button class="btn" onClick="{{ startManual }}" style="height: 34px">Set it up yourself</button>
-      <button class="btn" onClick="{{ startImport }}" style="height: 34px">Import a project</button>
+      <button class="btn" onClick="{{ startManual }}">Set it up yourself</button>
+      <button class="btn" onClick="{{ startImport }}">Import a project</button>
     </div>
   </div>
 </sc-if>
@@ -96,14 +110,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
   <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
     <div>
-      <h1 class="serif" style="margin: 0 0 8px; font-size: 36px">Import a project</h1>
-      <p style="margin: 0; color: #6B675E">TaskMaster keeps your tasks and owners, shifts dates to this year's deadline, and flags anything it couldn't match.</p>
+      <h1 class="serif" style="margin: 0 0 8px; font-size: 24px; line-height: 30px">Import a project</h1>
+      <p style="margin: 0; color: #6B5E54">TaskMaster keeps your tasks and owners, shifts dates to this year's deadline, and flags anything it couldn't match.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px">
       <sc-for list="{{ importOpts }}" as="o" hint-placeholder-count="3">
         <button class="card" onClick="{{ o.pick }}" style="{{ o.style }}">
-          <span style="font-weight: 600; font-size: 16px">{{ o.title }}</span>
-          <span style="font-size: 14px; color: #6B675E">{{ o.sub }}</span>
+          <span style="font-weight: 600; font-size: 14px">{{ o.title }}</span>
+          <span style="font-size: 14px; color: #6B5E54">{{ o.sub }}</span>
         </button>
       </sc-for>
     </div>
@@ -119,7 +133,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <div style="max-width: 1120px; margin: -32px auto -64px; display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch">
 
     <nav style="flex: 1 1 280px; max-width: 340px; min-width: 0; padding: 40px 24px 20px 8px; border-right: 1px solid #D9D3C7; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px" aria-label="Project setup steps">
-      <div class="serif" style="font-size: 20px; margin-bottom: 12px">Project setup</div>
+      <div class="serif" style="font-size: 18px; margin-bottom: 12px">Project setup</div>
       <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
         <sc-for list="{{ wizard }}" as="wz" hint-placeholder-count="5">
           <li style="display: flex; gap: 12px">
@@ -140,43 +154,58 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         <div style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
           <sc-for list="{{ thread }}" as="msg" hint-placeholder-count="3">
             <sc-if value="{{ msg.mine }}" hint-placeholder-val="{{ false }}">
-              <div style="align-self: flex-end; max-width: 80%; background: #E0DACE; color: #1C1C1C; border-radius: 14px 14px 4px 14px; padding: 12px 16px; font-size: 15px; line-height: 22px"><span style="white-space: pre-line">{{ msg.text }}</span>                <sc-if value="{{ msg.hasFiles }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ msg.files }}" as="mf" hint-placeholder-count="2"><span class="chip" style="background: #FFFDF8; color: #1C1C1C">{{ mf.name }}</span></sc-for></div></sc-if>
+              <div style="align-self: flex-end; max-width: 80%; background: #E0DACE; color: #4A4036; border-radius: 12px 12px 4px 12px; padding: 12px 16px; font-size: 14px; line-height: 22px"><span style="white-space: pre-line">{{ msg.text }}</span>                <sc-if value="{{ msg.hasFiles }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ msg.files }}" as="mf" hint-placeholder-count="2"><span class="chip" style="background: #FFFDF8; color: #4A4036">{{ mf.name }}</span></sc-for></div></sc-if>
               </div>
             </sc-if>
             <sc-if value="{{ msg.theirs }}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; gap: 10px; align-items: flex-start">
-                <div style="max-width: 90%; font-size: 15px; line-height: 24px; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ msg.blocks }}" as="rb" hint-placeholder-count="2"><sc-if value="{{ rb.isP }}" hint-placeholder-val="{{ true }}"><p style="margin: 0">{{ rb.text }}</p></sc-if><sc-if value="{{ rb.isList }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ rb.items }}" as="it" hint-placeholder-count="3"><li>{{ it.t }}</li></sc-for></ul></sc-if></sc-for></div>
+                <div style="max-width: 90%; font-size: 14px; line-height: 22px; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ msg.blocks }}" as="rb" hint-placeholder-count="2"><sc-if value="{{ rb.isP }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; {{ rb.in }}">{{ rb.text }}</p></sc-if><sc-if value="{{ rb.isList }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; {{ rb.in }}"><sc-for list="{{ rb.items }}" as="it" hint-placeholder-count="3"><li>{{ it.t }}</li></sc-for></ul></sc-if></sc-for></div>
               </div>
             </sc-if>
             <sc-if value="{{ msg.isTools }}" hint-placeholder-val="{{ false }}">
-              <div style="background: #FFFDF8; border-radius: 12px; padding: 4px 14px; max-width: 560px">
+              <div style="background: #FFFDF8; border-radius: 12px; padding: 4px 14px; max-width: 560px; {{ msg.in }}">
                 <sc-for list="{{ msg.tools }}" as="tl" hint-placeholder-count="4">
                   <div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E6E0D4">
                     <span style="width: 32px; height: 32px; flex: none; border-radius: 6px; background: #EFEAE0; display: flex; align-items: center; justify-content: center"><img src="{{ tl.logo }}" alt="" width="20" height="20" style="width: 20px; height: 20px; display: {{ tl.logoShow }}"></span>
-                    <div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">{{ tl.name }}</div><div style="font-size: 13px; line-height: 18px; color: #3F3C36">{{ tl.reads }}</div></div>
-                    <button class="btn" onClick="{{ tl.toggle }}" style="height: 34px; padding: 0 12px; font-size: 13px; {{ tl.btnStyle }}" aria-pressed="{{ tl.pressed }}">{{ tl.btnLabel }}</button>
+                    <div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">{{ tl.name }}</div><div style="font-size: 14px; line-height: 18px; color: #4A4036">{{ tl.reads }}</div></div>
+                    <button class="btn" onClick="{{ tl.toggle }}" style="padding: 0 12px; font-size: 14px; {{ tl.btnStyle }}" aria-pressed="{{ tl.pressed }}">{{ tl.btnLabel }}</button>
                   </div>
                 </sc-for>
-                <div style="padding: 10px 0; font-size: 12px; line-height: 17px; color: #6B675E">Read only. No evidence, no message: the owner hears first, and you hear if they ask for help or it's still behind 3 days later.</div>
+                <div style="padding: 10px 0; font-size: 12px; line-height: 17px; color: #6B5E54">Read only. No evidence, no message: the owner hears first, and you hear if they ask for help or it's still behind 3 days later.</div>
               </div>
             </sc-if>
             <sc-if value="{{ msg.isOffer }}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; gap: 10px; align-items: flex-start">
-                <div style="max-width: 90%; font-size: 15px; line-height: 24px; display: flex; flex-direction: column; gap: 12px">
+                <div style="max-width: 90%; font-size: 14px; line-height: 22px; display: flex; flex-direction: column; gap: 12px; {{ msg.in }}">
                   <sc-for list="{{ msg.blocks }}" as="rb" hint-placeholder-count="2"><sc-if value="{{ rb.isP }}" hint-placeholder-val="{{ true }}"><p style="margin: 0">{{ rb.text }}</p></sc-if><sc-if value="{{ rb.isList }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ rb.items }}" as="it" hint-placeholder-count="3"><li>{{ it.t }}</li></sc-for></ul></sc-if></sc-for>
                   <span style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn btnp" onClick="{{ msg.open }}">Open workspace</button></span>
                 </div>
               </div>
             </sc-if>
           </sc-for>
+          <sc-if value="{{ thinking }}" hint-placeholder-val="{{ false }}">
+            <div class="think" role="status" aria-label="TaskMaster is thinking"><span></span><span></span><span></span></div>
+          </sc-if>
         </div>
       </div>
-      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-        <label for="composer" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message TaskMaster</label>
-        <textarea id="composer" value="{{ composer }}" onChange="{{ onComposer }}" rows="3" placeholder="Message TaskMaster" style="border: 0; background: #FFFDF8; border-radius: 16px; padding: 10px 12px; font-size: 15px; line-height: 22px; resize: vertical"></textarea>
-        <div style="display: flex; align-items: center; gap: 8px">
-          <span style="flex: 1"></span>
-          <button class="btn btnp" onClick="{{ send }}" style="height: 36px">Send</button>
+      <div style="padding: 14px 16px">
+        <div class="card" style="padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+          <sc-if value="{{ hasFiles }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <sc-for list="{{ files }}" as="f" hint-placeholder-count="2">
+                <span class="chip"><span style="font-weight: 600">{{ f.name }}</span><span style="color: #6B5E54">{{ f.kind }}</span><button onClick="{{ f.remove }}" aria-label="{{ f.removeLabel }}" style="border: 0; background: transparent; width: 16px; height: 16px; padding: 0; border-radius: 4px; color: #6B5E54">✕</button></span>
+              </sc-for>
+            </div>
+          </sc-if>
+          <label for="composer" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message TaskMaster</label>
+          <textarea id="composer" value="{{ composer }}" onChange="{{ onComposer }}" rows="3" placeholder="Message TaskMaster" style="border: 0; background: transparent; padding: 4px; font-size: 14px; line-height: 22px; resize: vertical"></textarea>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <button class="btn btn2" onClick="{{ addFiles }}" style="padding: 0 14px">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5.8 9.2a1.4 1.4 0 0 0 2 2l5-5a2.8 2.8 0 0 0-4-4l-5 5a4.2 4.2 0 0 0 6 6l4.2-4.2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg>Add files
+            </button>
+            <span style="flex: 1"></span>
+            <button class="btn btnp" onClick="{{ send }}">Send</button>
+          </div>
         </div>
       </div>
     </section>
@@ -189,47 +218,47 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
     <div style="display: flex; flex-direction: column; gap: 16px">
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-        <h1 class="serif" style="margin: 0; font-size: 44px; line-height: 50px; flex: 1">{{ projName }}</h1>
+        <h1 class="serif" style="margin: 0; font-size: 24px; line-height: 30px; flex: 1">{{ projName }}</h1>
         <div role="group" style="display: flex; align-items: center; gap: 6px" aria-label="Project actions">
           <div style="position: relative; order: 3">
-            <button class="btn hb" onClick="{{ toggleMore }}" aria-label="More options" aria-expanded="{{ moreExpanded }}" title="More" style="width: 38px; padding: 0; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="#1C1C1C"></circle><circle cx="9" cy="9" r="1.6" fill="#1C1C1C"></circle><circle cx="14" cy="9" r="1.6" fill="#1C1C1C"></circle></svg></button>
+            <button class="btn icon" onClick="{{ toggleMore }}" aria-label="More options" aria-expanded="{{ moreExpanded }}" title="More"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.6" fill="#4A4036"></circle><circle cx="9" cy="9" r="1.6" fill="#4A4036"></circle><circle cx="14" cy="9" r="1.6" fill="#4A4036"></circle></svg></button>
             <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
-              <div role="menu" style="position: absolute; right: 0; top: 46px; z-index: 30; width: 260px; background: #FFFDF8; border-radius: 10px; padding: 6px; box-shadow: 0 12px 32px rgba(28,28,28,0.16); display: flex; flex-direction: column">
+              <div role="menu" style="position: absolute; right: 0; top: 46px; z-index: 30; width: 260px; background: #FFFDF8; border-radius: 12px; padding: 6px; box-shadow: 0 12px 32px rgba(74,64,54,0.16); display: flex; flex-direction: column">
                 <sc-for list="{{ moreItems }}" as="mi" hint-placeholder-count="3"><button role="menuitem" onClick="{{ mi.act }}" style="border: 0; background: transparent; text-align: left; padding: 10px 12px; border-radius: 6px; font-size: 14px">{{ mi.label }}</button></sc-for>
               </div>
             </sc-if>
           </div>
-          <button class="btn hb" onClick="{{ toggleAsk }}" aria-pressed="{{ askPressed }}" aria-label="{{ askLabel }}" style="padding: 0 12px 0 16px; gap: 8px; font-weight: 600; {{ askBtnStyle }}">Ask TaskMaster<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2" stroke="{{ askInk }}" stroke-width="1.4" fill="none"></rect><path d="M11 3v12" stroke="{{ askInk }}" stroke-width="1.4"></path><rect x="11" y="3" width="5" height="12" fill="{{ askPanelFill }}"></rect></svg></button>
-          <button class="btn hb" onClick="{{ shareAct }}" aria-label="{{ shareLabel }}" title="{{ shareLabel }}" style="width: 38px; padding: 0; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11V2.5M5.5 6 9 2.5 12.5 6M3.5 9.5v5h11v-5" stroke="{{ shareInk }}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button class="btn" onClick="{{ toggleAsk }}" aria-pressed="{{ askPressed }}" aria-label="{{ askLabel }}" style="padding: 0 12px 0 16px; gap: 8px; font-weight: 600; {{ askBtnStyle }}">Ask TaskMaster<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2" stroke="{{ askInk }}" stroke-width="1.4" fill="none"></rect><path d="M11 3v12" stroke="{{ askInk }}" stroke-width="1.4"></path><rect x="11" y="3" width="5" height="12" fill="{{ askPanelFill }}"></rect></svg></button>
+          <button class="btn icon" onClick="{{ shareAct }}" aria-label="{{ shareLabel }}" title="{{ shareLabel }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11V2.5M5.5 6 9 2.5 12.5 6M3.5 9.5v5h11v-5" stroke="{{ shareInk }}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
         </div>
       </div>
     </div>
 
     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap" aria-label="View" role="toolbar">
       <nav aria-label="Layout" style="display: inline-flex; gap: 2px; background: #EFEAE0; padding: 3px; border-radius: 999px">
-          <button onClick="{{ toTimelineTab }}" aria-pressed="{{ vTlPressed }}" aria-label="Timeline layout" title="Timeline" style="width: 40px; height: 30px; border: 0; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; {{ vTlSt }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h6M5 9h9M8 14h7" stroke="{{ vTlInk }}" stroke-width="2" stroke-linecap="round"></path></svg></button>
-          <button onClick="{{ toBoardTab }}" aria-pressed="{{ vBdPressed }}" aria-label="Board layout" title="Board" style="width: 40px; height: 30px; border: 0; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; {{ vBdSt }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3" width="3.6" height="12" rx="1" fill="none" stroke="{{ vBdInk }}" stroke-width="1.5"></rect><rect x="7.2" y="3" width="3.6" height="8" rx="1" fill="none" stroke="{{ vBdInk }}" stroke-width="1.5"></rect><rect x="11.9" y="3" width="3.6" height="10" rx="1" fill="none" stroke="{{ vBdInk }}" stroke-width="1.5"></rect></svg></button>
+          <button onClick="{{ toTimelineTab }}" aria-pressed="{{ vTlPressed }}" aria-label="Timeline layout" title="Timeline" style="width: 40px; height: 36px; border: 0; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; {{ vTlSt }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h6M5 9h9M8 14h7" stroke="{{ vTlInk }}" stroke-width="2" stroke-linecap="round"></path></svg></button>
+          <button onClick="{{ toBoardTab }}" aria-pressed="{{ vBdPressed }}" aria-label="Board layout" title="Board" style="width: 40px; height: 36px; border: 0; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; {{ vBdSt }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3" width="3.6" height="12" rx="1" fill="none" stroke="{{ vBdInk }}" stroke-width="1.5"></rect><rect x="7.2" y="3" width="3.6" height="8" rx="1" fill="none" stroke="{{ vBdInk }}" stroke-width="1.5"></rect><rect x="11.9" y="3" width="3.6" height="10" rx="1" fill="none" stroke="{{ vBdInk }}" stroke-width="1.5"></rect></svg></button>
         </nav>
       <div style="position: relative">
-        <button onClick="{{ vmToggle }}" aria-haspopup="true" aria-expanded="{{ vmExpanded }}" style="height: 36px; border: 0; border-radius: 999px; background: #EFEAE0; padding: 0 12px 0 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600">
-          <span style="color: #6B675E; font-weight: 500">{{ vmGroupLbl }}</span><span>{{ vmShowLbl }}</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="#1C1C1C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <button onClick="{{ vmToggle }}" aria-haspopup="true" aria-expanded="{{ vmExpanded }}" style="height: 36px; border: 0; border-radius: 999px; background: #EFEAE0; padding: 0 12px 0 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">
+          <span style="color: #6B5E54; font-weight: 500">{{ vmGroupLbl }}</span><span>{{ vmShowLbl }}</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="#4A4036" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
         <sc-if value="{{ vmOpen }}" hint-placeholder-val="{{ false }}">
-          <div role="menu" style="position: absolute; left: 0; top: 44px; z-index: 30; width: 260px; background: #FFFDF8; border-radius: 12px; padding: 8px; box-shadow: 0 12px 32px rgba(28,28,28,0.16); display: flex; flex-direction: column; gap: 2px">
-            <span class="tag" style="color: #6B675E; padding: 6px 10px 4px">Group by</span>
+          <div role="menu" style="position: absolute; left: 0; top: 44px; z-index: 30; width: 260px; background: #FFFDF8; border-radius: 12px; padding: 8px; box-shadow: 0 12px 32px rgba(74,64,54,0.16); display: flex; flex-direction: column; gap: 2px">
+            <span class="tag" style="color: #6B5E54; padding: 6px 10px 4px">Group by</span>
             <span style="display: flex; gap: 2px; background: #EFEAE0; border-radius: 999px; padding: 3px; margin: 0 6px 6px">
-              <sc-for list="{{ vmGroups }}" as="vg" hint-placeholder-count="2"><button role="menuitemradio" aria-checked="{{ vg.on }}" onClick="{{ vg.pick }}" style="flex: 1; border: 0; border-radius: 999px; padding: 6px 0; font-size: 13px; font-weight: 600; {{ vg.st }}">{{ vg.label }}</button></sc-for>
+              <sc-for list="{{ vmGroups }}" as="vg" hint-placeholder-count="2"><button role="menuitemradio" aria-checked="{{ vg.on }}" onClick="{{ vg.pick }}" style="flex: 1; border: 0; border-radius: 999px; padding: 6px 0; font-size: 14px; font-weight: 600; {{ vg.st }}">{{ vg.label }}</button></sc-for>
             </span>
-            <span class="tag" style="color: #6B675E; padding: 8px 10px 4px; border-top: 1px solid #EFEAE0">Show</span>
-            <sc-for list="{{ vmItems }}" as="vi" hint-placeholder-count="6"><button role="menuitemradio" aria-checked="{{ vi.on }}" onClick="{{ vi.pick }}" style="border: 0; background: {{ vi.bg }}; text-align: left; padding: 8px 10px; border-radius: 6px; font-size: 14px; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; gap: 2px; width: 26px; flex: none"><sc-for list="{{ vi.sq }}" as="q" hint-placeholder-count="2"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ q.c }}"></span></sc-for></span><span style="flex: 1">{{ vi.label }}</span><span style="font-weight: 700">{{ vi.check }}</span></button></sc-for>
+            <span class="tag" style="color: #6B5E54; padding: 8px 10px 4px; border-top: 1px solid #EFEAE0">Show</span>
+            <sc-for list="{{ vmItems }}" as="vi" hint-placeholder-count="6"><button role="menuitemradio" aria-checked="{{ vi.on }}" onClick="{{ vi.pick }}" style="border: 0; background: {{ vi.bg }}; text-align: left; padding: 8px 10px; border-radius: 6px; font-size: 14px; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; gap: 2px; width: 26px; flex: none"><sc-for list="{{ vi.sq }}" as="q" hint-placeholder-count="2"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{ q.c }}"></span></sc-for></span><span style="flex: 1">{{ vi.label }}</span><span style="font-weight: 700">{{ vi.check }}</span></button></sc-for>
           </div>
         </sc-if>
       </div>
     </div>
 
     <sc-if value="{{ hasBoardNote }}" hint-placeholder-val="{{ false }}">
-      <div role="status" style="display: flex; align-items: center; gap: 10px; background: #EBE6DC; color: #1C1C1C; border-radius: 10px; padding: 10px 14px; font-size: 14px">{{ boardNote }}</div>
+      <div role="status" style="display: flex; align-items: center; gap: 10px; background: #EBE6DC; color: #4A4036; border-radius: 12px; padding: 10px 14px; font-size: 14px">{{ boardNote }}</div>
     </sc-if>
     <sc-if value="{{ hasAttention }}" hint-placeholder-val="{{ true }}">
     <section style="display: flex; flex-direction: column; gap: 12px">
@@ -238,7 +267,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         <sc-for list="{{ attention }}" as="at" hint-placeholder-count="2">
           <button class="card" onClick="{{ at.open }}" style="flex: 1 1 320px; text-align: left; padding: 16px; display: flex; gap: 12px; align-items: flex-start">
             <span class="chip" style="{{ at.chipStyle }}">{{ at.kind }}</span>
-            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">{{ at.title }}</span><span style="font-size: 13px; color: #6B675E">{{ at.sub }}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">{{ at.title }}</span><span style="font-size: 14px; color: #6B5E54">{{ at.sub }}</span></span>
           </button>
         </sc-for>
       </div>
@@ -249,35 +278,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       <section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start" aria-label="Task board">
         <sc-for list="{{ columns }}" as="col" hint-placeholder-count="3">
           <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-            <div style="display: flex; align-items: baseline; gap: 8px"><span class="serif" style="font-size: 24px">{{ col.name }}</span><span class="mono" style="font-size: 13px; color: #6B675E">{{ col.count }}</span></div>
+            <div style="display: flex; align-items: baseline; gap: 8px"><span class="serif" style="font-size: 18px">{{ col.name }}</span><span class="mono" style="font-size: 14px; color: #6B5E54">{{ col.count }}</span></div>
             <sc-if value="{{ col.showAdd }}" hint-placeholder-val="{{ false }}">
-              <button class="btn btn2" onClick="{{ openAdd }}" style="justify-content: center; height: 40px; border-radius: 8px; background: transparent"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="#1C1C1C" stroke-width="1.6" stroke-linecap="round"></path></svg>Add task</button>
+              <button class="btn btn2" onClick="{{ openAdd }}" style="justify-content: center; border-radius: 8px; background: transparent"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="#4A4036" stroke-width="1.6" stroke-linecap="round"></path></svg>Add task</button>
             </sc-if>
             <sc-if value="{{ col.showForm }}" hint-placeholder-val="{{ false }}">
               <div role="group" style="background: #FFFDF8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px" aria-label="New task">
                 <label class="lbl" for="nt-title">Task</label>
                 <input id="nt-title" value="{{ nt.title }}" onChange="{{ onNt.title }}" placeholder="e.g. Book photographer" style="width: 100%; box-sizing: border-box; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #F4F1EA">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-                  <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="nt-owner">Owner</label><span style="position: relative"><select id="nt-owner" value="{{ nt.owner }}" onChange="{{ onNt.owner }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 32px 0 12px; font: inherit; font-size: 14px; color: #1C1C1C; background: #F4F1EA; cursor: pointer"><sc-for list="{{ ownerOpts }}" as="oo" hint-placeholder-count="3"><option value="{{ oo.name }}">{{ oo.label }}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: 12px; top: 50%; margin-top: -6px; pointer-events: none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#1C1C1C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="nt-owner">Owner</label><span style="position: relative"><select id="nt-owner" value="{{ nt.owner }}" onChange="{{ onNt.owner }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 32px 0 12px; font: inherit; font-size: 14px; color: #4A4036; background: #F4F1EA; cursor: pointer"><sc-for list="{{ ownerOpts }}" as="oo" hint-placeholder-count="3"><option value="{{ oo.name }}">{{ oo.label }}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: 12px; top: 50%; margin-top: -6px; pointer-events: none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#4A4036" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span>
                   <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="nt-due">Due</label><input id="nt-due" value="{{ nt.due }}" onChange="{{ onNt.due }}" placeholder="e.g. Jan 10" style="width: 100%; box-sizing: border-box; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #F4F1EA"></span>
                 </div>
-                <span style="font-size: 12px; color: #6B675E">The team comes from the owner. TaskMaster will suggest a dependency if one looks likely.</span>
-                <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="btn" onClick="{{ closeAdd }}" style="height: 34px; background: transparent">Cancel</button><button type="button" class="btn btnp" onClick="{{ addTask }}" style="height: 34px">Add task</button></div>
+                <span style="font-size: 12px; color: #6B5E54">The team comes from the owner. TaskMaster will suggest a dependency if one looks likely.</span>
+                <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="btn" onClick="{{ closeAdd }}" style="background: transparent">Cancel</button><button type="button" class="btn btnp" onClick="{{ addTask }}">Add task</button></div>
               </div>
             </sc-if>
-            <sc-for list="{{ col.groups }}" as="g" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 14px"><sc-if value="{{ g.showHead }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid #E0DACE"><span style="display: inline-flex; gap: 2px"><sc-for list="{{ g.sq }}" as="q" hint-placeholder-count="2"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ q.c }}"></span></sc-for></span><span class="tag" style="color: #3A3833">{{ g.name }}</span><span class="mono" style="font-size: 11px; color: #6B675E">{{ g.count }}</span></div></sc-if><sc-for list="{{ g.items }}" as="t" hint-placeholder-count="4">
+            <sc-for list="{{ col.groups }}" as="g" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 14px"><sc-if value="{{ g.showHead }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid #E0DACE"><span style="display: inline-flex; gap: 2px"><sc-for list="{{ g.sq }}" as="q" hint-placeholder-count="2"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{ q.c }}"></span></sc-for></span><span class="tag" style="color: #4A4036">{{ g.name }}</span><span class="mono" style="font-size: 12px; color: #6B5E54">{{ g.count }}</span></div></sc-if><sc-for list="{{ g.items }}" as="t" hint-placeholder-count="4">
               <button onClick="{{ t.open }}" aria-label="{{ t.aria }}" style="position: relative; display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 18px 0 0">
                 <span class="tag" style="position: absolute; top: 0; left: 0; height: 20px; padding: 4px 10px 0; box-sizing: border-box; border-radius: 6px 6px 0 0; background: {{ t.tabBg }}; color: {{ t.tabFg }}">{{ t.team }}</span>
                 <span style="position: relative; display: block; border-radius: 0 6px 6px 6px; background: {{ t.bg }}; overflow: hidden; {{ t.ring }}">
                   <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ t.fillW }}; background: {{ t.fill }}"></span>
                   <span style="position: relative; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
-                    <span style="font-weight: 600; font-size: 15px; line-height: 20px">{{ t.title }}</span>
+                    <span style="font-weight: 600; font-size: 14px; line-height: 20px">{{ t.title }}</span>
                     <span style="display: flex; gap: 6px; flex-wrap: wrap">
-                      <sc-if value="{{ t.behind }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #1C1C1C; color: #E8FF63; padding: 4px 6px; border-radius: 3px">Behind pace</span></sc-if>
-                      <sc-if value="{{ t.blocked }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #FFFDF8; padding: 4px 6px; border-radius: 3px">Depends on {{ t.upTeam }}</span></sc-if>
-                      <sc-if value="{{ t.auto }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background: rgba(255,253,248,0.65); padding: 4px 6px; border-radius: 3px">Auto · {{ t.source }}</span></sc-if>
+                      <sc-if value="{{ t.behind }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #4A4036; color: #E8FF63; padding: 4px 6px; border-radius: 4px">Behind pace</span></sc-if>
+                      <sc-if value="{{ t.blocked }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #FFFDF8; padding: 4px 6px; border-radius: 4px">Depends on {{ t.upTeam }}</span></sc-if>
+                      <sc-if value="{{ t.auto }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background: rgba(255,253,248,0.65); padding: 4px 6px; border-radius: 4px">Auto · {{ t.source }}</span></sc-if>
                     </span>
-                    <span class="mono" style="display: flex; gap: 8px; font-size: 11px; color: #3F3C36"><span>{{ t.owner }}{{ t.helperTxt }}</span><span style="flex: 1"></span><span>{{ t.dateTxt }}</span></span>
+                    <span class="mono" style="display: flex; gap: 8px; font-size: 12px; color: #4A4036"><span>{{ t.owner }}{{ t.helperTxt }}</span><span style="flex: 1"></span><span>{{ t.dateTxt }}</span></span>
                   </span>
                 </span>
               </button>
@@ -289,62 +318,62 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
     <sc-if value="{{ isTimelineTab }}" hint-placeholder-val="{{ false }}">
       <section onWheel="{{ tlWheel }}" style="padding: 4px 0 22px; overflow-x: auto" aria-label="Timeline">
-        <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><pattern id="inkhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFDF8"></rect><rect width="3" height="6" fill="#1C1C1C"></rect></pattern></defs></svg>
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><pattern id="inkhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFDF8"></rect><rect width="3" height="6" fill="#4A4036"></rect></pattern></defs></svg>
 
         <sc-if value="{{ tlIsPlan }}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{ tlAskShow }}" hint-placeholder-val="{{ true }}">
-            <div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 15; width: max-content; max-width: min(640px, calc(100vw - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 14px; background: #1C1C1C; color: #F4F1EA; border-radius: 999px; padding: 8px 8px 8px 10px; box-shadow: 0 8px 24px rgba(16,24,40,0.2)">
+            <div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 15; width: max-content; max-width: min(640px, calc(100vw - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 14px; background: #4A4036; color: #F4F1EA; border-radius: 999px; padding: 8px 8px 8px 10px; box-shadow: 0 8px 24px rgba(16,24,40,0.2)">
               <img src="{{ tlAskAv }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none">
               <span style="font-size: 14px; line-height: 20px">{{ tlAskTxt }}</span>
-              <button class="btn btnl" onClick="{{ tlPreview }}" style="height: 34px; flex: none">See the impact</button>
+              <button class="btn btnl" onClick="{{ tlPreview }}" style="flex: none">See the impact</button>
             </div>
           </sc-if>
           <sc-if value="{{ tlRippleOn }}" hint-placeholder-val="{{ false }}">
-            <div role="region" aria-label="Decision needed" style="background: #1C1C1C; color: #F4F1EA; border-radius: 12px; padding: 20px 22px; display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px">
+            <div role="region" aria-label="Decision needed" style="background: #4A4036; color: #F4F1EA; border-radius: 12px; padding: 20px 22px; display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 18px">
               <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
                 <span class="lbl" style="color: #B9B1A2">Needs your decision</span>
-                <div class="serif" style="font-size: 21px; line-height: 26px">Design asks for 1 more week on Website mockups</div>
+                <div class="serif" style="font-size: 18px; line-height: 24px">Design asks for 1 more week on Website mockups</div>
                 <div style="font-size: 14px; line-height: 20px; color: #D9D3C7">{{ tlDecTxt }}</div>
                 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 4px">
-                  <sc-for list="{{ tlHit }}" as="h" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #D9D3C7"><span style="width: 10px; height: 10px; border-radius: 2px; flex: none; background: {{ h.c }}"></span>{{ h.t }}</span></sc-for>
+                  <sc-for list="{{ tlHit }}" as="h" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #D9D3C7"><span style="width: 10px; height: 10px; border-radius: 4px; flex: none; background: {{ h.c }}"></span>{{ h.t }}</span></sc-for>
                 </div>
               </div>
               <div role="radiogroup" aria-label="How to handle it" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
                 <sc-for list="{{ tlOpts }}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 8px; text-align: left; font-size: 14px; color: #F4F1EA; {{ o.bg }}"><span style="{{ o.dot }}"></span>{{ o.label }}</button></sc-for>
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px">
-                <button class="btn" onClick="{{ tlApprove }}" style="background: #E8FF63; color: #1C1C1C; font-weight: 600">Approve</button>
-                <button class="btn" onClick="{{ tlAskDesign }}" style="background: #3F3C36; color: #F4F1EA">Ask Design</button>
-                <button class="btn" onClick="{{ tlCancel }}" style="background: transparent; color: #D9D3C7">Cancel</button>
+                <button class="btn btnl" onClick="{{ tlApprove }}">Approve</button>
+                <button class="btn" onClick="{{ tlAskDesign }}">Ask Design</button>
+                <button class="btn onink" onClick="{{ tlCancel }}">Cancel</button>
               </div>
             </div>
           </sc-if>
           <sc-if value="{{ tlDoneShow }}" hint-placeholder-val="{{ false }}">
-            <div role="status" style="display: flex; align-items: center; gap: 10px; background: #F7FEC4; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px"><span class="mono" style="font-size: 11px; font-weight: 600; background: #1C1C1C; color: #F4F1EA; padding: 1px 6px; border-radius: 3px; flex: none">+1 wk</span>{{ tlDoneTxt }}</div>
+            <div role="status" style="display: flex; align-items: center; gap: 10px; background: #F7FEC4; border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px"><span class="mark">+1 wk</span>{{ tlDoneTxt }}</div>
           </sc-if>
           <sc-if value="{{ tlTeamOn }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px">
-              <button class="btn btn2" onClick="{{ tlBackAll }}" style="height: 32px; padding: 0 12px; font-size: 13px">{{ tlBackLbl }}</button>
+              <button class="btn btn2" onClick="{{ tlBackAll }}" style="padding: 0 12px; font-size: 14px">{{ tlBackLbl }}</button>
 
             </div>
           </sc-if>
           <div style="position: relative; width: {{ stWpx }}; height: {{ stHpx }}" aria-label="{{ tlPlanAria }}" role="group">
             <sc-for list="{{ stRuler }}" as="r" hint-placeholder-count="14">
-              <span class="mono" style="position: absolute; left: 0; font-size: 11px; color: #6B675E; {{ r.lblSt }}">{{ r.lbl }}</span>
+              <span class="mono" style="position: absolute; left: 0; font-size: 12px; color: #6B5E54; {{ r.lblSt }}">{{ r.lbl }}</span>
               <span style="position: absolute; left: 56px; height: 1px; background: #EBE6DC; width: {{ stLineW }}; {{ r.lineSt }}"></span>
             </sc-for>
             <sc-for list="{{ stHeads }}" as="hd" hint-placeholder-count="6"><span class="lbl" style="position: absolute; top: 0; {{ hd.st }}">{{ hd.name }}</span></sc-for>
             <sc-if value="{{ todayOn }}" hint-placeholder-val="{{ false }}">
-              <span style="position: absolute; left: 56px; height: 2px; background: #1C1C1C; opacity: 0.25; width: {{ stLineW }}; {{ todayLineSt }}"></span>
-              <span class="mono" style="position: absolute; left: 0; font-size: 11px; font-weight: 600; background: #E8FF63; padding: 1px 5px; border-radius: 3px; {{ todayLblSt }}">Today</span>
+              <span style="position: absolute; left: 56px; height: 2px; background: #4A4036; opacity: 0.25; width: {{ stLineW }}; {{ todayLineSt }}"></span>
+              <span class="mono" style="position: absolute; left: 0; font-size: 12px; font-weight: 600; background: #E8FF63; padding: 1px 5px; border-radius: 4px; {{ todayLblSt }}">Today</span>
             </sc-if>
             <sc-for list="{{ stHats }}" as="h" hint-placeholder-count="6">
               <div style="position: absolute; {{ h.st }}">
-                <svg width="{{ h.w }}" height="{{ h.h }}" style="position: absolute; left: 0; top: 0; overflow: visible" aria-hidden="true"><path d="{{ h.d }}" fill="#1C1C1C"></path></svg>
+                <svg width="{{ h.w }}" height="{{ h.h }}" style="position: absolute; left: 0; top: 0; overflow: visible" aria-hidden="true"><path d="{{ h.d }}" fill="#4A4036"></path></svg>
                 <sc-if value="{{ h.showText }}" hint-placeholder-val="{{ true }}">
-                  <span style="position: absolute; left: 12px; right: 10px; display: flex; flex-direction: column; gap: 3px; color: #F4F1EA; white-space: nowrap; overflow: hidden; {{ h.textSt }}">
-                    <span style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: {{ h.fs }}"><span style="overflow: hidden; text-overflow: ellipsis">{{ h.name }}</span><span style="display: inline-flex; gap: 3px; flex: none"><sc-for list="{{ h.teams }}" as="tm" hint-placeholder-count="2"><span title="{{ tm.t }}" style="width: 8px; height: 8px; border-radius: 2px; background: {{ tm.c }}"></span></sc-for></span><sc-if value="{{ h.hasDot }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 9px; height: 9px; border-radius: 5px; border: 1.5px solid #F4F1EA; background: {{ h.dotC }}"></span></sc-if></span>
-                    <sc-if value="{{ h.showSub }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #D9D3C7; min-width: 0">{{ h.pre }}<sc-if value="{{ h.hasSlot }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; background: #FFFDF8; color: #1C1C1C; border: 1.5px solid #1C1C1C; border-radius: 999px; padding: 0 8px 0 4px; font-size: 11px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 140px"><span style="flex: none; width: 9px; height: 9px; border-radius: 5px; background: {{ h.slotC }}"></span>{{ h.slotName }}</span></sc-if></span></sc-if>
+                  <span style="position: absolute; left: 12px; right: 10px; bottom: 12px; display: flex; flex-direction: column; gap: 3px; color: #F4F1EA; overflow: hidden; {{ h.textSt }}">
+                    <span style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: {{ h.fs }}; min-width: 0"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0">{{ h.name }}</span><span style="display: inline-flex; gap: 3px; flex: none"><sc-for list="{{ h.teams }}" as="tm" hint-placeholder-count="2"><span title="{{ tm.t }}" style="width: 8px; height: 8px; border-radius: 4px; background: {{ tm.c }}"></span></sc-for></span><sc-if value="{{ h.hasDot }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 9px; height: 9px; border-radius: 5px; border: 1.5px solid #F4F1EA; background: {{ h.dotC }}"></span></sc-if></span>
+                    <sc-if value="{{ h.showSub }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; line-height: 16px; color: #D9D3C7; min-width: 0; max-width: 100%"><span>{{ h.pre }}</span><sc-if value="{{ h.hasSlot }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; max-width: 100%; box-sizing: border-box; background: #FFFDF8; color: #4A4036; border: 1.5px solid #4A4036; border-radius: 999px; padding: 0 8px 0 4px; font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="flex: none; width: 9px; height: 9px; border-radius: 5px; background: {{ h.slotC }}"></span><span style="overflow: hidden; text-overflow: ellipsis">{{ h.slotName }}</span></span></sc-if></span></sc-if>
                   </span>
                 </sc-if>
                 <sc-if value="{{ h.canZoom }}" hint-placeholder-val="{{ true }}"><button class="hz" onClick="{{ h.zoom }}" aria-label="{{ h.zoomLbl }}" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; padding: 0; border-radius: 6px; background: transparent; cursor: zoom-in"></button></sc-if>
@@ -354,41 +383,41 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
               <button onClick="{{ b.open }}" aria-label="{{ b.aria }}" style="position: absolute; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; {{ b.box }}">
                 <svg width="{{ b.w }}" height="{{ b.svgH }}" style="position: absolute; left: 0; top: 0; overflow: visible" aria-hidden="true"><path d="{{ b.d }}" fill="{{ b.fill }}" stroke="{{ b.stroke }}" stroke-width="{{ b.sw }}" stroke-dasharray="{{ b.dash }}"></path></svg>
                 <span style="position: absolute; left: 1px; right: 1px; box-sizing: border-box; border-radius: 0 0 4px 4px; {{ b.growSt }}"></span>
-                <sc-if value="{{ b.hasGrowLbl }}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; left: 10px; font-size: 11px; font-weight: 600; color: #1C1C1C; {{ b.growLblSt }}">+1 wk requested</span></sc-if>
-                <span style="position: absolute; display: flex; flex-direction: column; gap: 4px; {{ b.textSt }}">
+                <sc-if value="{{ b.hasGrowLbl }}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; left: 10px; font-size: 12px; font-weight: 600; color: #4A4036; {{ b.growLblSt }}">+1 wk requested</span></sc-if>
+                <span style="position: absolute; display: flex; flex-direction: column; gap: 4px; bottom: 8px; overflow: hidden; {{ b.textSt }}">
                   <span style="display: flex; align-items: center; gap: 6px; min-width: 0">
                     <span style="font-size: {{ b.fs }}; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; color: {{ b.titleInk }}">{{ b.title }}</span>
-                    <sc-if value="{{ b.hasDot }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 10px; height: 10px; border-radius: 5px; border: 1.5px solid #1C1C1C; background: {{ b.dotC }}"></span></sc-if>
-                    <sc-if value="{{ b.hasChip }}" hint-placeholder-val="{{ false }}"><span class="mono" style="flex: none; font-size: 10px; font-weight: 600; background: #1C1C1C; color: #F4F1EA; padding: 1px 5px; border-radius: 3px">+1 wk</span></sc-if>
+                    <sc-if value="{{ b.hasDot }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 10px; height: 10px; border-radius: 999px; border: 1.5px solid #4A4036; background: {{ b.dotC }}"></span></sc-if>
+                    <sc-if value="{{ b.hasChip }}" hint-placeholder-val="{{ false }}"><span class="mark">+1 wk</span></sc-if>
                   </span>
-                  <sc-if value="{{ b.showMeta }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size: 11px; color: #3A3833; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ b.meta }}</span></sc-if>
-                  <sc-if value="{{ b.hasSlot }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; min-width: 0">{{ b.slotPre }}<span style="display: inline-flex; align-items: center; gap: 5px; background: #FFFDF8; color: #1C1C1C; border: 1.5px solid #1C1C1C; border-radius: 999px; padding: 0 8px 0 4px; font-size: 11px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 140px"><span style="flex: none; width: 9px; height: 9px; border-radius: 5px; background: {{ b.slotC }}"></span>{{ b.slotName }}</span></span></sc-if>
+                  <sc-if value="{{ b.showMeta }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size: 12px; color: #4A4036; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ b.meta }}</span></sc-if>
+                  <sc-if value="{{ b.hasSlot }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; min-width: 0; max-width: 100%">{{ b.slotPre }}<span style="display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; background: #FFFDF8; color: #4A4036; border: 1.5px solid #4A4036; border-radius: 999px; padding: 0 8px 0 4px; font-size: 12px; font-weight: 600; line-height: 18px"><span style="flex: none; width: 9px; height: 9px; border-radius: 5px; background: {{ b.slotC }}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ b.slotName }}</span></span></span></sc-if>
                 </span>
 
-                <sc-for list="{{ b.pieces }}" as="pc" hint-placeholder-count="2"><span style="position: absolute; display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; box-sizing: border-box; border-radius: 6px; overflow: hidden; {{ pc.st }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><img src="{{ pc.av }}" alt="" width="18" height="18" style="width: 18px; height: 18px; border-radius: 999px; flex: none">{{ pc.name }}</span><span style="font-size: 12px; line-height: 16px">{{ pc.title }}</span><sc-if value="{{ pc.hasHand }}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; right: 6px; bottom: 5px; font-size: 10px; font-weight: 600; background: #1C1C1C; color: #F4F1EA; padding: 1px 5px; border-radius: 3px">→ {{ pc.handTo }}</span></sc-if></span></sc-for>
-                <sc-if value="{{ b.showSplitNote }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 10px; right: 10px; top: 52px; font-size: 12px; color: #4A4740">{{ b.splitNote }}</span></sc-if>
+                <sc-for list="{{ b.pieces }}" as="pc" hint-placeholder-count="2"><span style="position: absolute; display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; box-sizing: border-box; border-radius: 6px; overflow: hidden; {{ pc.st }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><img src="{{ pc.av }}" alt="" width="18" height="18" style="width: 18px; height: 18px; border-radius: 999px; flex: none">{{ pc.name }}</span><span style="font-size: 12px; line-height: 16px">{{ pc.title }}</span><sc-if value="{{ pc.hasHand }}" hint-placeholder-val="{{ false }}"><span class="mark" style="position: absolute; right: 6px; bottom: 5px">→ {{ pc.handTo }}</span></sc-if></span></sc-for>
+                <sc-if value="{{ b.showSplitNote }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 10px; right: 10px; top: 52px; font-size: 12px; color: #6B5E54">{{ b.splitNote }}</span></sc-if>
               </button>
             </sc-for>
 
-            <sc-for list="{{ stBufs }}" as="bf" hint-placeholder-count="2"><div aria-hidden="true" style="position: absolute; box-sizing: border-box; border-radius: 5px; display: flex; align-items: center; justify-content: center; pointer-events: none; {{ bf.st }}"><sc-if value="{{ bf.showLbl }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; {{ bf.lblSt }}">{{ bf.lbl }}</span></sc-if></div></sc-for>
+            <sc-for list="{{ stBufs }}" as="bf" hint-placeholder-count="2"><div aria-hidden="true" style="position: absolute; box-sizing: border-box; border-radius: 6px; display: flex; align-items: flex-start; justify-content: flex-start; padding: 4px; overflow: hidden; pointer-events: none; {{ bf.st }}"><sc-if value="{{ bf.showLbl }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; {{ bf.lblSt }}">{{ bf.lbl }}</span></sc-if></div></sc-for>
 
-            <span style="position: absolute; left: 56px; height: 3px; background: #1C1C1C; width: {{ stLineW }}; {{ appsLineSt }}"></span>
-            <span class="mono" style="position: absolute; left: 64px; font-size: 11px; font-weight: 600; background: #1C1C1C; color: #F4F1EA; padding: 2px 8px; border-radius: 4px; white-space: nowrap; {{ appsLblSt }}">{{ appsLbl }}</span>
-            <sc-for list="{{ stFixed }}" as="fx" hint-placeholder-count="2"><span style="position: absolute; left: 56px; height: 2px; background: #1C1C1C; width: {{ stLineW }}; {{ fx.lineSt }}"></span><span class="mono" style="position: absolute; font-size: 11px; font-weight: 600; background: #1C1C1C; color: #F4F1EA; padding: 2px 8px; border-radius: 4px; white-space: nowrap; {{ fx.lblSt }}">{{ fx.lbl }}</span></sc-for>
-            <sc-for list="{{ stAdds }}" as="ad" hint-placeholder-count="2"><button class="btn" onClick="{{ ad.open }}" aria-label="{{ ad.aria }}" style="position: absolute; height: 30px; padding: 0 12px; font-size: 13px; background: #FFFDF8; border: 1px solid #1C1C1C; {{ ad.st }}">+ Add a piece</button></sc-for>
+            <span style="position: absolute; left: 56px; height: 3px; background: #4A4036; width: {{ stLineW }}; {{ appsLineSt }}"></span>
+            <span class="mono" style="position: absolute; left: 64px; font-size: 12px; font-weight: 600; background: #4A4036; color: #F4F1EA; padding: 2px 8px; border-radius: 4px; white-space: nowrap; {{ appsLblSt }}">{{ appsLbl }}</span>
+            <sc-for list="{{ stFixed }}" as="fx" hint-placeholder-count="2"><span style="position: absolute; left: 56px; height: 2px; background: #4A4036; width: {{ stLineW }}; {{ fx.lineSt }}"></span><span class="mono" style="position: absolute; font-size: 12px; font-weight: 600; background: #4A4036; color: #F4F1EA; padding: 2px 8px; border-radius: 4px; white-space: nowrap; {{ fx.lblSt }}">{{ fx.lbl }}</span></sc-for>
+            <sc-for list="{{ stAdds }}" as="ad" hint-placeholder-count="2"><button class="btn btn2" onClick="{{ ad.open }}" aria-label="{{ ad.aria }}" style="position: absolute; padding: 0 12px; {{ ad.st }}">+ Add a piece</button></sc-for>
             <sc-if value="{{ pfShow }}" hint-placeholder-val="{{ false }}">
-              <div role="group" aria-label="{{ pfHead }}" style="position: absolute; width: 268px; z-index: 3; background: #FFFDF8; border-radius: 12px; box-shadow: 0 0 0 1px #1C1C1C, 0 8px 24px rgba(28,28,28,0.12); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; {{ pfSt }}">
+              <div role="group" aria-label="{{ pfHead }}" style="position: absolute; width: 268px; z-index: 3; background: #FFFDF8; border-radius: 12px; box-shadow: 0 0 0 1px #4A4036, 0 8px 24px rgba(74,64,54,0.12); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; {{ pfSt }}">
                 <span style="font-weight: 600; font-size: 14px">{{ pfHead }}</span>
                 <label class="lbl" for="pf-title">Piece</label>
                 <input id="pf-title" value="{{ pfTitle }}" onChange="{{ onPfTitle }}" placeholder="e.g. Schedule page" style="width: 100%; box-sizing: border-box; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #F4F1EA">
                 <label class="lbl" for="pf-who">Who</label>
-                <select id="pf-who" value="{{ pfWho }}" onChange="{{ onPfWho }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #1C1C1C; background: #F4F1EA; cursor: pointer"><sc-for list="{{ pfWhoOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+                <select id="pf-who" value="{{ pfWho }}" onChange="{{ onPfWho }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #4A4036; background: #F4F1EA; cursor: pointer"><sc-for list="{{ pfWhoOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-                  <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="pf-d0">From</label><select id="pf-d0" value="{{ pfFrom }}" onChange="{{ onPfFrom }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #1C1C1C; background: #F4F1EA; cursor: pointer"><sc-for list="{{ pfFromOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span>
-                  <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="pf-d1">To</label><select id="pf-d1" value="{{ pfTo }}" onChange="{{ onPfTo }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #1C1C1C; background: #F4F1EA; cursor: pointer"><sc-for list="{{ pfToOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span>
+                  <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="pf-d0">From</label><select id="pf-d0" value="{{ pfFrom }}" onChange="{{ onPfFrom }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #4A4036; background: #F4F1EA; cursor: pointer"><sc-for list="{{ pfFromOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span>
+                  <span style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="pf-d1">To</label><select id="pf-d1" value="{{ pfTo }}" onChange="{{ onPfTo }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; color: #4A4036; background: #F4F1EA; cursor: pointer"><sc-for list="{{ pfToOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span>
                 </div>
-                <sc-if value="{{ pfBusy }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 13px; line-height: 18px; background: #E8FF63; border-radius: 8px; padding: 8px 10px">{{ pfBusyTxt }}</span></sc-if>
-                <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="btn" onClick="{{ pfCancel }}" style="height: 34px; background: transparent">Cancel</button><button type="button" class="btn btnp" onClick="{{ pfAdd }}" style="height: 34px">{{ pfSave }}</button></div>
+                <sc-if value="{{ pfBusy }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 14px; line-height: 18px; background: #E8FF63; border-radius: 8px; padding: 8px 10px">{{ pfBusyTxt }}</span></sc-if>
+                <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="btn" onClick="{{ pfCancel }}" style="background: transparent">Cancel</button><button type="button" class="btn btnp" onClick="{{ pfAdd }}">{{ pfSave }}</button></div>
               </div>
             </sc-if>
             <sc-if value="{{ clashShow }}" hint-placeholder-val="{{ false }}"><span class="mono" style="position: absolute; font-size: 12px; font-weight: 600; background: #E8FF63; padding: 3px 8px; border-radius: 4px; white-space: nowrap; {{ clashSt }}">{{ clashTxt }}</span></sc-if>
@@ -399,17 +428,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
     <sc-if value="{{ isPeopleTab }}" hint-placeholder-val="{{ false }}">
       <section class="card" style="padding: 8px 24px 16px" aria-label="People">
-        <p style="font-size: 13px; color: #6B675E; margin: 14px 0">Everyone on the project, grouped by team.</p>
+        <p style="font-size: 14px; color: #6B5E54; margin: 14px 0">Everyone on the project, grouped by team.</p>
         <div style="overflow-x: auto">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px">
           <thead><tr class="lbl" style="text-align: left"><th style="padding: 10px 8px 10px 0; font-weight: 500">Person</th><th style="padding: 10px 8px; font-weight: 500">Open</th><th style="padding: 10px 8px; font-weight: 500">Done</th><th style="padding: 10px 8px; font-weight: 500">Current work</th></tr></thead>
           <tbody>
             <sc-for list="{{ people }}" as="p" hint-placeholder-count="12">
               <tr style="border-top: 1px solid #EFEAE0">
-                <td style="padding: 12px 8px 12px 0"><div style="display: flex; align-items: center; gap: 10px"><img src="{{ p.av }}" alt="" width="32" height="32" style="width: 32px; height: 32px; border-radius: 999px; flex: none; display: block"><span><span style="font-weight: 600">{{ p.name }}</span><br><span style="font-size: 12px; color: #6B675E">{{ p.role }}</span></span></div></td>
+                <td style="padding: 12px 8px 12px 0"><div style="display: flex; align-items: center; gap: 10px"><img src="{{ p.av }}" alt="" width="32" height="32" style="width: 32px; height: 32px; border-radius: 999px; flex: none; display: block"><span><span style="font-weight: 600">{{ p.name }}</span><br><span style="font-size: 12px; color: #6B5E54">{{ p.role }}</span></span></div></td>
                 <td style="padding: 12px 8px">{{ p.open }}</td>
                 <td style="padding: 12px 8px">{{ p.done }}</td>
-                <td style="padding: 12px 8px; color: #3F3C36">{{ p.current }}</td>
+                <td style="padding: 12px 8px; color: #4A4036">{{ p.current }}</td>
                 
               </tr>
             </sc-for>
@@ -424,57 +453,57 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <!-- TASK PANEL -->
 <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
-  <button aria-label="Close task" onClick="{{ closeSel }}" style="position: fixed; inset: 0; background: rgba(28,28,28,0.3); border: 0"></button>
-  <aside style="position: fixed; top: 0; right: 0; bottom: 0; width: 460px; max-width: 100%; background: #FFFDF8; box-shadow: -8px 0 32px rgba(28,28,28,0.12); overflow-y: auto; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px" aria-label="Task details">
+  <button aria-label="Close task" onClick="{{ closeSel }}" style="position: fixed; inset: 0; background: rgba(74,64,54,0.35); border: 0"></button>
+  <aside style="position: fixed; top: 0; right: 0; bottom: 0; width: 460px; max-width: 100%; background: #FFFDF8; box-shadow: -8px 0 32px rgba(74,64,54,0.12); overflow-y: auto; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px" aria-label="Task details">
     <div style="display: flex; align-items: flex-start; gap: 12px">
       <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
-        <span class="tag" style="align-self: flex-start; background: {{ sel.tabBg }}; color: {{ sel.tabFg }}; padding: 4px 8px; border-radius: 3px">{{ sel.team }}</span>
-        <h2 class="serif" style="margin: 0; font-size: 28px; line-height: 34px">{{ sel.title }}</h2>
+        <span class="tag" style="align-self: flex-start; background: {{ sel.tabBg }}; color: {{ sel.tabFg }}; padding: 4px 8px; border-radius: 4px">{{ sel.team }}</span>
+        <h2 class="serif" style="margin: 0; font-size: 18px; line-height: 26px">{{ sel.title }}</h2>
       </div>
-      <button class="btn" onClick="{{ closeSel }}" aria-label="Close" style="width: 40px; padding: 0; justify-content: center; background: transparent">✕</button>
+      <button class="btn icon" onClick="{{ closeSel }}" aria-label="Close">✕</button>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 10px">
       <div style="display: flex; align-items: center; gap: 10px">
         <img src="{{ sel.ownerAv }}" alt="" width="36" height="36" style="width: 36px; height: 36px; border-radius: 999px; flex: none; display: block">
         <span style="display: flex; flex-direction: column; gap: 2px">
-          <button onClick="{{ sel.ownerToggle }}" aria-haspopup="listbox" aria-expanded="{{ sel.ownerExp }}" aria-label="{{ sel.ownerAria }}" style="display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 14px; color: #1C1C1C; padding: 2px 0; cursor: pointer">{{ sel.owner }}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#1C1C1C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-          <span style="font-size: 12px; color: #6B675E">Owner · {{ sel.ownerRole }}</span>
+          <button onClick="{{ sel.ownerToggle }}" aria-haspopup="listbox" aria-expanded="{{ sel.ownerExp }}" aria-label="{{ sel.ownerAria }}" style="display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 14px; color: #4A4036; padding: 2px 0; cursor: pointer">{{ sel.owner }}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#4A4036" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <span style="font-size: 12px; color: #6B5E54">Owner · {{ sel.ownerRole }}</span>
         </span>
         <sc-if value="{{ sel.hasHelper }}" hint-placeholder-val="{{ false }}">
-          <span style="display: flex; align-items: center; gap: 8px; margin-left: 12px"><img src="{{ sel.helperAv }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block"><span style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 13px">{{ sel.helper }}</span><span style="font-size: 12px; color: #6B675E">Helping</span></span></span>
+          <span style="display: flex; align-items: center; gap: 8px; margin-left: 12px"><img src="{{ sel.helperAv }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block"><span style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{ sel.helper }}</span><span style="font-size: 12px; color: #6B5E54">Helping</span></span></span>
         </sc-if>
       </div>
       <sc-if value="{{ sel.ownerOpen }}" hint-placeholder-val="{{ false }}">
-        <div role="listbox" aria-label="Choose an owner" style="border-radius: 12px; box-shadow: 0 0 0 1px #1C1C1C; padding: 6px; display: flex; flex-direction: column; gap: 2px; background: #FFFDF8; max-height: 360px; overflow-y: auto">
-          <span style="font-size: 12px; color: #6B675E; padding: 6px 10px 2px">{{ sel.freeHead }}</span>
-          <sc-for list="{{ sel.freeOpts }}" as="o" hint-placeholder-count="4"><button role="option" aria-selected="{{ o.cur }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; text-align: left; font: inherit; color: #1C1C1C; cursor: pointer; {{ o.bg }}"><img src="{{ o.av }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ o.name }} <span style="font-weight: 400; color: #6B675E">· {{ o.team }}</span></span><span style="font-size: 12px; color: #4A4740">{{ o.line }}</span></span><sc-if value="{{ o.hasTag }}" hint-placeholder-val="{{ false }}"><span class="mono" style="flex: none; font-size: 11px; font-weight: 600; background: #E8FF63; padding: 2px 7px; border-radius: 999px; white-space: nowrap">{{ o.tag }}</span></sc-if></button></sc-for>
-          <sc-if value="{{ sel.hasBusy }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #6B675E; padding: 10px 10px 2px">Busy on some of these dates</span></sc-if>
-          <sc-for list="{{ sel.busyOpts }}" as="o" hint-placeholder-count="3"><button role="option" aria-selected="{{ o.cur }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; text-align: left; font: inherit; color: #1C1C1C; cursor: pointer; {{ o.bg }}"><img src="{{ o.av }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ o.name }} <span style="font-weight: 400; color: #6B675E">· {{ o.team }}</span></span><span style="font-size: 12px; color: #4A4740">{{ o.line }}</span></span><sc-if value="{{ o.hasTag }}" hint-placeholder-val="{{ false }}"><span class="mono" style="flex: none; font-size: 11px; font-weight: 600; background: #E8FF63; padding: 2px 7px; border-radius: 999px; white-space: nowrap">{{ o.tag }}</span></sc-if></button></sc-for>
+        <div role="listbox" aria-label="Choose an owner" style="border-radius: 12px; box-shadow: 0 0 0 1px #4A4036; padding: 6px; display: flex; flex-direction: column; gap: 2px; background: #FFFDF8; max-height: 360px; overflow-y: auto">
+          <span style="font-size: 12px; color: #6B5E54; padding: 6px 10px 2px">{{ sel.freeHead }}</span>
+          <sc-for list="{{ sel.freeOpts }}" as="o" hint-placeholder-count="4"><button role="option" aria-selected="{{ o.cur }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; text-align: left; font: inherit; color: #4A4036; cursor: pointer; {{ o.bg }}"><img src="{{ o.av }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ o.name }} <span style="font-weight: 400; color: #6B5E54">· {{ o.team }}</span></span><span style="font-size: 12px; color: #6B5E54">{{ o.line }}</span></span><sc-if value="{{ o.hasTag }}" hint-placeholder-val="{{ false }}"><span class="mono" style="flex: none; font-size: 12px; font-weight: 600; background: #E8FF63; padding: 2px 7px; border-radius: 999px; white-space: nowrap">{{ o.tag }}</span></sc-if></button></sc-for>
+          <sc-if value="{{ sel.hasBusy }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #6B5E54; padding: 10px 10px 2px">Busy on some of these dates</span></sc-if>
+          <sc-for list="{{ sel.busyOpts }}" as="o" hint-placeholder-count="3"><button role="option" aria-selected="{{ o.cur }}" onClick="{{ o.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; text-align: left; font: inherit; color: #4A4036; cursor: pointer; {{ o.bg }}"><img src="{{ o.av }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ o.name }} <span style="font-weight: 400; color: #6B5E54">· {{ o.team }}</span></span><span style="font-size: 12px; color: #6B5E54">{{ o.line }}</span></span><sc-if value="{{ o.hasTag }}" hint-placeholder-val="{{ false }}"><span class="mono" style="flex: none; font-size: 12px; font-weight: 600; background: #E8FF63; padding: 2px 7px; border-radius: 999px; white-space: nowrap">{{ o.tag }}</span></sc-if></button></sc-for>
         </div>
       </sc-if>
       <sc-if value="{{ sel.askShow }}" hint-placeholder-val="{{ false }}">
-        <div role="alert" style="background: #1C1C1C; color: #F4F1EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div role="alert" style="background: #4A4036; color: #F4F1EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
           <span style="font-size: 14px; line-height: 20px"><b>{{ sel.askHead }}</b> {{ sel.askBody }}</span>
           <span style="display: flex; gap: 8px; flex-wrap: wrap">
-            <button class="btn" onClick="{{ sel.askLater }}" style="background: #E8FF63; color: #1C1C1C; border: 0">{{ sel.askLaterLbl }}</button>
-            <button class="btn" onClick="{{ sel.askKeep }}" style="background: #3A3833; color: #F4F1EA; border: 0">Keep both</button>
-            <button class="btn" onClick="{{ sel.askOther }}" style="background: #3A3833; color: #F4F1EA; border: 0">Pick someone else</button>
+            <button class="btn btnl" onClick="{{ sel.askLater }}">{{ sel.askLaterLbl }}</button>
+            <button class="btn" onClick="{{ sel.askKeep }}">Keep both</button>
+            <button class="btn" onClick="{{ sel.askOther }}">Pick someone else</button>
           </span>
           <sc-if value="{{ sel.askHasFoot }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #B9B3A6">{{ sel.askFoot }}</span></sc-if>
         </div>
       </sc-if>
-      <p style="margin: 0; font-size: 14px; line-height: 21px; color: #3F3C36">{{ sel.desc }}</p>
+      <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A4036">{{ sel.desc }}</p>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 10px">
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
         <label class="lbl" for="statussel" style="width: 64px">Status</label>
         <div style="position: relative; min-width: 180px">
-          <select id="statussel" value="{{ sel.status }}" onChange="{{ sel.onStatus }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 999px; padding: 0 40px 0 16px; font: inherit; font-size: 14px; font-weight: 600; color: #1C1C1C; background: #EFEAE0; cursor: pointer">
+          <select id="statussel" value="{{ sel.status }}" onChange="{{ sel.onStatus }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 999px; padding: 0 40px 0 16px; font: inherit; font-size: 14px; font-weight: 600; color: #4A4036; background: #EFEAE0; cursor: pointer">
             <sc-for list="{{ sel.statusBtns }}" as="sb" hint-placeholder-count="3"><option value="{{ sb.label }}">{{ sb.label }}</option></sc-for>
           </select>
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: 16px; top: 13px; pointer-events: none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#1C1C1C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: 16px; top: 13px; pointer-events: none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#4A4036" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </div>
       </div>
       <div style="display: flex; align-items: center; gap: 12px">
@@ -485,33 +514,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 10px">
-      <div style="display: flex; align-items: baseline"><span class="lbl" style="flex: 1">Progress</span><span class="mono" style="font-size: 13px; font-weight: 600">{{ sel.progLbl }}</span></div>
+      <div style="display: flex; align-items: baseline"><span class="lbl" style="flex: 1">Progress</span><span class="mono" style="font-size: 14px; font-weight: 600">{{ sel.progLbl }}</span></div>
       <sc-if value="{{ sel.hasBar }}" hint-placeholder-val="{{ true }}">
-        <div role="img" aria-label="{{ sel.progAria }}" style="height: 10px; border-radius: 5px; background: {{ sel.tint }}; overflow: hidden"><div style="height: 10px; width: {{ sel.w }}; background: {{ sel.fillC }}"></div></div>
+        <div role="img" aria-label="{{ sel.progAria }}" style="height: 10px; border-radius: 999px; background: {{ sel.tint }}; overflow: hidden"><div style="height: 10px; width: {{ sel.w }}; background: {{ sel.fillC }}"></div></div>
       </sc-if>
       <sc-if value="{{ sel.hasPieces }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; flex-direction: column">
-          <sc-for list="{{ sel.pieces }}" as="pz" hint-placeholder-count="3"><button role="checkbox" aria-checked="{{ pz.on }}" onClick="{{ pz.toggle }}" style="border: 0; background: transparent; padding: 8px 0; display: flex; align-items: center; gap: 10px; text-align: left; border-bottom: 1px solid #EFEAE0"><span style="width: 18px; height: 18px; flex: none; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{ pz.boxSt }}">{{ pz.mark }}</span><span style="flex: 1; font-size: 14px; {{ pz.txtSt }}">{{ pz.title }}</span><img src="{{ pz.av }}" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 999px; flex: none"><span class="mono" style="font-size: 11px; color: #4A4740; width: 40px">{{ pz.who }}</span></button></sc-for>
+          <sc-for list="{{ sel.pieces }}" as="pz" hint-placeholder-count="3"><button role="checkbox" aria-checked="{{ pz.on }}" onClick="{{ pz.toggle }}" style="border: 0; background: transparent; padding: 8px 0; display: flex; align-items: center; gap: 10px; text-align: left; border-bottom: 1px solid #EFEAE0"><span style="width: 18px; height: 18px; flex: none; border-radius: 4px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{ pz.boxSt }}">{{ pz.mark }}</span><span style="flex: 1; font-size: 14px; {{ pz.txtSt }}">{{ pz.title }}</span><img src="{{ pz.av }}" alt="" width="20" height="20" style="width: 20px; height: 20px; border-radius: 999px; flex: none"><span class="mono" style="font-size: 12px; color: #6B5E54; width: 40px">{{ pz.who }}</span></button></sc-for>
         </div>
       </sc-if>
-      <div style="font-size: 12px; line-height: 18px; color: #6B675E">{{ sel.pctNote }}</div>
       <div style="background: #F4F1EA; border-radius: 8px; padding: 12px; display: flex; align-items: center; gap: 12px">
         <span class="mono" style="width: 32px; height: 32px; flex: none; border-radius: 6px; background: #FFFDF8; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px"><img src="{{ sel.trackLogo }}" alt="" width="20" height="20" style="width: 20px; height: 20px; display: {{ sel.trackLogoShow }}"><sc-if value="{{ sel.noLogo }}" hint-placeholder-val="{{ false }}">—</sc-if></span>
-        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 13px">{{ sel.trackName }}</span><span style="font-size: 12px; line-height: 17px; color: #3F3C36">{{ sel.trackDetail }}</span></span>
-        <sc-if value="{{ sel.trackNeedsAct }}" hint-placeholder-val="{{ false }}"><button class="btn btn2" onClick="{{ sel.trackAct }}" style="height: 32px; padding: 0 12px; font-size: 13px">{{ sel.trackActLabel }}</button></sc-if>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">{{ sel.trackName }}</span><span style="font-size: 12px; line-height: 17px; color: #4A4036">{{ sel.trackDetail }}</span></span>
+        <sc-if value="{{ sel.trackNeedsAct }}" hint-placeholder-val="{{ false }}"><button class="btn btn2" onClick="{{ sel.trackAct }}" style="padding: 0 12px; font-size: 14px">{{ sel.trackActLabel }}</button></sc-if>
       </div>
     </div>
 
     <sc-if value="{{ sel.showEv }}" hint-placeholder-val="{{ false }}">
-      <div style="background: #1C1C1C; color: #F4F1EA; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="background: #4A4036; color: #F4F1EA; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
         <div class="tag" style="color: #B9B3A6">Sent to {{ sel.owner }} {{ sel.evWhen }} · what they see</div>
-        <div class="serif" style="font-size: 21px; line-height: 26px">{{ sel.title }} is behind pace</div>
+        <div class="serif" style="font-size: 18px; line-height: 24px">{{ sel.title }} is behind pace</div>
         <div style="font-size: 14px; line-height: 22px"><span class="hl mono">{{ sel.evNum }}</span>{{ sel.evRest }}<br>{{ sel.evPace }}</div>
         <div class="tag" style="color: #B9B3A6">{{ sel.evFrom }}</div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px">
-          <button class="btn" onClick="{{ sel.onTrack }}" style="background: #3A3833; color: #F4F1EA; height: 36px">Still on track</button>
-          <button class="btn" onClick="{{ sel.moveDate }}" style="background: #3A3833; color: #F4F1EA; height: 36px">Move date</button>
-          <button class="btn btnl" onClick="{{ sel.askHelp }}" style="height: 36px">Ask for help</button>
+          <button class="btn" onClick="{{ sel.onTrack }}">Still on track</button>
+          <button class="btn" onClick="{{ sel.moveDate }}">Move date</button>
+          <button class="btn btnl" onClick="{{ sel.askHelp }}">Ask for help</button>
         </div>
       </div>
     </sc-if>
@@ -520,23 +548,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       <div style="display: flex; flex-direction: column; gap: 10px">
         <div class="lbl">Dependencies</div>
         <sc-if value="{{ sel.depBlocked }}" hint-placeholder-val="{{ true }}">
-          <div style="font-size: 14px; line-height: 20px; background: #1C1C1C; color: #F4F1EA; border-radius: 8px; padding: 12px">{{ sel.movedNote }}</div>
+          <div style="font-size: 14px; line-height: 20px; background: #4A4036; color: #F4F1EA; border-radius: 8px; padding: 12px">{{ sel.movedNote }}</div>
         </sc-if>
         <sc-if value="{{ sel.depReady }}" hint-placeholder-val="{{ false }}">
-          <div style="font-size: 14px; background: #E8FF63; color: #1C1C1C; border-radius: 8px; padding: 12px">Ready to start: {{ sel.upTitle }} is done.</div>
+          <div style="font-size: 14px; background: #E8FF63; color: #4A4036; border-radius: 8px; padding: 12px">Ready to start: {{ sel.upTitle }} is done.</div>
         </sc-if>
-        <div style="font-size: 12px; color: #6B675E">Same as the timeline: time runs down, and each block starts when the one above it finishes. A block fills as its work gets done.</div>
+        <div style="font-size: 12px; color: #6B5E54">Same as the timeline: time runs down, and each block starts when the one above it finishes. A block fills as its work gets done.</div>
         <div style="display: flex; flex-direction: column; gap: 0; padding: 6px 0 8px">
           <sc-for list="{{ sel.stack }}" as="sk" hint-placeholder-count="2">
             <button onClick="{{ sk.open }}" aria-label="{{ sk.aria }}" style="position: relative; display: block; width: 100%; margin-left: {{ sk.ml }}; height: 56px; border: 0; padding: 0; background: transparent; text-align: left; {{ sk.cursor }}">
               <svg width="100%" height="63" viewBox="0 0 360 63" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; display: block; overflow: visible" aria-hidden="true">
                 <defs><clipPath id="{{ sk.cid }}"><path d="{{ depBrick }}"></path></clipPath></defs>
-                <path d="{{ depBrick }}" fill="{{ sk.tint }}" stroke="rgba(28,28,28,0.25)" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+                <path d="{{ depBrick }}" fill="{{ sk.tint }}" stroke="rgba(74,64,54,0.25)" stroke-width="1" vector-effect="non-scaling-stroke"></path>
                 <rect x="0" y="0" width="{{ sk.fillPx }}" height="63" fill="{{ sk.fill }}" clip-path="{{ sk.clip }}"></rect>
               </svg>
               <span style="position: relative; display: flex; flex-direction: column; gap: 3px; padding: 11px 14px 0">
-                <span style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 14px">{{ sk.title }}</span><sc-if value="{{ sk.self }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #1C1C1C; color: #FFFDF8; padding: 3px 6px; border-radius: 3px">This task</span></sc-if><sc-if value="{{ sk.hasRel }}" hint-placeholder-val="{{ true }}"><span class="tag" style="color: #3F3C36">{{ sk.rel }}</span></sc-if></span>
-                <span class="mono" style="font-size: 11px; color: #3F3C36">{{ sk.meta }}</span>
+                <span style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 14px">{{ sk.title }}</span><sc-if value="{{ sk.self }}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #4A4036; color: #FFFDF8; padding: 3px 6px; border-radius: 4px">This task</span></sc-if><sc-if value="{{ sk.hasRel }}" hint-placeholder-val="{{ true }}"><span class="tag" style="color: #4A4036">{{ sk.rel }}</span></sc-if></span>
+                <span class="mono" style="font-size: 12px; color: #4A4036">{{ sk.meta }}</span>
               </span>
             </button>
           </sc-for>
@@ -551,7 +579,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         <div style="display: flex; gap: 10px; align-items: flex-start">
           <img src="{{ cm.av }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-            <div style="display: flex; gap: 8px; align-items: baseline"><span style="font-weight: 600; font-size: 13px">{{ cm.who }}</span><span class="mono" style="font-size: 11px; color: #6B675E">{{ cm.when }}</span></div>
+            <div style="display: flex; gap: 8px; align-items: baseline"><span style="font-weight: 600; font-size: 14px">{{ cm.who }}</span><span class="mono" style="font-size: 12px; color: #6B5E54">{{ cm.when }}</span></div>
             <div style="font-size: 14px; line-height: 21px"><sc-for list="{{ cm.parts }}" as="cp" hint-placeholder-count="2"><span style="{{ cp.st }}">{{ cp.t }}</span></sc-for></div>
           </div>
         </div>
@@ -560,8 +588,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         <img src="{{ meAv }}" alt="" width="28" height="28" style="width: 28px; height: 28px; border-radius: 999px; flex: none; display: block; margin-top: 4px">
         <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
           <label for="cdraft" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add a comment</label>
-          <textarea id="cdraft" value="{{ cDraft }}" onChange="{{ onCDraft }}" rows="{{ cRows }}" placeholder="Add a comment. Type @ to mention someone or TaskMaster." style="border: 0; background: #F4F1EA; border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 20px; resize: none"></textarea>
-          <sc-if value="{{ hasCDraft }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; gap: 8px"><button class="btn" onClick="{{ clearCDraft }}" style="height: 32px; background: transparent">Cancel</button><button class="btn btnp" onClick="{{ sel.postComment }}" style="height: 32px">Post</button></div></sc-if>
+          <textarea id="cdraft" value="{{ cDraft }}" onChange="{{ onCDraft }}" rows="{{ cRows }}" placeholder="Add a comment. Type @ to mention someone." style="border: 0; background: #F4F1EA; border-radius: 8px; padding: 8px 12px; font-size: 14px; line-height: 20px; resize: none; overflow: auto"></textarea>
+          <sc-if value="{{ hasCDraft }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; gap: 8px"><button class="btn" onClick="{{ clearCDraft }}" style="background: transparent">Cancel</button><button class="btn btnp" onClick="{{ sel.postComment }}">Post</button></div></sc-if>
         </div>
       </div>
     </section>
@@ -570,16 +598,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <!-- ASK RELAY (board) -->
 <sc-if value="{{ showAsk }}" hint-placeholder-val="{{ false }}">
-  <aside class="slidein" style="position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: 400px; max-width: 100%; background: #FFFDF8; box-shadow: -8px 0 32px rgba(28,28,28,0.08); display: flex; flex-direction: column" aria-label="Ask TaskMaster">
+  <aside class="slidein" style="position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: 460px; max-width: 100%; background: #FFFDF8; box-shadow: -8px 0 32px rgba(74,64,54,0.08); display: flex; flex-direction: column" aria-label="Ask TaskMaster">
     <div style="padding: 20px 24px; display: flex; align-items: center; gap: 10px">
       
-      <span class="serif" style="font-size: 20px; flex: 1">Ask TaskMaster</span>
-      <button class="btn" onClick="{{ toggleAsk }}" aria-label="Close Ask TaskMaster" style="width: 36px; height: 36px; padding: 0; justify-content: center">✕</button>
+      <span class="serif" style="font-size: 18px; flex: 1">Ask TaskMaster</span>
+      <button class="btn icon" onClick="{{ toggleAsk }}" aria-label="Close Ask TaskMaster">✕</button>
     </div>
     <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column-reverse">
       <div style="padding: 8px 24px 28px; display: flex; flex-direction: column; gap: 24px">
         <sc-for list="{{ askThread }}" as="am" hint-placeholder-count="2">
-          <sc-if value="{{ am.mine }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-end; max-width: 88%; background: #E0DACE; color: #1C1C1C; border-radius: 14px 14px 4px 14px; padding: 12px 16px; font-size: 14px; line-height: 22px">{{ am.text }}</div></sc-if>
+          <sc-if value="{{ am.mine }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-end; max-width: 88%; background: #E0DACE; color: #4A4036; border-radius: 12px 12px 4px 12px; padding: 12px 16px; font-size: 14px; line-height: 22px">{{ am.text }}</div></sc-if>
           <sc-if value="{{ am.theirs }}" hint-placeholder-val="{{ true }}"><div style="max-width: 100%; font-size: 14px; line-height: 23px; display: flex; flex-direction: column; gap: 12px"><sc-for list="{{ am.blocks }}" as="rb" hint-placeholder-count="2"><sc-if value="{{ rb.isP }}" hint-placeholder-val="{{ true }}"><p style="margin: 0">{{ rb.text }}</p></sc-if><sc-if value="{{ rb.isList }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ rb.items }}" as="it" hint-placeholder-count="3"><li>{{ it.t }}</li></sc-for></ul></sc-if></sc-for></div></sc-if>
         </sc-for>
       </div>
@@ -587,21 +615,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #EFEAE0">
       <sc-if value="{{ hasAskSuggest }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; gap: 6px; flex-wrap: wrap">
-          <sc-for list="{{ askSuggest }}" as="aq" hint-placeholder-count="3"><button class="chip" onClick="{{ aq.use }}" style="border: 0; background: #EFEAE0; height: 30px; padding: 0 12px; border-radius: 999px">{{ aq.label }}</button></sc-for>
+          <sc-for list="{{ askSuggest }}" as="aq" hint-placeholder-count="3"><button class="btn" onClick="{{ aq.use }}">{{ aq.label }}</button></sc-for>
         </div>
       </sc-if>
       <label for="askcomposer" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask TaskMaster about the project</label>
-      <textarea id="askcomposer" value="{{ askComposer }}" onChange="{{ onAskComposer }}" rows="2" placeholder="Ask about the project" style="border: 0; background: #EFEAE0; border-radius: 16px; padding: 12px 16px; font-size: 14px; line-height: 20px; resize: vertical"></textarea>
-      <div style="display: flex; justify-content: flex-end"><button class="btn btnp" onClick="{{ askSend }}" style="height: 34px">Send</button></div>
+      <textarea id="askcomposer" value="{{ askComposer }}" onChange="{{ onAskComposer }}" rows="2" placeholder="Ask about the project" style="border: 0; background: #F4F1EA; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 20px; resize: vertical"></textarea>
+      <div style="display: flex; justify-content: flex-end"><button class="btn btnp" onClick="{{ askSend }}">Send</button></div>
     </div>
   </aside>
 </sc-if>
 
 <!-- PROJECT DETAILS -->
 <sc-if value="{{ detailsOpen }}" hint-placeholder-val="{{ false }}">
-  <button aria-label="Close project details" onClick="{{ closeDetails }}" style="position: fixed; inset: 0; background: rgba(28,28,28,0.35); border: 0"></button>
-  <div role="dialog" aria-modal="true" aria-labelledby="detailstitle" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 520px; max-width: calc(100% - 32px); max-height: calc(100vh - 48px); overflow-y: auto; background: #FFFDF8; border-radius: 12px; padding: 26px; box-shadow: 0 16px 48px rgba(28,28,28,0.2); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
-    <h2 id="detailstitle" class="serif" style="margin: 0; font-size: 26px; line-height: 32px">Project details</h2>
+  <button aria-label="Close project details" onClick="{{ closeDetails }}" style="position: fixed; inset: 0; background: rgba(74,64,54,0.35); border: 0"></button>
+  <div role="dialog" aria-modal="true" aria-labelledby="detailstitle" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 520px; max-width: calc(100% - 32px); max-height: calc(100vh - 48px); overflow-y: auto; background: #FFFDF8; border-radius: 12px; padding: 26px; box-shadow: 0 16px 48px rgba(74,64,54,0.2); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+    <h2 id="detailstitle" class="serif" style="margin: 0; font-size: 18px; line-height: 26px">Project details</h2>
     <label class="lbl" for="pd-name">Name</label>
     <input id="pd-name" value="{{ pd.name }}" onChange="{{ onPd.name }}" style="width: 100%; box-sizing: border-box; height: 38px; border: 0; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #F4F1EA">
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
@@ -614,25 +642,25 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <div style="display: flex; flex-direction: column; gap: 8px">
       <sc-for list="{{ leadRows }}" as="lr" hint-placeholder-count="6">
         <div style="display: flex; align-items: center; gap: 10px">
-          <span class="tag" style="width: 112px; flex: none; text-align: center; background: {{ lr.bg }}; color: {{ lr.fg }}; padding: 4px 6px; border-radius: 3px; box-sizing: border-box">{{ lr.team }}</span>
+          <span class="tag" style="width: 112px; flex: none; text-align: center; background: {{ lr.bg }}; color: {{ lr.fg }}; padding: 4px 6px; border-radius: 4px; box-sizing: border-box">{{ lr.team }}</span>
           <img src="{{ lr.av }}" alt="" width="24" height="24" style="width: 24px; height: 24px; border-radius: 999px; flex: none">
-          <span style="position: relative; flex: 1"><label for="{{ lr.id }}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ lr.aria }}</label><select id="{{ lr.id }}" value="{{ lr.lead }}" onChange="{{ lr.onLead }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 32px 0 12px; font: inherit; font-size: 14px; color: #1C1C1C; background: #F4F1EA; cursor: pointer; height: 34px"><sc-for list="{{ lr.opts }}" as="lo" hint-placeholder-count="2"><option value="{{ lo.name }}">{{ lo.name }}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: 12px; top: 50%; margin-top: -6px; pointer-events: none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#1C1C1C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          <span class="mono" style="font-size: 11px; color: #6B675E; width: 70px; text-align: right">{{ lr.count }}</span>
+          <span style="position: relative; flex: 1"><label for="{{ lr.id }}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ lr.aria }}</label><select id="{{ lr.id }}" value="{{ lr.lead }}" onChange="{{ lr.onLead }}" style="appearance: none; -webkit-appearance: none; width: 100%; height: 38px; border: 0; border-radius: 8px; padding: 0 32px 0 12px; font: inherit; font-size: 14px; color: #4A4036; background: #F4F1EA; cursor: pointer"><sc-for list="{{ lr.opts }}" as="lo" hint-placeholder-count="2"><option value="{{ lo.name }}">{{ lo.name }}</option></sc-for></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="position: absolute; right: 12px; top: 50%; margin-top: -6px; pointer-events: none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#4A4036" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span class="mono" style="font-size: 12px; color: #6B5E54; width: 70px; text-align: right">{{ lr.count }}</span>
         </div>
       </sc-for>
     </div>
-    <div style="font-size: 12px; line-height: 18px; color: #6B675E">{{ pdNote }}</div>
+    <div style="font-size: 12px; line-height: 18px; color: #6B5E54">{{ pdNote }}</div>
     <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px"><button type="button" class="btn" onClick="{{ closeDetails }}">Cancel</button><button type="button" class="btn btnp" onClick="{{ saveDetails }}">Save</button></div>
   </div>
 </sc-if>
 
 <!-- SHARE CONFIRM -->
 <sc-if value="{{ shareOpen }}" hint-placeholder-val="{{ false }}">
-  <button aria-label="Cancel sharing" onClick="{{ closeShare }}" style="position: fixed; inset: 0; background: rgba(28,28,28,0.35); border: 0"></button>
-  <div role="dialog" aria-modal="true" aria-labelledby="sharetitle" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 460px; max-width: calc(100% - 32px); background: #FFFDF8; border-radius: 12px; padding: 26px; box-shadow: 0 16px 48px rgba(28,28,28,0.2); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
-    <h2 id="sharetitle" class="serif" style="margin: 0; font-size: 26px; line-height: 32px">Share {{ projName }} with your team?</h2>
-    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #3F3C36">{{ shareBody }}</p>
-    <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 21px; color: #3F3C36">
+  <button aria-label="Cancel sharing" onClick="{{ closeShare }}" style="position: fixed; inset: 0; background: rgba(74,64,54,0.35); border: 0"></button>
+  <div role="dialog" aria-modal="true" aria-labelledby="sharetitle" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 520px; max-width: calc(100% - 32px); background: #FFFDF8; border-radius: 12px; padding: 26px; box-shadow: 0 16px 48px rgba(74,64,54,0.2); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+    <h2 id="sharetitle" class="serif" style="margin: 0; font-size: 18px; line-height: 26px">Share {{ projName }} with your team?</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 22px; color: #4A4036">{{ shareBody }}</p>
+    <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 21px; color: #4A4036">
       <li>Each person sees their own tasks and dates first</li>
       <li>Messages go to each person's preferred contact</li>
       <li>You can keep editing after sharing; only affected owners hear about changes</li>
@@ -642,7 +670,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </sc-if>
 
 <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
-  <div role="status" style="position: fixed; left: 50%; bottom: {{ toastBottom }}; z-index: 16; transform: translateX(-50%); background: #1C1C1C; color: #FFFDF8; padding: 12px 20px; border-radius: 999px; font-size: 14px; max-width: 560px; box-shadow: 0 8px 24px rgba(16,24,40,0.2)">{{ toast }}</div>
+  <div role="status" style="position: fixed; left: 50%; bottom: {{ toastBottom }}; z-index: 16; transform: translateX(-50%); background: #4A4036; color: #FFFDF8; padding: 12px 20px; border-radius: 999px; font-size: 14px; max-width: 560px; box-shadow: 0 8px 24px rgba(16,24,40,0.2)">{{ toast }}</div>
 </sc-if>
 
 </div>
