@@ -1,0 +1,56 @@
+{
+  "title": "TaskMaster: project management case study",
+  "order": [
+    "cover",
+    "persona",
+    "journey",
+    "pain2",
+    "pain3",
+    "profiles",
+    "pain1",
+    "problem",
+    "a-audit",
+    "hmw",
+    "concepts",
+    "priorities",
+    "a-flows",
+    "first",
+    "solution",
+    "timeline",
+    "f-zoom",
+    "f-stacks",
+    "f-ripple",
+    "overview",
+    "end",
+    "a-dep",
+    "a-load",
+    "a-status",
+    "a-attn",
+    "a-visual",
+    "a-blocks",
+    "a-limits",
+    "a-next"
+  ],
+  "sections": {
+    "s1": {
+      "description": "My journey as co-president of Hackville, the second profile from IBM, the problem they share, and how other tools handle it.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Ideas explored, priorities, the user flow, and what changed after the first rough version.",
+      "start": "concepts"
+    },
+    "s3": {
+      "description": "TaskMaster: the main idea, the three required flows with the reason for each choice, and the bonus overview.",
+      "start": "solution"
+    },
+    "s4": {
+      "description": "The prototype.",
+      "start": "end"
+    },
+    "s5": {
+      "description": "Appendix: design decisions, visual direction, constraints and next steps.",
+      "start": "a-dep"
+    }
+  }
+}
