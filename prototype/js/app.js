@@ -25,7 +25,7 @@ class Component extends DCLogic {
     return [
       "From your description and last year's timeline, I drafted 13 tasks across 6 teams. They're on the board now, without owners or dates yet.\n\nWho's on each team? For each person: name, role, and the best way to reach them (email, Slack or Discord).",
       "Got it: 12 people. I gave every task an owner based on their team and role. Check the board.\n\nNext, dates. From last year's timeline I suggest:\n• Budget confirmed: Dec 16\n• Website mockups: Dec 18\n• Sponsor outreach done: Dec 20\n• Website live: Jan 2\n• Launch posts: Jan 4\n\nWhat should change?",
-      "Dates are on the board. Last thing: does any team depend on another, or on someone outside the club, like the school, the venue or a sponsor?",
+      "Dates are on the board. Does any team depend on another, or on someone outside the club, like the school, the venue or a sponsor?",
       "Linked 3 dependencies.\n\nWant me to track progress from these tools? You can skip this."
     ];
   }
@@ -102,8 +102,8 @@ class Component extends DCLogic {
   }
   asks() {
     return [
-      { id: 'a1', label: 'Why did Build website move?', reply: "Build website waits on Website mockups (Design). Only 6 of 10 screens are marked Ready in Figma with 4 days left, so mockups will likely land Dec 20, and Build website moves to Jan 4. That leaves 1 day before applications open, down from 3.\n\nI nudged Maya yesterday. I didn't nudge Arjun: the delay isn't his." },
-      { id: 'a2', label: "What's waiting on another team?", reply: "Two tasks are waiting on another team:\n• Build website (Tech) waits on Website mockups (Design)\n• Launch campaign posts (Social) wait on Collect sponsor logos (Sponsorship)\n\nWebsite mockups is the one to watch: it's behind pace, so Build website is at risk too." },
+      { id: 'a1', label: 'Why did Build website move?', reply: "Build website waits on Website mockups (Design). Only 6 of 10 screens are marked Ready in Figma with 4 days left, so mockups will likely be done Dec 20, and Build website moves to Jan 4. That leaves 1 day before applications open, down from 3.\n\nI nudged Maya yesterday. I didn't nudge Arjun, because Build website can't start until the mockups are done." },
+      { id: 'a2', label: "What's waiting on another team?", reply: "Two tasks are waiting on another team:\n• Build website (Tech) waits on Website mockups (Design)\n• Launch campaign posts (Social) wait on Collect sponsor logos (Sponsorship)\n\nWebsite mockups is behind pace, so Build website will likely be late too." },
       { id: 'a3', label: 'Draft an update for the co-presidents', reply: "Draft update:\n• 4 of 13 tasks done; most teams on pace\n• Behind: Sponsor outreach (12 of 40 contacted), Website mockups (6 of 10 screens)\n• Moved: Build website, 2 days, waiting on mockups\n• Open question: Lena hasn't replied to her nudge from 3 days ago\n\nWant me to send it to Alex?" }
     ];
   }
@@ -972,7 +972,7 @@ set: () => this.moveTask(x.id, label) }));
         statusBtns, showEv: x.behind, evLine: x.ev ? x.ev.line : '', evPace: x.ev ? x.ev.pace : '', evFrom: x.ev ? x.ev.from : '', evWhen: x.ev ? x.ev.when : '',
         onTrack: () => { this.setState({ dismissed: Object.assign({}, s.dismissed, { [x.id]: 'ontrack' }) }); this.say('Noted. TaskMaster will check in less often about ' + x.title + '.'); },
         moveDate: () => { this.updTask(x.id, { target: x.projected }); this.setState({ dismissed: Object.assign({}, s.dismissed, { [x.id]: 'moved' }) }); this.say('Target moved to ' + x.projected + '. Teams waiting on this were updated.'); },
-        askHelp: () => { this.setState({ helped: Object.assign({}, s.helped, { [x.id]: true }), nudged: Object.assign({}, s.nudged, { [x.id]: false }) }); this.say('The co-presidents were notified, with the evidence attached.'); },
+        askHelp: () => { this.setState({ helped: Object.assign({}, s.helped, { [x.id]: true }), nudged: Object.assign({}, s.nudged, { [x.id]: false }) }); this.say('The co-presidents were notified.'); },
         hasDep: !!up, depBlocked: x.blocked && x.late, depReady: !!up && x.upDone,
         movedNote: up ? 'Moved ' + lateDays + (lateDays === 1 ? ' day' : ' days') + ' later because ' + up.title + ' (' + up.team + ') is behind.' : '',
         upTitle: up ? up.title : '', upTeam: up ? up.team : '', upOwner: up ? up.owner : '', upColor: up ? COL[up.team] : '#FFFDF8', upFg: up ? FG(up.team) : '#4A4036',
@@ -1167,7 +1167,7 @@ set: () => this.moveTask(x.id, label) }));
       shareOpen: s.shareOpen, openShare: () => this.setState({ shareOpen: true, sel: null }), closeShare: () => this.setState({ shareOpen: false }),
       shareBody: '12 people will get a message with their tasks and dates.',
       doShare: () => { this.setState({ shared: true, shareOpen: false, tab: 'overview', sel: null, askLog: this.state.askLog.concat([{ mine: false, text: 'Shared with 12 people.' }]) }); this.say('Shared with 12 people. Prototype: open the ··· menu to skip ahead to week 9.'); },
-      toggleWeek: () => { this.setState(Object.assign({ week9: !s.week9, sel: null }, s.week9 ? {} : { tab: 'overview' })); this.say(s.week9 ? 'Back to week 1.' : 'Skipped ahead to week 9: progress is now coming in from the connected tools.'); },
+      toggleWeek: () => { this.setState(Object.assign({ week9: !s.week9, sel: null }, s.week9 ? {} : { tab: 'overview' })); this.say(s.week9 ? 'Back to week 1.' : 'Skipped ahead to week 9. Progress now comes from the connected tools.'); },
       quietTxt: !s.shared ? 'Nothing to track yet. Tracking starts when you share the project.' : s.week9 ? 'Nothing needs you right now. TaskMaster will tell you if something does.' : 'Nothing needs you yet. TaskMaster will tell you when the data shows something falling behind.',
       isBoardTab: s.tab === 'board', isPeopleTab: s.tab === 'people', vmWrap: s.tab === 'people' || s.tab === 'overview' ? 'display: none' : '',
       isOverviewTab: s.tab === 'overview', toOverviewTab: () => this.setState({ tab: 'overview', sel: null }), vOvPressed: s.tab === 'overview' ? 'true' : 'false', vOvSt: s.tab === 'overview' ? 'background: #4A4036' : 'background: transparent', vOvInk: s.tab === 'overview' ? '#F4F1EA' : '#6B5E54', ov,
@@ -1187,7 +1187,7 @@ set: () => this.moveTask(x.id, label) }));
       askPressed: s.askOpen ? 'true' : 'false', askBtnStyle: s.askOpen ? 'background: #4A4036; color: #F4F1EA; border-color: #4A4036' : '', askLabel: s.askOpen ? 'Hide the TaskMaster panel' : 'Ask TaskMaster: opens a side panel', askPanelFill: s.askOpen ? '#F4F1EA' : 'none', askInk: s.askOpen ? '#F4F1EA' : '#4A4036',
       dock: s.step === 'board' && (s.askOpen || sel) ? 'on' : 'off', picking: s.picking ? 'on' : 'off',
       moreOpen: !!s.moreOpen, moreExpanded: s.moreOpen ? 'true' : 'false', toggleMore: () => this.setState({ moreOpen: !s.moreOpen }),
-      moreItems: [].concat(s.shared ? [{ label: s.week9 ? 'Prototype: back to week 1' : 'Prototype: skip ahead to week 9', act: () => { const w = s.week9; this.setState(Object.assign({ week9: !w, sel: null, moreOpen: false }, w ? {} : { tab: 'overview' })); this.say(w ? 'Back to week 1.' : 'Skipped ahead to week 9: progress is now coming in from the connected tools.'); } }] : [])
+      moreItems: [].concat(s.shared ? [{ label: s.week9 ? 'Prototype: back to week 1' : 'Prototype: skip ahead to week 9', act: () => { const w = s.week9; this.setState(Object.assign({ week9: !w, sel: null, moreOpen: false }, w ? {} : { tab: 'overview' })); this.say(w ? 'Back to week 1.' : 'Skipped ahead to week 9. Progress now comes from the connected tools.'); } }] : [])
         .concat([{ label: 'Project details and team leads', act: () => this.setState({ moreOpen: false, detailsOpen: true, sel: null, pd: Object.assign({}, this.state.proj) }) },
           { label: 'Connected tools', act: () => { this.setState({ moreOpen: false }); this.say('Prototype: connected tools would open here.'); } },
           { label: 'Export as PDF', act: () => { this.setState({ moreOpen: false }); this.say('Prototype: export would start here.'); } }]),

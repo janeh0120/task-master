@@ -11,10 +11,6 @@
     "problem",
     "a-audit",
     "hmw",
-    "concepts",
-    "priorities",
-    "a-flows",
-    "first",
     "solution",
     "timeline",
     "f-zoom",
@@ -22,6 +18,8 @@
     "f-ripple",
     "overview",
     "end",
+    "f88ac391",
+    "a-flows",
     "a-dep",
     "a-load",
     "a-status",
@@ -36,16 +34,12 @@
       "description": "My journey as co-president of Hackville, the second profile from IBM, the problem they share, and how other tools handle it.",
       "start": "cover"
     },
-    "s2": {
-      "description": "Ideas explored, priorities, the user flow, and what changed after the first rough version.",
-      "start": "concepts"
-    },
     "s3": {
       "description": "TaskMaster: the main idea, the three required flows with the reason for each choice, and the bonus overview.",
       "start": "solution"
     },
     "s4": {
-      "description": "The prototype.",
+      "description": "Visual system, accessibility, and the prototype.",
       "start": "end"
     },
     "s5": {
