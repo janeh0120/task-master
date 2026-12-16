@@ -177,8 +177,30 @@ class Component extends DCLogic {
   pickName(k) {
     const id = k.slice(k.indexOf(':') + 1), x = k.startsWith('task:') && this.state.tasks.find(t => t.id === id); return x ? x.title : id;
   }
-  moveTask(id, label) {
+  // after a card changes column: it glides into its slot and fills, the others make room, and an outline marks it for a moment
+  settle(id, from) {
+    const root = this._root2 || document, cards = () => [...root.querySelectorAll('[data-task]')].filter(c => c.animate), at = {}, look = {};
+    cards().forEach(c => { at[c.dataset.task] = c.getBoundingClientRect(); if (c.dataset.task === id) { const b = c.children[1], f = b && b.children[0]; if (f) { look.bg = getComputedStyle(b).backgroundColor; look.w = f.offsetWidth / b.offsetWidth * 100 + '%'; } } });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, slide = { duration: 450, easing: 'cubic-bezier(.4,0,.2,1)' };
+    requestAnimationFrame(() => cards().forEach(c => {
+      const k = c.dataset.task, me = k === id, a = me && from ? from : at[k], b = c.getBoundingClientRect(); if (!a) return;
+      const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
+      if (!still && (Math.abs(dx) > 1 || Math.abs(dy) > 1)) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' + (me && from ? ' rotate(1.5deg)' : ''), zIndex: me ? 3 : 0 }, { transform: 'none', zIndex: me ? 3 : 0 }], slide);
+      if (!me) return;
+      const body = c.children[1], bar = body && body.children[0];
+      if (!still && bar && look.bg) {
+        const now = getComputedStyle(body).backgroundColor, done = bar.offsetWidth === 0 && now !== look.bg, grow = { duration: 600, delay: 300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' };
+        if (done) { body.animate([{ backgroundColor: look.bg }, { backgroundColor: look.bg }], { duration: 900 }); bar.animate([{ width: look.w, backgroundColor: now }, { width: '100%', backgroundColor: now }], grow); }
+        else bar.animate([{ width: look.w }, { width: bar.style.width }], grow);
+      }
+      const ring = (dark, lime) => [[1.5, dark], [2.5, lime], [1, dark]].map(([n, col]) => [[n, 0], [-n, 0], [0, n], [0, -n]].map(([x, y]) => 'drop-shadow(' + x + 'px ' + y + 'px 0 ' + col + ')').join(' ')).join(' ');
+      const off = ring('rgba(74,64,54,0)', 'rgba(232,255,99,0)'), on = ring('rgba(74,64,54,1)', 'rgba(232,255,99,1)');
+      c.animate([{ filter: off, offset: 0 }, { filter: off, offset: .1 }, { filter: on, offset: .2 }, { filter: on, offset: .88 }, { filter: off, offset: 1 }], { duration: 4200 });
+    }));
+  }
+  moveTask(id, label, from) {
     const st = this.state, x = st.tasks.find(t => t.id === id), wk = st.week9; if (!x) return;
+    this.settle(id, from);
     const patch = { [wk ? 'status' : 'draft']: label };
     // a connected tool keeps its own count; only hand-tracked progress follows the status
     if (x.source === 'Manual') {
@@ -209,7 +231,7 @@ class Component extends DCLogic {
       d.ghost.remove(); d.el.style.opacity = ''; document.documentElement.style.cursor = ''; d.cols.forEach(c => { c.style.outline = ''; c.style.outlineOffset = ''; c.style.borderRadius = ''; });
       this._dragged = true; setTimeout(() => { this._dragged = false; }, 0); return d; };
     const on = {
-      pointerdown: (e) => { if (pickable(e)) { e.preventDefault(); e.stopPropagation(); return; } if (e.button !== 0 || e.pointerType === 'touch') return; const el = find(e, 'task'); if (el) this._drag = { el, id: el.dataset.task, x: e.clientX, y: e.clientY }; },
+      pointerdown: (e) => { if (pickable(e)) { e.preventDefault(); e.stopPropagation(); return; } if (e.button !== 0 || e.pointerType === 'touch') return; const el = find(e, 'task'); if (el) this._root2 = el.getRootNode(); if (el) this._drag = { el, id: el.dataset.task, x: e.clientX, y: e.clientY }; },
       pointermove: (e) => { if (this.state.picking || this._hi) hover(pickable(e)); const d = this._drag; if (!d) return;
         if (e.buttons === 0) { end(); return; }
         if (!d.ghost) {
@@ -226,7 +248,7 @@ class Component extends DCLogic {
         const hit = d.cols.filter(c => { const q = c.getBoundingClientRect(); return e.clientX >= q.left && e.clientX <= q.right; });
         d.over = hit.length > 1 ? hit.find(c => { const q = c.getBoundingClientRect(); return e.clientY >= q.top && e.clientY <= q.bottom; }) : hit[0];
         d.cols.forEach(c => { const t = c === d.over && c !== d.from; c.style.outline = t ? '2px dashed #4A4036' : ''; c.style.outlineOffset = t ? '8px' : ''; c.style.borderRadius = t ? '4px' : ''; }); },
-      pointerup: () => { const d = end(); if (d && d.over && d.over !== d.from) this.moveTask(d.id, d.over.dataset.col); },
+      pointerup: () => { const g = this._drag && this._drag.ghost, at = g && g.getBoundingClientRect(), d = end(); if (d && d.over && d.over !== d.from) this.moveTask(d.id, d.over.dataset.col, at); },
       pointercancel: end, blur: (e) => { if (e.target === window) end(); },
       keydown: (e) => { if (e.key !== 'Escape') return; end(); unhover(); if (this.state.picking) this.setState({ picking: false }); },
       scroll: unhover,
@@ -709,6 +731,16 @@ class Component extends DCLogic {
         st: `left: ${f1(x0)}px; top: ${f1(y)}px; width: ${f1(w)}px; height: ${capH}px`, txtSt: `left: ${pad}px` };
     };
     const appCols = cols.filter(c => leadsToApps(c.key)), readyY = yd(readyDay), sameDay = appsDay === readyDay;
+    // when a date or owner changes, blocks slide to their new place and the changed ones are outlined for a moment
+    // a change made in another view is outlined the next time the timeline is opened
+    const shown = s.tab === 'timeline', view = [s.step, s.week9, tlZoom, s.tlGroup, s.tlTrack, s.tlTeam, s.tlView].join('|'), now = Date.now(), seenAt = {};
+    stItems.forEach(b => { const x = D.find(y => 'task:' + y.id === b.pk), k = b.pk + b.dash; if (x) seenAt[k] = (/ top: [^;]+/.exec(b.box) || '') + (/ height: [^;]+/.exec(b.box) || '') + x.owner; });
+    const was = this._at && this._at.view === view ? this._at.map : null;
+    if (!was || !shown) this._chg = null;
+    else { const keys = Object.keys(seenAt).filter(k => was[k] !== seenAt[k]); if (keys.length) this._chg = { keys, until: now + 4400, n: this._chg ? 1 - this._chg.n : 0 }; }
+    if (!preview && (!was || shown)) this._at = { view, map: seenAt };
+    const chg = this._chg && now < this._chg.until ? this._chg : null;
+    stItems.forEach(b => { b.changed = !!chg && b.dash === 'none' && chg.keys.includes(b.pk + b.dash); b.chgCls = 'chg chg' + (chg ? chg.n : 0); if (b.changed) b.box += ' z-index: 2;'; });
     const stCaps = !cols.length ? [] : [cap('Ready by', readyDay, cols, !byTeam, readyY, capPad),
       cap('Event', eventDay, cols, false, eventDay >= readyDay ? Math.max(yd(eventDay), readyY + capH + 4) : yd(eventDay), capPad)]
       .concat(appCols.length ? [cap('Applications open', appsDay, appCols, !byTeam, yd(appsDay), sameDay && appCols[0] === cols[0] ? 230 : capPad)] : []);
@@ -780,7 +812,7 @@ class Component extends DCLogic {
         : 'Co-presidents set these blocks and their due dates. ' + (trackLeads.length ? trackLeads.join(' and ') : 'The co-presidents') + (trackLeads.length > 1 ? ' split' : ' splits') + ' each block across their team.',
       tlSideLeads: (trackLeads.length ? trackLeads.join(' and ') : 'The co-presidents') + (trackLeads.length > 1 ? ' split' : ' splits') + ' each block across their team.',
       stRuler, stHeads, stHats, stItems, stBufs, stAdds, stWpx: (stW + (byTeam && !isTeam && clashEnd ? 380 : 0)) + 'px', stHpx: f1(yd(92) + 56) + 'px', stLineW: (stW - RUL + 8) + 'px',
-      stCaps,
+      stCaps, stMove: chg ? 'on' : 'off',
       todayOn, todayLineSt: `top: ${f1(yd(todayDay))}px`, todayLblSt: `top: ${f1(yd(todayDay) - 9)}px`,
       clashShow: !!clashEnd, clashSt: `left: ${isTeam ? sideX : byTeam ? stW + 12 : RUL + 3 * (CW + CG)}px; top: ${f1(yd(clashEnd || 0) - 10)}px`,
       clashTxt: '← Build website now ends ' + wkLabel(clashEnd || 0) + ', ' + ((clashEnd || 0) - appsDay) + ' days after applications open',
@@ -1140,7 +1172,7 @@ set: () => this.moveTask(x.id, label) }));
         const ok = xs.filter(x => to[x.id] != null); if (!ok.length) return { reply: 'I can’t move ' + titles + ': ' + (off.every(x => x.status === 'Done') ? 'already done.' : 'that’s outside the project dates, Oct 19 to Jan 17.') };
         const dis = Object.assign({}, s.dismissed), tasks = s.tasks.map(t => { const d = to[t.id]; if (d == null) return t; const pj = dayOf(t.projected); if (t.ev && d >= pj) dis[t.id] = 'moved';
           return Object.assign({}, t, { target: wkLabel(d), projected: t.status === 'Done' ? t.projected : pj > d && pj > dayOf(t.target) ? t.projected : wkLabel(d) }); });
-        const hit = ok.reduce((a, x) => a.concat(downs(x).filter(y => to[y.id] == null).map(y => y.title + ' (due ' + y.target + ') waits on ' + x.title + (to[x.id] >= dayOf(y.target) ? ', so it needs a new date too' : '') + '.')), []);
+        const hit = ok.reduce((a, x) => a.concat(downs(x).filter(y => to[y.id] == null).map(y => y.title + ' (' + y.team + ') waits on ' + (ok.length === 1 ? 'it' : x.title) + ', so ' + (to[x.id] >= dayOf(y.target) ? 'it needs a new date too' : (y.owner === 'You' ? 'you get ' : y.owner + ' gets ') + daysTxt(Math.abs(to[x.id] - dayOf(x.target))).replace(' ', to[x.id] < dayOf(x.target) ? ' more ' : ' fewer ')) + '.')), []);
         return { patch: { tasks, dismissed: dis }, toast: ok.length === 1 ? ok[0].title + ' is now due ' + wkLabel(to[ok[0].id]) + '.' : ok.length + ' tasks have new due dates.',
           reply: 'Done.\n' + ok.map(x => '• ' + x.title + ': ' + x.target + ' → ' + wkLabel(to[x.id])).join('\n') + (hit.length ? '\n\n' + hit.join(' ') : '') + (off.length ? '\n\nNot moved: ' + and(off.map(x => x.title)) + '.' : '') };
       }
@@ -1149,7 +1181,7 @@ set: () => this.moveTask(x.id, label) }));
       if (st) return { reply: 'I can change the status of one task at a time here. Select just one.' };
       return { reply: all() + '\n\nIn this prototype I can change due dates, status and people, or send a message.' };
     };
-    const pool = (s.week9 ? ASKS.filter(q => !s.asked[q.id]) : []).concat(EDITS.filter(e => !s.edits[e.id]));
+    const pool = (s.week9 ? ASKS.filter(q => !s.asked[q.id]) : []).concat(EDITS.filter(e => !s.edits[e.id] && !(e.id === 'e1' && s.tasks.some(t => t.id === 'mock' && t.target === 'Dec 15'))));
     const one = picked.length === 1 ? picked[0] : null, oneT = one && one.kind === 'task' ? one.list[0] : null, pT = picked.filter(p => p.kind === 'task'), pP = picked.find(p => p.kind === 'person');
     const pickAsks = oneT ? [oneT.late ? 'Why is this late?' : 'Who is working on this?', downs(oneT).length ? 'What waits on this?' : '', oneT.status !== 'Done' ? 'Move it a week later' : '']
       : one ? [one.kind === 'person' ? 'What ' + (one.id === 'You' ? 'am I' : 'is ' + one.id) + ' working on?' : '', 'What is late here?']
