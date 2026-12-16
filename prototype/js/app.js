@@ -227,7 +227,7 @@ class Component extends DCLogic {
         d.over = hit.length > 1 ? hit.find(c => { const q = c.getBoundingClientRect(); return e.clientY >= q.top && e.clientY <= q.bottom; }) : hit[0];
         d.cols.forEach(c => { const t = c === d.over && c !== d.from; c.style.outline = t ? '2px dashed #4A4036' : ''; c.style.outlineOffset = t ? '8px' : ''; c.style.borderRadius = t ? '4px' : ''; }); },
       pointerup: () => { const d = end(); if (d && d.over && d.over !== d.from) this.moveTask(d.id, d.over.dataset.col); },
-      pointercancel: end, blur: end,
+      pointercancel: end, blur: (e) => { if (e.target === window) end(); },
       keydown: (e) => { if (e.key !== 'Escape') return; end(); unhover(); if (this.state.picking) this.setState({ picking: false }); },
       scroll: unhover,
       focusin: (e) => { const t = e.composedPath()[0]; if (this.state.picking && t && t.id === 'askcomposer') { unhover(); this.setState({ picking: false }); } },
