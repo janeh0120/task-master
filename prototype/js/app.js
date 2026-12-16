@@ -400,6 +400,29 @@ class Component extends DCLogic {
     const isWk = tlZoom === 'Week' || isTeam, isMo = tlZoom === 'Month';
     const KZ = isWk ? 1 : 0.6;
     const SZ = isTeam ? 12 : isWk ? 8 : isMo ? 3.4 : 1.5;
+    // a block shows only the lines it has room for, most useful first, so nothing is ever cut off mid-line
+    const fitBlock = ({ w, h, title, chip, parts, slot }) => {
+      const iw = w - 16, max = Math.floor(iw / 7.2), LN = 16, GAP = 3, ROW = 15;
+      let room = h - 12 - LN;
+      const rowsOf = (ps) => ps.reduce((rows, p) => {
+        const last = rows.length - 1;
+        if (last >= 0 && (rows[last] + ' · ' + p.t).length <= max) { rows[last] += ' · ' + p.t; return rows; }
+        return p.t.length <= max ? rows.concat([p.t]) : rows.concat(p.t.split(' ').reduce((ls, wd) => { const k = ls.length - 1; if (k >= 0 && (ls[k] + ' ' + wd).length <= max) ls[k] += ' ' + wd; else ls.push(wd); return ls; }, []));
+      }, []);
+      const cost = (n) => n * (ROW + GAP) + (n > 1 ? 4 : 0);
+      let ps = parts.slice();
+      const drop = () => { const worst = Math.max(...ps.map(p => p.p)); ps = ps.filter(p => p.p !== worst); };
+      let want = Math.min(3, Math.max(1, Math.ceil(title.length * 7.25 / (iw - (chip ? 50 : 0)))));
+      const first = parts.length ? cost(1) : 0;
+      while (want > 1 && (want - 1) * LN + first > room) want--;
+      room -= (want - 1) * LN;
+      while (ps.length && cost(rowsOf(ps).length) > room) drop();
+      const rows = rowsOf(ps); room -= cost(rows.length);
+      const slotIn = !slot ? '' : room >= 22 + GAP ? 'pill' : room >= LN + GAP ? 'line' : 'dot';
+      return { rows: rows.map(t => ({ t })), slotIn,
+        titleSt: want > 1 ? `display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: ${want}; line-height: 16px` : 'line-height: 16px; white-space: nowrap; text-overflow: ellipsis',
+        slotSt: slotIn === 'pill' ? 'background: #FFFDF8; border: 1.5px solid #4A4036; border-radius: 999px; padding: 0 8px 0 4px; line-height: 18px' : 'line-height: 16px' };
+    };
     const CW = isTeam ? 620 : 180, CG = 14, RUL = 64, TOP = isWk ? 96 : isMo ? 34 : 30;
     const trackName = s.tlTrack || 'Sponsorship';
     const byTeam = s.tlGroup === 'team';
@@ -499,17 +522,17 @@ class Component extends DCLogic {
         const planGap = fixDay - lb.end, gap = planGap - slip;
         const dimS = preview && !hit ? 'opacity: 0.35;' : '';
         let top = bot + 3;
-        const bufLbl = (hPx) => hPx >= 22 && tlZoom !== 'Quarter';
+        const bufLbl = (hPx) => hPx >= 30 && tlZoom !== 'Quarter';
         if (slip) { const hS = Math.min(slip * SZ, Math.max(ya - top, slip * SZ));
           stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(hS - 2)}px; background: ${mix(FILL[lb.x.team], 0.14)}; border: 1.5px dashed #4A4036; ${dimS}`,
             showLbl: bufLbl(hS - 2), lbl: 'likely ' + dd.projected + (gap >= 0 ? ' · ' + gap + (gap === 1 ? ' day' : ' days') + ' left' : ''), lblSt: 'background: #FFFDF8; color: #4A4036; box-shadow: inset 0 0 0 1px #4A4036' });
           top += hS; }
-        if (gap > 0 && ya - top > 2) { const bh = ya - top - 2; stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(bh)}px; background: repeating-linear-gradient(45deg, #E8FF63 0 5px, #FFFDF8 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036; ${dimS}`,
+        if (gap > 0 && ya - top >= 10) { const bh = ya - top - 2; stBufs.push({ st: `left: ${x0}px; top: ${f1(top)}px; width: ${CW}px; height: ${f1(bh)}px; background: repeating-linear-gradient(45deg, #E8FF63 0 5px, #FFFDF8 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036; ${dimS}`,
           showLbl: bufLbl(bh) && !slip, lbl: gap + (gap === 1 ? ' day' : ' days') + ' of buffer', lblSt: 'background: #4A4036; color: #F4F1EA' }); }
-        else if (gap < 0 && !slip && bot - ya > 2) { const bh = bot - ya; stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bh)}px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036`,
-          showLbl: bufLbl(bh), lbl: -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #4A4036; box-shadow: inset 0 0 0 1.5px #4A4036' }); }
-        else if (gap < 0 && slip) { const bh = -gap * SZ; stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bh)}px; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036`,
-          showLbl: bufLbl(bh), lbl: 'likely ' + -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #4A4036; box-shadow: inset 0 0 0 1.5px #4A4036' }); }
+        else if (gap < 0 && !slip && bot - ya > 2) { const bh = bot - ya; stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bh)}px; align-items: flex-end; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036`,
+          showLbl: bh >= 50, lbl: -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #4A4036; box-shadow: inset 0 0 0 1.5px #4A4036' }); }
+        else if (gap < 0 && slip) { const bh = -gap * SZ; stBufs.push({ st: `left: ${x0}px; top: ${f1(ya)}px; width: ${CW}px; height: ${f1(bh)}px; align-items: flex-end; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(45deg, rgba(255,122,77,0.9) 0 5px, rgba(255,217,203,0.9) 5px 10px); box-shadow: inset 0 0 0 1.5px #4A4036`,
+          showLbl: bh >= 50, lbl: 'likely ' + -gap + (gap === -1 ? ' day' : ' days') + ' late', lblSt: 'background: #FF7A4D; color: #4A4036; box-shadow: inset 0 0 0 1.5px #4A4036' }); }
       }
       // leads split a block into pieces from the team view
       if (isTeam) blocks.forEach(b => { if (b.it.wait || b.x.status === 'Done') return;
@@ -551,8 +574,12 @@ class Component extends DCLogic {
           const keeps = subs.some(q => q[0] === who && Math.abs(q[2] - a1) < 0.02);
           const tm = personTeam[who] || x.team;
           return { name: who, title, av: this.avatar(who), hasHand: !!nxt && !keeps, handTo: nxt ? nxt[0] : '',
-            st: `left: ${f1(10 + lanes.indexOf(who) * (laneW + 8))}px; width: ${f1(laneW)}px; top: ${f1(HH + a0 * area)}px; height: ${f1(Math.max((a1 - a0) * area - 6, 34))}px; background: ${done ? FILL[tm] : mix(FILL[tm], 0.6)}` };
+            st: `left: ${f1(10 + lanes.indexOf(who) * (laneW + 8))}px; width: ${f1(laneW)}px; top: ${f1(HH + a0 * area)}px; height: ${f1(Math.max((a1 - a0) * area - 6, 34))}px; ${(a1 - a0) * area - 6 < 54 ? 'flex-direction: row; align-items: center; gap: 8px; ' : ''}background: ${done ? FILL[tm] : mix(FILL[tm], 0.6)}` };
         });
+        const late = !done && !preview && dd && dd.late;
+        const fit = !isWk ? { rows: [], slotIn: ref ? 'dot' : '', titleSt: 'white-space: nowrap; text-overflow: ellipsis', slotSt: '' }
+          : fitBlock({ w: CW, h: subs.length ? HH : hb, title: isWait ? 'Wait until' : x.title, chip: !!movedOn, slot: !!ref,
+            parts: isWait ? [] : [{ t: x.owner, p: 1 }].concat(x.status === 'In progress' ? [{ t: x.pct + '%', p: 3 }] : [], done ? [{ t: 'Done', p: 0 }] : [{ t: 'due ' + wkLabel(b.end), p: 0 }], late ? [{ t: 'likely ' + dd.projected, p: 2 }] : []) });
         const lead = s.leads[x.team] || x.owner;
         stItems.push({ ...pin('task:' + x.id),
           pieces,
@@ -562,14 +589,13 @@ class Component extends DCLogic {
           stroke: isWait ? '#6B5E54' : (selOn ? '#4A4036' : 'rgba(74,64,54,0.25)'), sw: selOn ? '2' : (isWait ? '1.5' : '1'), dash: isWait ? '4 3' : 'none',
           growSt: growOn ? `top: ${f1(hb)}px; height: ${f1(hg - 1)}px; background: ${mix(FILL[x.team], 0.14)}; border-top: 1.5px dashed ${FILL[x.team]}` : 'display: none',
           hasGrowLbl: growOn && tlZoom !== 'Quarter' && hg >= 18, growLblSt: `top: ${f1(hb + hg / 2 - 9)}px`,
-          textSt: tlZoom === 'Quarter' ? 'display: none' : (isWk ? 'left: 10px; right: 10px; top: 10px' : 'left: 8px; right: 8px; top: 4px'),
+          textSt: tlZoom === 'Quarter' ? 'display: none' : (isWk ? 'left: 10px; right: 10px; top: 10px; right: ' + (movedOn ? 3 : 6) + 'px' : 'left: 8px; right: 8px; top: 4px'),
           fs: isWk ? '13px' : '12px', title: isWait ? (isWk ? 'Wait until' : 'Wait') : x.title,
           titleInk: isWait ? '#6B5E54' : '#4A4036',
-          hasDot: !isWk && !!ref, dotC: ref ? FILL[ref.team] : '#FFFDF8',
+          hasDot: fit.slotIn === 'dot', dotC: ref ? FILL[ref.team] : '#FFFDF8',
           hasChip: !!movedOn && tlZoom !== 'Quarter',
-          showMeta: isWk && !isWait,
-          meta: x.owner + ' · ' + (done ? 'Done' : (x.status === 'In progress' ? x.pct + '% · ' : '') + 'due ' + wkLabel(b.end) + (!preview && dd && dd.late ? ' · likely ' + dd.projected : '')),
-          hasSlot: isWk && !!ref, slotPre: isWait ? '' : 'needs', slotName: ref ? ref.title : '', slotC: ref ? FILL[ref.team] : '#FFFDF8',
+          rows: fit.rows, titleSt: fit.titleSt, slotSt: fit.slotSt,
+          hasSlot: fit.slotIn === 'pill' || fit.slotIn === 'line', slotPre: isWait ? '' : 'needs', slotName: ref ? ref.title : '', slotC: ref ? FILL[ref.team] : '#FFFDF8',
           open: dd ? dd.open : (() => {}),
           aria: isWait ? 'Waiting until ' + x.title + ' (' + x.team + ') is done. Open ' + x.title
             : x.title + ', ' + x.team + ', ' + x.owner + ', ' + (done ? 'done' : 'due ' + wkLabel(b.end)) + (needs ? ', needs ' + needs.title : '') + (movedOn ? ', moved 1 week' : '')
@@ -591,16 +617,16 @@ class Component extends DCLogic {
         });
         return Math.max(1, lanes.length);
       };
-      const plainItem = ({ id, x, left, top, w, hb, hg, title, meta, team, dimSt, moved, aria }) => {
-        const done = x.status === 'Done', selOn = s.sel === id, h = hb + hg, dd = DD[id];
+      const plainItem = ({ id, x, left, top, w, hb, hg, title, parts, team, dimSt, moved, aria }) => {
+        const done = x.status === 'Done', selOn = s.sel === id, h = hb + hg, dd = DD[id], fit = fitBlock({ w, h: hb, title, chip: !!moved, parts });
         return { pieces: [], ...pin('task:' + id),
           box: `left: ${f1(left)}px; top: ${f1(top)}px; width: ${f1(w)}px; height: ${f1(h)}px; ${dimSt}`,
           w: f1(w), svgH: f1(h + 2), d: bp(Math.round(w), h, 0, true),
           fill: done ? FILL[team] : TINT[team], stroke: selOn ? '#4A4036' : 'rgba(74,64,54,0.25)', sw: selOn ? '2' : '1', dash: 'none',
           growSt: hg ? `top: ${f1(hb)}px; height: ${f1(hg - 1)}px; background: ${mix(FILL[team], 0.14)}; border-top: 1.5px dashed ${FILL[team]}` : 'display: none',
           hasGrowLbl: !!hg, growLblSt: `top: ${f1(hb + hg / 2 - 9)}px`,
-          textSt: 'left: 10px; right: 8px; top: 9px', fs: '13px', title, titleInk: '#4A4036',
-          hasDot: false, dotC: '#FFFDF8', hasChip: !!moved, showMeta: h >= 44, meta,
+          textSt: 'left: 10px; right: 6px; top: 10px', fs: '13px', title, titleInk: '#4A4036',
+          hasDot: false, dotC: '#FFFDF8', hasChip: !!moved, rows: fit.rows, titleSt: fit.titleSt, slotSt: '',
           hasSlot: false, slotPre: '', slotName: '', slotC: '#FFFDF8', open: dd ? dd.open : (() => {}), aria };
       };
       const flatHead = (left, w, name, team, pre, zoom) => ({ ...pin((name === team ? 'group:' : 'person:') + name),
@@ -628,7 +654,7 @@ class Component extends DCLogic {
             const movedOn = (preview && P.moved) || (!preview && s.tlMoved[o.id]);
             stItems.push(plainItem({ id: o.id, x, left: x0 + o.k * (laneW + 6), top: yd(P.start), w: laneW, hb, hg,
               title: x.title, team: x.team, dimSt: dimOf(o.id), moved: movedOn,
-              meta: own ? (x.status === 'Done' ? 'Done' : 'due ' + wkLabel(P.end)) + ' · ' + P.track : helpers.join(', ') + ' helping ' + x.team,
+              parts: own ? [{ t: x.status === 'Done' ? 'Done' : 'due ' + wkLabel(P.end), p: 0 }, { t: P.track, p: 1 }] : [{ t: helpers.join(', ') + ' helping', p: 0 }, { t: x.team, p: 1 }],
               aria: x.title + ', ' + (own ? T : x.team + ', with help from ' + helpers.join(' and ') + ' (' + T + ')') + ', ' + P.track + ' track, ' + (x.status === 'Done' ? 'done' : 'due ' + wkLabel(P.end)) }));
           });
           x0 += colW + CG;
@@ -657,7 +683,7 @@ class Component extends DCLogic {
             const movedOn = (preview && P.moved) || (!preview && s.tlMoved[o.id]);
             stItems.push(plainItem({ id: o.id, x, left: left + o.k * (sw + 4), top: yd(o.s), w: sw, hb: Math.max((o.e - o.s) * SZ, 44), hg: 0,
               title: o.title, team: T, dimSt: dimOf(o.id), moved: movedOn,
-              meta: (o.whole ? P.track : x.title) + ' · ' + wkLabel(Math.round(o.e)),
+              parts: [{ t: o.whole ? P.track : x.title, p: 1 }, { t: wkLabel(Math.round(o.e)), p: 0 }],
               aria: who + ': ' + o.title + (o.whole ? '' : ', part of ' + x.title) + ', ' + P.track + ' track, until ' + wkLabel(Math.round(o.e)) }));
           });
         });
@@ -671,12 +697,21 @@ class Component extends DCLogic {
     }
     const stW = isTeam ? RUL + CW + 300 : byTeam ? teamW : RUL + PLAN.length * CW + (PLAN.length - 1) * CG;
     const sideX = RUL + CW + 24;
-    const placed = [{ day: appsDay, left: 64 }];
-    const stFixed = [[readyDay, 'Ready by · ' + wkLabel(readyDay)], [eventDay, 'Event · ' + wkLabel(eventDay)]].map(([day, lbl]) => {
-      let left = 64; while (placed.some(p => p.left === left && Math.abs(p.day - day) * SZ < 24)) left += 300;
-      placed.push({ day, left });
-      return { lbl, lineSt: `top: ${f1(yd(day) - 1)}px`, lblSt: `top: ${f1(yd(day) + 6)}px; left: ${isTeam ? sideX : left}px` };
-    });
+    // a fixed date is a cap block: the stacks that lead to it plug in from above, and its underside is flat
+    const capH = 26, capPad = byTeam ? 12 : 48;
+    const feedsApps = PLAN.filter(p => p.feeds === 'apps').map(p => p.name);
+    const leadsToApps = (key) => byTeam ? Object.keys(POS).some(id => feedsApps.includes(POS[id].track) && byId[id].team === key) : feedsApps.includes(key);
+    const cols = isTeam ? [{ x0: RUL, w: CW, key: byTeam ? teamSel : trackName }] : colRanges;
+    const capPath = (w, notches) => `M0 4 Q0 0 4 0 ` + notches.map(x => `L${f1(x + 14)} 0 L${f1(x + 20)} 7 L${f1(x + 36)} 7 L${f1(x + 42)} 0 `).join('') + `L${f1(w - 4)} 0 Q${f1(w)} 0 ${f1(w)} 4 L${f1(w)} ${capH - 4} Q${f1(w)} ${capH} ${f1(w - 4)} ${capH} L4 ${capH} Q0 ${capH} 0 ${capH - 4} Z`;
+    const cap = (name, day, cs, plug, y, pad) => {
+      const x0 = cs[0].x0, w = cs[cs.length - 1].x0 + cs[cs.length - 1].w - x0;
+      return { name, date: wkLabel(day), w: f1(w), h: capH, d: capPath(w, plug ? cs.map(c => c.x0 - x0) : []),
+        st: `left: ${f1(x0)}px; top: ${f1(y)}px; width: ${f1(w)}px; height: ${capH}px`, txtSt: `left: ${pad}px` };
+    };
+    const appCols = cols.filter(c => leadsToApps(c.key)), readyY = yd(readyDay), sameDay = appsDay === readyDay;
+    const stCaps = !cols.length ? [] : [cap('Ready by', readyDay, cols, !byTeam, readyY, capPad),
+      cap('Event', eventDay, cols, false, eventDay >= readyDay ? Math.max(yd(eventDay), readyY + capH + 4) : yd(eventDay), capPad)]
+      .concat(appCols.length ? [cap('Applications open', appsDay, appCols, !byTeam, yd(appsDay), sameDay && appCols[0] === cols[0] ? 230 : capPad)] : []);
     // add-a-piece form, beside the block in the team view
     const pfX = s.pf ? byId[s.pf.id] : null, pfP = s.pf ? POS[s.pf.id] : null;
     let pfVals = { pfShow: false, pfSt: '', pfHead: '', pfTitle: '', pfWho: '', pfFrom: '', pfTo: '', pfWhoOpts: [], pfFromOpts: [], pfToOpts: [], onPfTitle: () => {}, onPfWho: () => {}, onPfFrom: () => {}, onPfTo: () => {}, pfBusy: false, pfBusyTxt: '', pfSave: '', pfCancel: () => {}, pfAdd: () => {} };
@@ -745,7 +780,7 @@ class Component extends DCLogic {
         : 'Co-presidents set these blocks and their due dates. ' + (trackLeads.length ? trackLeads.join(' and ') : 'The co-presidents') + (trackLeads.length > 1 ? ' split' : ' splits') + ' each block across their team.',
       tlSideLeads: (trackLeads.length ? trackLeads.join(' and ') : 'The co-presidents') + (trackLeads.length > 1 ? ' split' : ' splits') + ' each block across their team.',
       stRuler, stHeads, stHats, stItems, stBufs, stAdds, stWpx: (stW + (byTeam && !isTeam && clashEnd ? 380 : 0)) + 'px', stHpx: f1(yd(92) + 56) + 'px', stLineW: (stW - RUL + 8) + 'px',
-      appsLineSt: `top: ${f1(yd(appsDay) - 1)}px`, appsLblSt: `top: ${f1(yd(appsDay) + 6)}px` + (isTeam ? `; left: ${sideX}px` : ''), appsLbl: 'Applications open · ' + wkLabel(appsDay) + (appsDay !== 78 ? ' · moved' : ''), stFixed,
+      stCaps,
       todayOn, todayLineSt: `top: ${f1(yd(todayDay))}px`, todayLblSt: `top: ${f1(yd(todayDay) - 9)}px`,
       clashShow: !!clashEnd, clashSt: `left: ${isTeam ? sideX : byTeam ? stW + 12 : RUL + 3 * (CW + CG)}px; top: ${f1(yd(clashEnd || 0) - 10)}px`,
       clashTxt: '← Build website now ends ' + wkLabel(clashEnd || 0) + ', ' + ((clashEnd || 0) - appsDay) + ' days after applications open',
@@ -779,15 +814,10 @@ class Component extends DCLogic {
     const likely = (x) => Math.max(dayOf(x.target) || 0, x.late ? dayOf(x.projected) : 0);
     const planned = D.filter(x => dayOf(x.target) != null && dayOf(x.target) < todayDay).length, nDone = nOf('Done');
     const split = STN.map(st => ({ label: st, n: String(nOf(st)), st: ST[st] }));
-    // a date that can't move is only worth a line when it's tight or will be missed
-    const tightLine = (before, onDay, day, xs) => {
-      const last = xs.filter(x => x.status !== 'Done').sort((a, b) => likely(b) - likely(a))[0]; if (!last) return null;
-      const room = day - likely(last); if (room > 2) return null;
-      return { open: last.open, text: last.title + (last.late ? ' will likely finish ' : ' is due ') + wkLabel(likely(last)) + ', ' + (room > 0 ? 'just ' + plural(room, 'day') + ' before ' + before : room === 0 ? 'the ' + onDay : plural(-room, 'day') + ' after ' + before) + '.' };
-    };
-    const tight = [tightLine('applications open', 'day applications open', appsDay, D.filter(x => ['mock', 'build', 'host', 'apps'].includes(x.id))), tightLine('the date everything has to be ready', 'day everything has to be ready', readyDay, D)].filter(Boolean);
+    // "On plan" would read wrong while a fixed date is tight, so the line stays empty then
+    const tight = [[appsDay, D.filter(x => ['mock', 'build', 'host', 'apps'].includes(x.id))], [readyDay, D]].some(([day, xs]) => xs.some(x => x.status !== 'Done' && day - likely(x) <= 2));
     const ov = { done: String(nDone), total: String(D.length), split: split.filter(k => k.n !== '0'), keys: split,
-      tight, pace: !todayOn ? (tight.length ? '' : 'Nothing is due yet.') : nDone < planned ? 'Behind plan: ' + planned + ' tasks were due by now.' : tight.length ? '' : 'On plan: ' + planned + ' were due by now.',
+      pace: !todayOn ? (tight ? '' : 'Nothing is due yet.') : nDone < planned ? 'Behind plan: ' + planned + ' tasks were due by now.' : tight ? '' : 'On plan: ' + planned + ' were due by now.',
       teams: TEAMS.map(name => {
         const ts = D.filter(x => x.team === name).sort((a, b) => STN.indexOf(a.status) - STN.indexOf(b.status) || (dayOf(a.target) || 0) - (dayOf(b.target) || 0)), lateTs = ts.filter(x => x.late), late = lateTs.length, one = late === 1 ? lateTs[0] : null, showTeam = () => this.setState({ tab: 'board', tlGroup: 'team', tlZoom: 'Team', tlTeam: name }), dn = ts.filter(x => x.status === 'Done').length;
         const nx = ts.filter(x => x.status !== 'Done').sort((a, b) => (dayOf(a.target) || 0) - (dayOf(b.target) || 0))[0];
@@ -1052,7 +1082,12 @@ set: () => this.moveTask(x.id, label) }));
     const carried = s.origin === 'ai' ? s.chatLog.filter(m => !m.offer).map(m => m.tools
       ? { mine: false, text: toolNames.length ? 'Tool access: ' + toolNames.join(', ') + ' connected.' : 'No tools connected.' }
       : { mine: !!m.mine, text: m.text }) : [];
-    const askThread = carried.concat(pIntro ? [{ mine: false, text: pIntro }] : []).concat(s.askLog).map(m => ({ mine: m.mine, theirs: !m.mine, text: m.text, hasText: !!m.text, refs: m.refs || [], hasRefs: !!(m.refs && m.refs.length), blocks: fmt(m.text) }));
+    // only a reply that arrives while the panel is open fades in; reopening the panel doesn't replay it
+    const panelOn = s.step === 'board' && s.askOpen && !s.sel;
+    if (!panelOn || !this._panelOn || this._seen > s.askLog.length) this._seen = s.askLog.length;
+    this._panelOn = panelOn;
+    const fresh = s.askLog.slice(this._seen);
+    const askThread = carried.concat(pIntro ? [{ mine: false, text: pIntro }] : []).concat(s.askLog).map(m => ({ mine: m.mine, theirs: !m.mine, text: m.text, hasText: !!m.text, refs: m.refs || [], hasRefs: !!(m.refs && m.refs.length), blocks: fmt(m.text).map((b, i) => Object.assign({}, b, { in: !m.mine && fresh.includes(m) ? motion('.15s', i) : '' })) }));
     const trackOf = (x) => TRACK_OF[x.id] || 'Other';
     const picked = picks.map(k => { const i = k.indexOf(':'), kind = k.slice(0, i), id = k.slice(i + 1);
       return { key: k, kind, id, label: this.pickName(k), list: D.filter(x => kind === 'task' ? x.id === id : kind === 'person' ? crewOf(x).includes(id) : kind === 'status' ? x.status === id : TEAMS.includes(id) ? x.team === id : trackOf(x) === id) }; });
