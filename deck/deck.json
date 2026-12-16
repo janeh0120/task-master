@@ -3,15 +3,9 @@
   "order": [
     "cover",
     "persona",
-    "journey",
-    "pain2",
-    "pain3",
-    "profiles",
-    "pain1",
-    "problem",
-    "a-audit",
     "hmw",
     "solution",
+    "answers",
     "timeline",
     "f-zoom",
     "f-stacks",
@@ -19,23 +13,21 @@
     "overview",
     "end",
     "f88ac391",
-    "a-flows",
+    "a-audit",
+    "profiles",
     "a-dep",
-    "a-load",
-    "a-status",
     "a-attn",
     "a-visual",
     "a-blocks",
-    "a-limits",
     "a-next"
   ],
   "sections": {
     "s1": {
-      "description": "My journey as co-president of Hackville, the second profile from IBM, the problem they share, and how other tools handle it.",
+      "description": "Hackville, the three problems I faced there, and the question they led to.",
       "start": "cover"
     },
     "s3": {
-      "description": "TaskMaster: the main idea, the three required flows with the reason for each choice, and the bonus overview.",
+      "description": "TaskMaster: the three problems matched to three solutions, each shown in one required flow, and the bonus overview.",
       "start": "solution"
     },
     "s4": {

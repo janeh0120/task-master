@@ -31,45 +31,132 @@ a{color:inherit}
 
 <section id="persona">
 <div class="row" style="gap:72px;align-items:center;flex:1">
-<div class="col" style="gap:20px;flex:none;width:640px"><img src="images/photo-team.jpg" alt="The Hackville team at the hackathon" style="width:661px;height:430px;box-sizing:border-box"></div>
 <div class="col" style="gap:24px;flex:1">
-<p class="eyebrow" style="margin-bottom:0">Where this comes from</p>
-<h2>I’m the co-president of Hackville, my school’s hackathon club</h2>
-<div class="facts">
-<div class="fact"><p class="lab">My role</p><p class="ui">I set the deadlines and answer for the whole plan.</p></div>
-<div class="fact"><p class="lab">My team</p><p class="ui">Student volunteers in separate teams, fitting this around classes.</p></div>
-<div class="fact"><p class="lab">My goal</p><p class="ui">Every team ready for the same event date, without me chasing updates.</p></div>
+<p class="eyebrow" style="margin-bottom:0;transform:translate(0, -127px)">Where this comes from</p>
+<h2 style="width:1114px;transform:translate(0, -127px);box-sizing:border-box">I’m the co-president of my school’s hackathon club</h2>
+<p class="lab" style="margin-top:24px;transform:translate(0, -127px)">my pain points</p>
+<div class="facts" style="margin-top:0">
+<div class="fact" style="transform:translate(0, -127px);align-items:baseline;width:930px;box-sizing:border-box"><p class="cnum" style="flex:none;width:32px">1</p><h3 style="flex:1">Teams couldn’t see how their work connected</h3></div>
+<div class="fact" style="transform:translate(0, -127px);align-items:baseline;width:930px;box-sizing:border-box"><p class="cnum" style="flex:none;width:32px">2</p><h3 style="flex:1">Progress updates took time and weren’t accurate</h3></div>
+<div class="fact" style="transform:translate(0, -127px);align-items:baseline;width:930px;box-sizing:border-box"><p class="cnum" style="flex:none;width:32px">3</p><h3 style="flex:1">We noticed delays too late to adjust the plan</h3></div>
 </div>
 </div>
 </div>
 <div class="pg"></div>
+<img alt="The Hackville team at the hackathon" src="images/photo-team.jpg" id="bf7fdbc2" style="position:absolute;transform:translateY(-50%);width:661px;height:430px;box-sizing:border-box;top:calc(50% + 31px);right:128px">
+<aside>I’m the co-president of Hackville, my school’s hackathon club. Several teams work toward one event, and I ran into three problems.
+
+Teams couldn’t see how their work connected, so it wasn’t clear when another team needed to be involved. Progress updates took time, and the plan was often out of date. And we noticed delays when it was already too late to adjust the plan.</aside>
 </section>
 
-<section id="journey">
-<p class="eyebrow">My journey as co-president</p>
-<h2>I could set the plan, but I couldn’t see where it stood</h2>
-<div class="jr">
-<div class="jc"><div class="row" style="justify-content:space-between;height:44px"><p class="cnum">1</p></div><h3>Set the dates</h3><p class="ct" style="font-size:28px">We agree on the deadlines for the whole event.</p><div class="col" style="gap:6px;margin-top:auto;border-top:1px solid #D9D3C7;padding-top:20px"><p class="lab">I needed</p><p class="uib" style="font-size:28px">One plan everyone works from.</p></div></div>
-<div class="jc"><div class="row" style="justify-content:space-between;height:44px"><p class="cnum">2</p></div><h3>Hand it to the teams</h3><p class="ct" style="font-size:28px">Each team gets its own Sheet to plan in.</p><div class="col" style="gap:6px;margin-top:auto;border-top:1px solid #D9D3C7;padding-top:20px"><p class="lab">I needed</p><p class="uib" style="font-size:28px">Their detail, inside my plan.</p></div></div>
-<div class="jc"><div class="row" style="justify-content:space-between;height:44px"><p class="cnum">3</p><p class="hlp">Breaks here</p></div><h3>Check where we are</h3><p class="ct" style="font-size:28px">Some Sheets are out of date, so the plan I’m reading is too.</p><div class="col" style="gap:6px;margin-top:auto;border-top:1px solid #D9D3C7;padding-top:20px"><p class="lab">I needed</p><p class="uib" style="font-size:28px">Progress I can trust.</p></div></div>
-<div class="jc"><div class="row" style="justify-content:space-between;height:44px"><p class="cnum">4</p><p class="hlp">Breaks here</p></div><h3>Spot a slip</h3><p class="ct" style="font-size:28px">I see someone is behind, but not what it affects. So I wait.</p><div class="col" style="gap:6px;margin-top:auto;border-top:1px solid #D9D3C7;padding-top:20px"><p class="lab">I needed</p><p class="uib" style="font-size:28px">A clear moment to step in.</p></div></div>
+<section id="hmw" class="stmt">
+<p class="eyebrow">The question</p>
+<h2>How might we show how teams’ work connects, keep progress accurate without extra updates, and catch delays early?</h2>
+<div class="pg"></div>
+<aside>This is the question I designed around, and it covers all three problems. How might we show how teams’ work connects, keep progress accurate without extra updates, and catch delays early?</aside>
+</section>
+
+<section id="solution" class="cover" style="justify-content:center">
+<h1 style="font-size:96px">My Solution</h1>
+<aside>TaskMaster is that plan. A delay stays attached to the work it is waiting on, and the dates that cannot move tell the lead how much room is left to decide.</aside>
+</section>
+
+<section id="answers">
+<p class="eyebrow">The solution</p>
+<h2 class="fh">How TaskMaster solves each problem</h2>
+<table class="ptbl" style="margin-top:56px">
+<tr><th style="width:560px">Problem</th><th style="width:664px">Solution</th><th>Where you see it</th></tr>
+<tr><td style="padding:30px 48px 36px 0">Teams can’t see how their work connects</td><td style="padding:30px 48px 36px 0"><b>Timeline shows how every team’s work connects to each other</b></td><td style="padding:30px 0"><span style="font-family:'IBM Plex Mono','Courier New',monospace;font-size:24px;color:#6B675E">Flow 1</span><br>Create and manage a project</td></tr>
+<tr><td style="padding:30px 48px 36px 0">Progress updates take time to gather and aren’t always accurate</td><td style="padding:30px 48px 36px 0"><b>Progress comes straight from the work in Figma, GitHub and Sheets etc. so that updates are collected passively.</b></td><td style="padding:30px 0"><span style="font-family:'IBM Plex Mono','Courier New',monospace;font-size:24px;color:#6B675E">Flow 2</span><br>View and update task status</td></tr>
+<tr><td style="padding:30px 48px 36px 0">Delays are noticed too late to adjust deadlines and expectations</td><td style="padding:30px 48px 36px 0"><b>Early warnings come with suggestions gathered from understanding of dependancies and tracking project updates passively.</b></td><td style="padding:30px 0"><span style="font-family:'IBM Plex Mono','Courier New',monospace;font-size:24px;color:#6B675E">Flow 3</span><br>Track progress and workload</td></tr>
+</table>
+<div class="pg"></div>
+<aside>TaskMaster answers each of the three problems, and each answer is one of the flows in the brief.
+
+First, one plan shows how every team’s work connects. Second, progress is gathered from the work itself, so people don’t have to stop and write updates. Third, TaskMaster points out what needs attention early and suggests what to change.</aside>
+</section>
+
+<section id="timeline">
+<p class="eyebrow">The main idea</p>
+<h2 class="fh" style="width:680px;box-sizing:border-box">Different teams' work connects through different tracks.</h2>
+<div class="ann" style="margin-top:28px"><div class="annv" style="width:796px;height:650px"><img class="shot" src="images/screen-timeline.png" alt="TaskMaster timeline, with each track as a stack of blocks ending at fixed dates" style="width:891px;height:728px;flex:0 0 auto;box-sizing:border-box;transform:translate(725px, -210px)"><p class="pin" style="left:172px;top:180px;transform:translate(589px, -363px)">1</p><p class="pin" style="left:470px;top:232px;transform:translate(738px, -212px)">2</p><p class="pin" style="left:600px;top:490px;transform:translate(741px, -156px)">3</p><p class="pin" style="left:545px;top:568px;transform:translate(372px, -101px)">4</p></div><div class="notes" style="gap:30px"><div class="dec" style="flex:none"><p class="dn" style="transform:translate(-852px, 155px)">1</p><div class="dtxt"><p class="dh" style="width:351px;box-sizing:border-box;transform:translate(-851px, 161px)">Each column is one track of work</p></div></div><div class="dec" style="flex:none"><p class="dn" style="transform:translate(-852px, 155px)">2</p><div class="dtxt"><p class="dh" style="width:361px;box-sizing:border-box;transform:translate(-852px, 164px)">Track labels indicate dependancies</p></div></div><div class="dec" style="flex:none"><p class="dn" style="transform:translate(-852px, 155px)">3</p><div class="dtxt"><p class="dh" style="width:380px;box-sizing:border-box;transform:translate(-852px, 162px)">Buffer days show allowance in the project timeline</p></div></div><div class="dec" style="flex:none"><p class="dn" style="transform:translate(-852px, 155px)">4</p><div class="dtxt"><p class="dh" style="transform:translate(-852px, 163px)">Dark lines are fixed dates</p></div></div></div></div>
+<div class="pg"></div>
+</section>
+
+<section id="f-zoom">
+<p class="eyebrow">flow 1</p>
+<h2 class="fh" style="width:637px;box-sizing:border-box">Create and manage a project</h2>
+<div class="col" style="position:absolute;left:128px;top:560px;width:680px;gap:20px">
+<p class="tag">Problem</p>
+<p class="cap" style="min-height:70px">Teams can’t see how their work connects.</p>
+<p class="tag tagf" style="margin-top:28px">Solution</p>
+<p class="cap">Timeline shows how every team’s work connects to each other.</p>
 </div>
 <div class="pg"></div>
+<aside>The first flow in the brief is creating and managing a project. It answers the first problem, that teams couldn’t see how their work connected.
+
+I describe the project, the teams and the dates in a chat. It asks which teams depend on each other, then drafts a plan with those links in it. The dates, the goal and who leads each team can be changed at any time. Then each lead splits their own tasks in that same plan. When a task needs another team, they bring that person in. Here Tom from Sponsorship collects the logo files and Maya from Design checks them.</aside>
 </section>
 
-<section id="pain2" class="stmt">
-<p class="eyebrow">As a co-president</p>
-<h2>At the hackathon, the plan lived in a Sheet nobody kept up</h2>
-<p class="say">We set the deadlines, then gave every team its own Sheet to plan in. Filling that in was a separate job from doing the work, so some teams let it go, and the plan we were reading was already out of date.</p>
-<p class="want">I want every team planning in the same place, so the plan I read is the real one.</p>
+<section id="f-stacks">
+<p class="eyebrow">flow 2</p>
+<h2 class="fh" style="width:637px;box-sizing:border-box">View and update task status</h2>
+<div class="col" style="position:absolute;left:128px;top:560px;width:680px;gap:20px">
+<p class="tag">Problem</p>
+<p class="cap" style="min-height:70px">Progress updates take time to gather and aren’t always accurate.</p>
+<p class="tag tagf" style="margin-top:28px">Solution</p>
+<p class="cap">Progress comes straight from the work in Figma, GitHub and Sheets etc. so that updates are collected passively.</p>
+</div>
+<div class="pg"></div>
+<aside>The second flow is viewing and updating task status. It answers the second problem, that progress updates took time and weren’t accurate.
+
+The board shows what is to do, in progress and done. A card fills as the work gets done, counted from Figma, GitHub or a Sheet, or set by hand. When a task is late, the reason stays with it. Build website moves from Jan 2 to Jan 4 because Maya’s mockups are at 6 of 10 screens.</aside>
+</section>
+
+<section id="f-ripple">
+<p class="eyebrow">flow 3</p>
+<h2 class="fh" style="width:637px;box-sizing:border-box">Track progress and workload</h2>
+<div class="col" style="position:absolute;left:128px;top:560px;width:680px;gap:20px">
+<p class="tag">Problem</p>
+<p class="cap" style="min-height:70px">Delays are noticed too late to adjust deadlines and expectations.</p>
+<p class="tag tagf" style="margin-top:28px">Solution</p>
+<p class="cap">Early warnings come with suggestions gathered from understanding of dependencies and tracking project updates passively.</p>
+</div>
+<div class="pg"></div>
+<aside>The third flow is tracking progress and workload. It answers the third problem, that we noticed delays too late to adjust the plan.
+
+Design asks for one more week on the mockups. TaskMaster shows that Build website would then end on Jan 9, four days after applications open on Jan 5. The lead can move the date, keep it and give Tech eight days, or cut scope. Before handing work to someone else, they also see who is busy: for Catering quotes, Maya would overlap for five days.</aside>
+</section>
+
+<section id="overview">
+<p class="eyebrow">Bonus: analytics</p>
+<h2 class="fh">One page for how the project is going</h2>
+<div class="ann"><div class="annv" style="width:1020px;height:629px"><img class="shot" src="images/screen-overview.png" alt="Overview with progress, things that need attention, and progress by team" style="width:1020px;height:629px"><p class="pin" style="left:440px;top:206px;transform:translate(-15px, -178px)">1</p><p class="pin" style="left:948px;top:12px">2</p><p class="pin" style="left:510px;top:358px;transform:translate(-16px, -34px)">3</p><p class="pin" style="left:112px;top:471px;transform:translate(606px, -146px)">4</p></div><div class="notes"><div class="dec" style="flex:none"><p class="dn">1</p><div class="dtxt"><p class="dh">Total task count across teams</p></div></div><div class="dec" style="flex:none"><p class="dn">2</p><div class="dtxt"><p class="dh">Decisions that require your attention shown first</p></div></div><div class="dec" style="flex:none"><p class="dn">3</p><div class="dtxt"><p class="dh">Progress breakdown per team</p></div></div><div class="dec" style="flex:none"><p class="dn">4</p><div class="dtxt"><p class="dh">Progress against timeline</p></div></div></div></div>
 <div class="pg"></div>
 </section>
 
-<section id="pain3" class="stmt">
-<p class="eyebrow">As a co-president</p>
-<h2>I could see someone was behind, and I still waited</h2>
-<p class="say">Even when I knew a person had fallen behind, I held off. I did not yet know whether their slip would move the date the rest of us were counting on, so I had no clear moment to step in.</p>
-<p class="want">I want to know what a slip will affect, so I can step in while it still helps.</p>
+<section id="end" class="lime" style="justify-content:center">
+<h2>View the prototype:</h2>
+<p class="lede" style="color:#1C1C1C;margin-top:32px" data-fit="shrink"><a href="https://task-master-nine-theta.vercel.app"><u>https://task-master-nine-theta.vercel.app</u></a></p>
+</section>
+
+<section id="f88ac391" class="cover" style="justify-content:center">
+<h1 style="font-size:96px">My Process</h1>
+<aside>TaskMaster is that plan. A delay stays attached to the work it is waiting on, and the dates that cannot move tell the lead how much room is left to decide.</aside>
+</section>
+
+<section id="a-audit">
+<p class="eyebrow">Research</p>
+<h2 class="fh" style="margin-bottom:-8px">Competitor analysis</h2>
+<table class="ctbl">
+<tr style="font-size:inherit"><th style="font-size:inherit;width:21.43%">Tool</th><th style="font-size:inherit;width:35.71%">What works</th><th style="font-size:inherit;width:42.86%">What feels broken</th></tr>
+<tr style="font-size:inherit"><td style="font-size:inherit">Jira</td><td style="font-size:inherit">Detailed tickets, with estimates and time tracking.</td><td style="font-size:inherit">Teams spend time updating ticket statuses and filling in fields for reports.</td></tr>
+<tr style="font-size:inherit"><td style="font-size:inherit">monday.com</td><td style="font-size:inherit">Shows each person’s work against their capacity.</td><td style="font-size:inherit">One team kept forgetting to use it, until nobody did.</td></tr>
+<tr style="font-size:inherit"><td style="font-size:inherit">Asana</td><td style="font-size:inherit">Shows how many tasks each person has.</td><td style="font-size:inherit">A reviewer wants an alert when someone is close to overloaded.</td></tr>
+<tr style="font-size:inherit"><td style="font-size:inherit">Notion</td><td style="font-size:inherit">Flexible enough to hold notes and plans in one place.</td><td style="font-size:inherit">There is no workload view, so you can’t see who has room.</td></tr>
+<tr style="font-size:inherit"><td style="font-size:inherit">Linear</td><td style="font-size:inherit">Marks projects as on track, at risk or off track.</td><td style="font-size:inherit">It predicts an end date, but only once a project has enough history.</td></tr>
+</table>
+<div class="learn" style="padding:14px 24px;margin-top:16px"><p class="lt" style="font-size:26px">Plans go out of date when updating them is extra work, so TaskMaster picks up progress from the work itself.</p></div>
 <div class="pg"></div>
 </section>
 
@@ -88,168 +175,19 @@ a{color:inherit}
 <div class="pg"></div>
 </section>
 
-<section id="pain1" class="stmt">
-<p class="eyebrow">As a team member at IBM</p>
-<h2>At IBM, the delay had no reason on it</h2>
-<p class="say">When another team slipped, our work stopped with it. We could see that we were stuck, but not which piece of their work we were waiting on, so the conversation turned into whose fault it was.</p>
-<p class="want">I want to see which piece of work I’m waiting on, so a delay is not a question of blame.</p>
-<div class="pg"></div>
-</section>
-
-<section id="problem" class="stmt">
-<p class="eyebrow">The problem</p>
-<h2>Teams depend on each other’s work, but the plan doesn’t show how one delay affects the rest until it’s too late to change course.</h2>
-<div class="pg"></div>
-<aside>Put those together and the pattern is the same. Teams depend on each other’s work, but the plan doesn’t show how one delay affects the rest until it’s too late to change course.</aside>
-</section>
-
-<section id="a-audit">
-<p class="eyebrow">Research</p>
-<h2 class="fh" style="margin-bottom:-8px">Competitor analysis</h2>
-<table class="ctbl">
-<tr><th style="width:270px">Tool</th><th style="width:450px">What works</th><th style="width:540px">What feels broken</th><th>Source</th></tr>
-<tr><td><div class="row" style="gap:16px;align-items:center"><svg aria-label="Jira logo" viewBox="0 0 24 24" style="width:44px;height:44px;flex:none"><path fill="#0052CC" d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><p style="font-size:26px;font-weight:600">Jira</p></div></td><td>Detailed tickets, with estimates and time tracking.</td><td>Teams spend time updating ticket statuses and filling in fields for reports.</td><td><b>Forum</b> · <a href="https://community.latenode.com/t/what-are-the-main-issues-people-face-with-jira-software/36643" style="color:#1C1C1C">Latenode Community</a></td></tr>
-<tr><td><div class="row" style="gap:16px;align-items:center"><img src="images/logo-monday.png" alt="monday.com logo" style="width:44px;height:44px;flex:none"><p style="font-size:26px;font-weight:600">monday.com</p></div></td><td>Shows each person’s work against their capacity.</td><td>One team kept forgetting to use it, until nobody did.</td><td><b>Reviews</b> · <a href="https://www.capterra.com/p/147657/monday-com/reviews/" style="color:#1C1C1C">Capterra</a></td></tr>
-<tr><td><div class="row" style="gap:16px;align-items:center"><svg aria-label="Asana logo" viewBox="0 0 24 24" style="width:44px;height:44px;flex:none"><path fill="#F06A6A" d="M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z"/></svg><p style="font-size:26px;font-weight:600">Asana</p></div></td><td>Shows how many tasks each person has.</td><td>A reviewer wants an alert when someone is close to overloaded.</td><td><b>Reviews</b> · <a href="https://g2.com/products/asana/reviews" style="color:#1C1C1C">G2</a></td></tr>
-<tr><td><div class="row" style="gap:16px;align-items:center"><svg aria-label="Notion logo" viewBox="0 0 24 24" style="width:44px;height:44px;flex:none"><path fill="#1C1C1C" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><p style="font-size:26px;font-weight:600">Notion</p></div></td><td>Flexible enough to hold notes and plans in one place.</td><td>There is no workload view, so you can’t see who has room.</td><td><b>Competitor blog</b> · <a href="https://clickup.com/blog/notion-scaling-limitations/" style="color:#1C1C1C">ClickUp</a></td></tr>
-<tr><td><div class="row" style="gap:16px;align-items:center"><svg aria-label="Linear logo" viewBox="0 0 24 24" style="width:44px;height:44px;flex:none"><path fill="#5E6AD2" d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg><p style="font-size:26px;font-weight:600">Linear</p></div></td><td>Marks projects as on track, at risk or off track.</td><td>It predicts an end date, but only once a project has enough history.</td><td><b>Product docs</b> · <a href="https://linear.app/docs/project-graph" style="color:#1C1C1C">Linear</a></td></tr>
-</table>
-<div class="learn" style="padding:14px 24px;margin-top:16px"><p class="lt" style="font-size:26px">Plans go out of date when updating them is extra work, so TaskMaster picks up progress from the work itself.</p></div>
-<div class="pg"></div>
-</section>
-
-<section id="hmw" class="stmt">
-<p class="eyebrow">The question</p>
-<h2>How can a lead see the way work connects across teams, early enough to do something about a delay?</h2>
-<div class="pg"></div>
-<aside>This is the question I designed around. How can a lead see the way work connects across teams, early enough to do something about a delay?</aside>
-</section>
-
-<section id="solution" class="cover" style="justify-content:center">
-<h1 style="font-size:96px">My Solution</h1>
-<aside>TaskMaster is that plan. A delay stays attached to the work it is waiting on, and the dates that cannot move tell the lead how much room is left to decide.</aside>
-</section>
-
-<section id="timeline">
-<p class="eyebrow">The main idea</p>
-<h2 class="fh">Different teams' work connects through different tracks.</h2>
-<div class="ann" style="margin-top:28px"><div class="annv" style="width:796px;height:650px"><img class="shot" src="images/screen-timeline.png" alt="TaskMaster timeline, with each track as a stack of blocks ending at fixed dates" style="width:796px;height:650px"><p class="pin" style="left:172px;top:180px">1</p><p class="pin" style="left:470px;top:232px">2</p><p class="pin" style="left:600px;top:490px">3</p><p class="pin" style="left:545px;top:568px">4</p></div><div class="notes" style="gap:30px"><div class="dec" style="flex:none"><p class="dn">1</p><div class="dtxt"><p class="dh">Each column is one track of work</p><p class="dt">A block starts when the one above it ends, so the order is clear without arrows.</p></div></div><div class="dec" style="flex:none"><p class="dn">2</p><div class="dtxt"><p class="dh">A label names what it waits on</p><p class="dt">“Starts after Brand guidelines” tells Website which team’s work it needs.</p></div></div><div class="dec" style="flex:none"><p class="dn">3</p><div class="dtxt"><p class="dh">Stripes are spare days</p><p class="dt">They show how much a task can slip before it reaches a date that can’t move.</p></div></div><div class="dec" style="flex:none"><p class="dn">4</p><div class="dtxt"><p class="dh">Dark lines are fixed dates</p><p class="dt">They cross every track, because every team has to meet them.</p></div></div></div></div>
-<div class="pg"></div>
-</section>
-
-<section id="f-zoom">
-<p class="eyebrow">flow 1</p>
-<h2 class="fh">Create and manage a project</h2>
-<div class="pd">
-<div class="pdc"><p class="tag">Problem</p><p class="cap">Starting and editing a plan can often be tedious to set the timeline and open tasks for each team.</p></div>
-<div class="pdc"><p class="tag tagf">Design</p><p class="cap">Users can start their project with AI to collect information, then refine through annotation or mannually.</p></div>
-</div>
-<div class="stps" style="margin-top:28px">
-<div class="stp" style="width:533px"><p class="sh"><span>1</span>Create it by describing it</p><img class="shot" src="images/screen-setup-chat.png" alt="Setting up a hackathon in the TaskMaster chat" style="width:533px;height:380px"><p class="why">A first-time lead may not know what a plan needs, so the chat asks.</p></div>
-<div class="stp" style="width:533px"><p class="sh"><span>2</span>Manage dates and team leads</p><img class="shot" src="images/screen-project-details.png" alt="Project details with event dates, goal and team leads" style="width:533px;height:380px"><p class="why">These rarely change, so I kept them off the main screen.</p></div>
-<div class="stp" style="width:533px"><p class="sh"><span>3</span>Leads split tasks for their team</p><div class="mock" style="width:533px;height:380px;box-sizing:border-box;justify-content:center;gap:16px;padding:20px"><div style="background:#FFCFBC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px"><p class="uib">Sponsor outreach</p><div style="display:flex;gap:10px"><div style="flex:1;background:#FF7A4D;border-radius:8px;padding:10px 14px"><p class="uib" style="font-size:24px">Lena</p><p class="ui" style="font-size:24px">Tech companies</p></div><div style="flex:1;background:#FF7A4D;border-radius:8px;padding:10px 14px"><p class="uib" style="font-size:24px">Tom</p><p class="ui" style="font-size:24px">Local businesses</p></div></div></div><div style="background:#FFCFBC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px"><p class="uib">Collect sponsor logos</p><div style="display:flex;gap:10px"><div style="flex:1;background:#FF7A4D;border-radius:8px;padding:10px 14px"><p class="uib" style="font-size:24px">Tom</p><p class="ui" style="font-size:24px">Collect files</p></div><div style="flex:1;background:#C792F5;border-radius:8px;padding:10px 14px"><p class="uib" style="font-size:24px">Maya</p><p class="ui" style="font-size:24px">Check formats</p></div></div></div></div><p class="why">Each team’s detail stays in the plan, so there is no extra Sheet to update.</p></div>
-</div>
-<div class="pg"></div>
-<aside>The first flow in the brief is creating and managing a project. It answers the Sheets problem from Hackville, where each team planned somewhere else and the plan I read went out of date.
-
-I describe the project, the teams and the dates in a chat, and TaskMaster drafts the plan. The dates, the goal and who leads each team can be changed at any time. Then each lead splits their own tasks in that same plan. Here Lena splits Sponsor outreach with Tom, and Tom hands the logo files to Maya to check.</aside>
-</section>
-
-<section id="f-stacks">
-<p class="eyebrow">flow 2</p>
-<h2 class="fh">View and update task status</h2>
-<div class="pd">
-<div class="pdc"><p class="tag">Problem</p><p class="cap">Status updates are usually verbal or manual, leading lack of adoption from team members.</p></div>
-<div class="pdc"><p class="tag tagf">Design</p><p class="cap">Information about the task competition is collected passively through integrations.</p></div>
-</div>
-<div class="stps" style="margin-top:28px">
-<div class="stp" style="width:1040px"><p class="sh"><span>1</span>See what is to do, in progress and done</p><img class="shot" src="images/screen-board-close.png" alt="TaskMaster board with To do, In progress and Done columns" style="width:1040px;height:380px"><p class="why">Each card fills up as the work gets done. You can also drag a card to change its status by hand.</p></div>
-<div class="stp" style="width:592px"><p class="sh"><span>2</span>Open a late task to see the reason</p><img class="shot" src="images/screen-late-reason.png" alt="Build website is likely 2 days late because 6 of 10 mockup screens are ready" style="width:592px;height:380px"><p class="why">I show the source so people can check the reason before they act on it.</p></div>
-</div>
-<div class="pg"></div>
-<aside>The second flow is viewing and updating task status. It answers the IBM problem, where we could see we were stuck but not what we were waiting on.
-
-The board shows what is to do, in progress and done. A card fills as the work gets done, counted from Figma, GitHub or a Sheet, or set by hand. When a task is late, the reason stays with it. Build website moves from Jan 2 to Jan 4 because Maya’s mockups are at 6 of 10 screens.</aside>
-</section>
-
-<section id="f-ripple">
-<p class="eyebrow">flow 3</p>
-<h2 class="fh">Track progress and workload</h2>
-<div class="pd">
-<div class="pdc"><p class="tag">Problem</p><p class="cap">As timeline and availability changes, it's hard to know how to adjust the project plan.</p></div>
-<div class="pdc"><p class="tag tagf">Design</p><p class="cap">AI suggestions based on project progress and suggestions on task allocation based on availability.</p></div>
-</div>
-<div class="stps" style="margin-top:28px">
-<div class="stp" style="width:500px"><p class="sh"><span>1</span>Decide while there is time</p><img class="shot" src="images/screen-needs-attention.png" alt="Needs your attention, with three plans for Maya’s request" style="width:500px;height:380px"><p class="why">A lead under pressure can compare three options instead of guessing.</p></div>
-<div class="stp" style="width:640px"><p class="sh"><span>2</span>See everyone’s work in one place</p><img class="shot" src="images/screen-people.png" alt="People view with each person’s tasks, due dates and timing" style="width:640px;height:380px"><p class="why">I list tasks instead of scores, so nobody gets ranked.</p></div>
-<div class="stp" style="width:460px"><p class="sh"><span>3</span>Check who is free</p><img class="shot" src="images/screen-owner-picker.png" alt="Owner picker with free people first, and Maya overlapping by 5 days" style="width:460px;height:380px;object-fit:contain"><p class="why">The warning appears while you choose, before you assign anyone.</p></div>
-</div>
-<div class="pg"></div>
-<aside>The third flow is tracking progress and workload. It answers the moment at Hackville where I could see someone was behind and still waited.
-
-Design asks for one more week on the mockups. TaskMaster shows that Build website would then end on Jan 9, four days after applications open on Jan 5. The lead can move the date, keep it and give Tech eight days, or cut scope. Before handing work to someone else, they also see who is busy: for Catering quotes, Maya would overlap for five days.</aside>
-</section>
-
-<section id="overview">
-<p class="eyebrow">Bonus: analytics</p>
-<h2 class="fh">One page for how the project is going</h2>
-<div class="ann"><div class="annv" style="width:1020px;height:629px"><img class="shot" src="images/screen-overview.png" alt="Overview with progress, things that need attention, and progress by team" style="width:1020px;height:629px"><p class="pin" style="left:440px;top:206px">1</p><p class="pin" style="left:948px;top:12px">2</p><p class="pin" style="left:510px;top:358px">3</p><p class="pin" style="left:112px;top:471px">4</p></div><div class="notes"><div class="dec" style="flex:none"><p class="dn">1</p><div class="dtxt"><p class="dh">One date at risk, in plain words</p><p class="dt">It only appears when there are 2 days or less to spare.</p></div></div><div class="dec" style="flex:none"><p class="dn">2</p><div class="dtxt"><p class="dh">Decisions sit next to progress</p><p class="dt">You see the problem and can act on it without changing page.</p></div></div><div class="dec" style="flex:none"><p class="dn">3</p><div class="dtxt"><p class="dh">Each block is one task</p><p class="dt">Open any of them from here. It fills just like its card.</p></div></div><div class="dec" style="flex:none"><p class="dn">4</p><div class="dtxt"><p class="dh">Progress by team</p><p class="dt">It shows where help is needed without comparing individuals.</p></div></div></div></div>
-<div class="pg"></div>
-</section>
-
-<section id="end" class="lime" style="justify-content:center">
-<h2>View the prototype:</h2>
-<p class="lede" style="color:#1C1C1C;margin-top:32px" data-fit="shrink"><a href="https://task-master-nine-theta.vercel.app"><u>https://task-master-nine-theta.vercel.app</u></a></p>
-</section>
-
-<section id="f88ac391" class="cover" style="justify-content:center">
-<h1 style="font-size:96px">My Process</h1>
-<aside>TaskMaster is that plan. A delay stays attached to the work it is waiting on, and the dates that cannot move tell the lead how much room is left to decide.</aside>
-</section>
-
-<section id="a-flows">
-<p class="eyebrow">User flow</p><div class="col" style="gap:12px;margin-top:16px"><div class="lane"><div class="ll"><p class="cnum">Flow 1</p><p class="h">Create a project</p></div><div class="nd "><p>Describe the project and add last year’s plan</p></div><p class="ar">→</p><div class="nd "><p>Answer questions about people, dates and links</p></div><p class="ar">→</p><div class="nd "><p>Check the draft plan and fix what’s wrong</p></div><p class="ar">→</p><div class="nd nk"><p>Share it with the team</p></div></div><div class="lane"><div class="ll"><p class="cnum">Flow 2</p><p class="h">Update status</p></div><div class="nd "><p>Connect Sheets, Figma or GitHub, or set it by hand</p></div><p class="ar">→</p><div class="nd "><p>Each task fills up as the work gets done</p></div><p class="ar">→</p><div class="nd nq"><p><b>Is it on pace?</b><br>Yes: nothing to do</p></div><p class="ar">→</p><div class="nd nk"><p>No: it needs the lead’s attention</p></div></div><div class="lane"><div class="ll"><p class="cnum">Flow 3</p><p class="h">Track and decide</p></div><div class="nd "><p>See which date is at risk, and why</p></div><p class="ar">→</p><div class="nd nq"><p><b>What can change?</b><br>The date, the time or the scope</p></div><p class="ar">→</p><div class="nd "><p>If someone else takes it, check who is free</p></div><p class="ar">→</p><div class="nd nk"><p>Approve, and the plan updates</p></div></div></div>
-<div class="pg"></div>
-</section>
-
 <section id="a-dep">
 <p class="eyebrow">Appendix</p>
 <h2 class="fh">Design decision: dependencies</h2>
-<p class="ch"><b>Challenge:</b> show which team’s work is waiting on another team’s.</p>
 <div class="vis">
-<div class="vc" style="width:520px"><p class="tag">Rejected · Timeline with arrows</p><img class="shot" src="images/early-timeline-arrows.png" alt="Timeline concept with curved arrows between bars" style="width:497px;height:440px"><p class="cap">You had to hover over a bar to see what it was waiting on.</p></div>
-<div class="vc" style="width:520px"><p class="tag">Rejected · Roadmap</p><img class="shot" src="images/early-roadmap.png" alt="Roadmap concept with lines linking bars across tracks" style="width:497px;height:440px"><p class="cap">Lines still ran across other tracks, so they were hard to follow.</p></div>
-<div class="vc" style="width:560px"><p class="tag tagf">Final · Stacked blocks</p><img class="shot" src="images/screen-timeline.png" alt="Final timeline with each track as a stack of blocks" style="width:538px;height:440px"><p class="cap">Each block starts when the one above it ends, so most links need no lines.</p></div>
-</div>
-<div class="pg"></div>
-</section>
-
-<section id="a-load">
-<p class="eyebrow">Appendix</p>
-<h2 class="fh">Design decision: team workload</h2>
-<p class="ch"><b>Challenge:</b> stop people from being given too much work at once.</p>
-<div class="vis" style="gap:48px">
-<div class="vc" style="width:784px"><p class="tag">Rejected · Hours per week</p><img class="shot" src="images/early-hours-chart.png" alt="Workload chart showing planned hours per team each week" style="width:784px;height:328px"><p class="cap">It needed everyone to estimate their hours. Part-time volunteers can’t predict that, so the chart would be wrong.</p></div>
-<div class="vc" style="width:832px"><p class="tag tagf">Final · Overlapping dates</p><div class="row" style="gap:32px"><img class="shot" src="images/screen-owner-picker.png" alt="Owner picker listing who is free and who overlaps" style="width:360px;height:443px;object-fit:contain"><img class="shot" src="images/busy-note.png" alt="Note that Arjun is busy until Dec 27, with three choices" style="width:360px;height:443px"></div><p class="cap">It uses dates already in the plan, and warns you while you are choosing an owner.</p></div>
-</div>
-<div class="pg"></div>
-</section>
-
-<section id="a-status">
-<p class="eyebrow">Appendix</p>
-<h2 class="fh">Design decision: task status</h2>
-<p class="ch"><b>Challenge:</b> show the team and the progress of every task at a glance.</p>
-<div class="vis">
-<div class="vc" style="width:816px"><p class="tag">Rejected · Labels and dots</p><img class="shot" src="images/early-board.png" alt="First board design, white cards with small coloured labels" style="width:700px;height:451px"><p class="cap">Every card looked the same, and orange meant both “Sponsorship” and “behind pace”.</p></div>
-<div class="vc" style="width:816px"><p class="tag tagf">Final · Colour and fill</p><img class="shot" src="images/screen-board.png" alt="Final board, cards in team colours that fill with progress" style="width:700px;height:451px"><p class="cap">Colour is the team. The card fills up as the work gets done.</p></div>
+<div class="vc" style="width:520px"><p class="tag">Concept</p><img class="shot" src="images/early-timeline-arrows.png" alt="Timeline concept with curved arrows between bars" style="width:595px;height:527px;flex:0 0 auto;box-sizing:border-box"><p class="cap">Lines were messy and there is less space for details on each task.</p></div>
+<div class="vc" style="width:560px"><p class="tag tagf" style="transform:translate(75px, 0)">Final</p><img class="shot" src="images/screen-timeline.png" alt="Final timeline with each track as a stack of blocks" style="width:636px;height:520px;flex:0 0 auto;transform:translate(75px, 0);box-sizing:border-box"><p class="cap" style="transform:translate(75px, 0)">Blocks show track dependancies while also allowing for more detail on each task block in the timeline.</p></div>
 </div>
 <div class="pg"></div>
 </section>
 
 <section id="a-attn">
-<p class="eyebrow">Appendix</p>
-<h2 class="fh">Design decision: what needs attention</h2>
-<p class="ch"><b>Challenge:</b> show the lead what is waiting on them, without hiding anything urgent.</p><div style="display:grid;grid-template-columns:800px 800px;gap:24px 64px;margin-top:24px"><div class="vc" style="width:800px;gap:12px"><p class="tag">Rejected · One at a time</p><img class="shot" src="images/option-one-at-a-time.png" alt="One large lime banner with arrows to the next item" style="width:800px;height:184px"><p class="cap">It looks like a banner, and hides the other items behind an arrow.</p></div><div class="vc" style="width:800px;gap:12px"><p class="tag">Rejected · Building blocks</p><img class="shot" src="images/option-blocks.png" alt="Attention items as coloured blocks" style="width:800px;height:184px"><p class="cap">Too many blocks. In team colours, they look like ordinary tasks.</p></div><div class="vc" style="width:800px;gap:12px"><p class="tag">Rejected · A column on the board</p><img class="shot" src="images/option-column.png" alt="Attention items in a dark column beside the board" style="width:800px;height:184px"><p class="cap">It looked the nicest, but people would expect to drag the cards.</p></div><div class="vc" style="width:800px;gap:12px"><p class="tag tagf">Chosen · One list</p><img class="shot" src="images/option-one-list.png" alt="Attention items as a list of rows with actions" style="width:800px;height:184px"><p class="cap">You see everything and choose what to do first. </p></div></div>
+<p class="eyebrow" style="transform:translate(1113px, -37px)">Appendix</p>
+<h2 class="fh" style="width:584px;transform:translate(1113px, -37px);box-sizing:border-box">Design decision: what needs attention</h2><div style="display:grid;grid-template-columns:800px 800px;gap:24px 64px;margin-top:24px"><div class="vc" style="width:800px;gap:12px"><p class="tag" style="transform:translate(0, -192px)">Concept</p><img class="shot" src="images/option-one-at-a-time.png" alt="One large lime banner with arrows to the next item" style="width:800px;height:184px;transform:translate(0, -192px)"><p class="cap" style="width:226px;box-sizing:border-box;transform:translate(831px, -371px)">Hides the other items behind a cararousel.</p></div><div class="vc" style="width:800px;gap:12px"><p class="tag" style="transform:translate(-864px, 102px)">Concept 2</p><img class="shot" src="images/option-column.png" alt="Attention items in a dark column beside the board" style="width:800px;height:184px;transform:translate(-864px, 102px)"><p class="cap" style="width:248px;transform:translate(-34px, -72px);box-sizing:border-box">Users may confuse with tasks</p></div><div class="vc" style="width:800px;gap:12px"><p class="tag tagf" style="transform:translate(0, 20px)">Final</p><img class="shot" src="images/option-one-list.png" alt="Attention items as a list of rows with actions" style="width:800px;height:184px;transform:translate(0, 20px)"><p class="cap" style="width:246px;transform:translate(817px, -163px);box-sizing:border-box">You see everything and choose what to do first. </p></div></div>
 <div class="pg"></div>
 </section>
 
@@ -258,7 +196,6 @@ Design asks for one more week on the mockups. TaskMaster shows that Build websit
 <h2 class="fh">Visual direction</h2>
 <div class="row" style="gap:64px;margin-top:36px;align-items:flex-start">
 <div class="col" style="gap:24px;flex:1">
-<p class="cap" style="font-size:30px;line-height:1.45">Most project management tools I’ve used are very white or very black, and feel monotone.</p>
 <p class="cap" style="font-size:30px;line-height:1.45">I wanted TaskMaster to be more playful and experimental with colour and shape using analogy of building blocks to tasks that stack together.</p>
 </div>
 <div class="col" style="gap:20px;width:1060px;flex:none">
@@ -273,32 +210,22 @@ Design asks for one more week on the mockups. TaskMaster shows that Build websit
 <p class="eyebrow">Appendix</p>
 <h2 class="fh">Visual exploration: blocks</h2>
 <div class="vis">
-<div class="vc" style="width:620px"><p class="tag" style="transform:translate(0, 50px)">Explored · Lego bricks</p><img class="shot" src="images/early-toy-bricks.png" alt="Tasks drawn as toy bricks stacked on each other" style="width:620px;height:302px;transform:translate(0, 50px)"></div>
-<div class="vc" style="width:480px"><p class="tag" style="transform:translate(0, 50px)">Inspiration · Scratch</p><img class="shot" src="images/reference-scratch.png" alt="Scratch code blocks" style="width:480px;height:421px;transform:translate(0, 50px)"></div>
-<div class="vc" style="width:500px"><p class="tag tagf" style="transform:translate(0, 50px)">Final · Snapping blocks</p><img class="shot" src="images/final-blocks.png" alt="Final blocks, with a slot naming the hosting task" style="width:380px;height:446px;transform:translate(0, 50px)"></div>
+<div class="vc" style="width:620px"><p class="tag" style="transform:translate(0, 50px)">Concept</p><img class="shot" src="images/early-toy-bricks.png" alt="Tasks drawn as toy bricks stacked on each other" style="transform:translate(0, 50px);width:780px;height:380px;flex:0 0 auto;box-sizing:border-box"></div>
+<div class="vc" style="width:500px"><p class="tag tagf" style="transform:translate(180px, 48px)">Final</p></div>
 </div>
 <div class="pg"></div>
-</section>
-
-<section id="a-limits">
-<p class="eyebrow">Appendix</p>
-<h2 class="fh">Constraints</h2>
-<div class="acols" style="margin-top:36px">
-<div class="col" style="gap:20px"><p class="tag">What limits the design today</p><div><div class="lim"><h3>No user testing yet</h3><p>It is based on my own experience and desk research.</p></div><div class="lim"><h3>Counts don’t show quality</h3><p>Counting finished screens doesn’t say if they are good.</p></div><div class="lim"><h3>Tools need connecting</h3><p>Without Sheets, Figma or GitHub, status is updated by hand.</p></div><div class="lim"><h3>The first plan can be wrong</h3><p>Dates are a draft that the team has to check.</p></div></div></div>
-<div class="col" style="gap:20px"><p class="tag tagf">With more time</p><div><div class="lim"><h3>Slack and Discord messages</h3><p>Tell people about a delay where they already talk.</p></div><div class="lim"><h3>A private buffer for leads</h3><p>Extra days that only the lead can see.</p></div><div class="lim"><h3>Progress over time</h3><p>The Overview shows today. Real history would show trends.</p></div></div></div>
-</div>
-<div class="pg"></div>
+<div class="shot" style="flex:0 0 auto;position:absolute;top:377px;left:960px;width:648px;height:375px;box-sizing:border-box;overflow:hidden"><img src="images/screen-timeline.png" alt="Final timeline with each track as a stack of blocks" style="display:block;width:100%;height:100%;object-fit:cover;object-position:0% 0.003%;transform:scale(1.2359);transform-origin:0% 0.003%"></div>
+<p class="cap" id="a7100474" style="position:absolute;left:128px;width:615px;box-sizing:border-box;top:779px">Adds too much visual noise</p>
+<p class="cap" id="ffc1f04c" style="position:absolute;width:615px;box-sizing:border-box;top:779px;left:960px">Communicates a similar novelty without as much visual noise.</p>
 </section>
 
 <section id="a-next">
 <p class="eyebrow">Appendix</p>
 <h2 class="fh">Next steps</h2>
-<p class="ch">Test the prototype with student club leads and people on larger teams, to answer four questions.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px">
-<div style="background:#C792F5;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px"><h3 style="font-size:40px">Trust</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">Do first-time leads trust the first plan?</p></div>
-<div style="background:#8BA8F0;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px"><h3 style="font-size:40px">Setup</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">Is the chat faster than filling in a form?</p></div>
-<div style="background:#FF7A4D;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px"><h3 style="font-size:40px">Delays</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">Do people respond when they are shown they are behind?</p></div>
-<div style="background:#22D9A3;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px"><h3 style="font-size:40px">Meetings</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">Do teams need fewer status meetings?</p></div>
+<div style="border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px;background:#e5dfd3"><h3 style="font-size:40px">Scalability</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">What does it look like to manage multiple projects?</p></div>
+<div style="border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px;background:#e5dfd3;transform:translate(-844px, 414px)"><h3 style="font-size:40px">AI opportunity</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">What are other use cases of AI?</p></div>
+<div style="border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:16px;background:#e5dfd3"><h3 style="font-size:40px">Usability testing</h3><p style="font-size:30px;line-height:1.4;color:#1C1C1C">Do users respond?</p></div>
 </div>
 <div class="pg"></div>
 </section>
