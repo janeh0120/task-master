@@ -9,7 +9,7 @@ A project management dashboard for a Revolut product design internship task. Two
 | `prototype/` | The current prototype |
 | `deck/` | The current slide deck |
 | `process-doc.md` | Every design decision with its reason (D-01 onwards) |
-| `index.html`, `js/` | The older prototype, which is what the live Vercel site shows |
+| `index.html`, `js/` | The older prototype, kept for reference. The live Vercel link opens `prototype/` instead |
 | `relay-*.dc.html`, `slides.md`, `deck-content.md` | Older drafts, kept for reference |
 
 Both were exported on 15 December 2026. They do not sync with the versions in Claude.
@@ -57,4 +57,3 @@ Then open `deck/index.html`. Do not edit that file by hand, because the script r
 
 - Text on the Design, Tech and Sponsorship colours is below the 4.5:1 contrast target.
 - Team names in the Overview table are 20px high. The target is 24px.
-- The deck links to the Vercel site, which still shows the older prototype.

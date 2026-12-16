@@ -200,6 +200,7 @@
     var doc = new DOMParser().parseFromString(templateHtml, "text/html");
     this._template = doc.body;
     this._render();
+    if (typeof this.componentDidMount === 'function') this.componentDidMount();
   };
 
   window.DCLogic = DCLogic;
